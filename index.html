@@ -10,15 +10,15 @@
     <!-- Favicon -->
     <link rel="icon" href="/images/logo.png" sizes="any">
 
-    <!-- Google Fonts: Sora, Geist, Instrument Sans, Material Symbols -->
+    <!-- Google Fonts: Roboto Flex, Roboto & Material Symbols -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Geist:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..900&family=Roboto:wght@400;500;700;900&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS v3 -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
-    <!-- Tailwind Configuration mapped to Material 3 Design Tokens -->
+    <!-- Tailwind Configuration mapped cleanly to all Material 3 Tokens -->
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -38,27 +38,26 @@
                         "md-tertiary-container": "var(--md-sys-color-tertiary-container)",
                         "md-on-tertiary-container": "var(--md-sys-color-on-tertiary-container)",
                         "md-surface": "var(--md-sys-color-surface)",
-                        "md-surface-lowest": "var(--md-sys-color-surface-container-lowest)",
-                        "md-surface-low": "var(--md-sys-color-surface-container-low)",
+                        "md-surface-container-lowest": "var(--md-sys-color-surface-container-lowest)",
+                        "md-surface-container-low": "var(--md-sys-color-surface-container-low)",
                         "md-surface-container": "var(--md-sys-color-surface-container)",
-                        "md-surface-high": "var(--md-sys-color-surface-container-high)",
-                        "md-surface-highest": "var(--md-sys-color-surface-container-highest)",
+                        "md-surface-container-high": "var(--md-sys-color-surface-container-high)",
+                        "md-surface-container-highest": "var(--md-sys-color-surface-container-highest)",
                         "md-on-surface": "var(--md-sys-color-on-surface)",
                         "md-on-surface-variant": "var(--md-sys-color-on-surface-variant)",
                         "md-outline": "var(--md-sys-color-outline)",
                         "md-outline-variant": "var(--md-sys-color-outline-variant)",
                     },
                     fontFamily: {
-                        sora: ['Sora', 'sans-serif'],
-                        geist: ["Geist", "sans-serif"],
-                        instrument: ['"Instrument Sans"', 'sans-serif'],
+                        sans: ['"Roboto Flex"', 'Roboto', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['"Roboto Flex"', 'Roboto', 'system-ui', '-apple-system', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
 
-    <!-- Material Design 3 Expressive Tokens, Shapes & Physics Motion -->
+    <!-- Material Design 3 Expressive Tokens, Shapes & Non-Glitchy Motion -->
     <style>
         :root {
             /* =========================================================
@@ -83,41 +82,25 @@
             --md-sys-color-surface-container-lowest: #FFFFFF;
             --md-sys-color-surface-container-low: #EDF5F3;
             --md-sys-color-surface-container: #E7EFED;
-            --md-sys-color-surface-container-high: #E1E9E7;
-            --md-sys-color-surface-container-highest: #DBE4E2;
+            --md-sys-color-surface-container-high: #E0E8E6;
+            --md-sys-color-surface-container-highest: #D9E2E0;
             --md-sys-color-on-surface: #161D1C;
             --md-sys-color-on-surface-variant: #3F4947;
             --md-sys-color-outline: #6F7977;
             --md-sys-color-outline-variant: #BEC9C7;
 
-            --md-accent-blob-1: rgba(0, 106, 102, 0.14);
-            --md-accent-blob-2: rgba(70, 97, 122, 0.12);
+            --md-accent-blob-1: rgba(0, 106, 102, 0.13);
+            --md-accent-blob-2: rgba(70, 97, 122, 0.11);
             --md-accent-blob-3: rgba(157, 241, 236, 0.35);
 
             /* =========================================================
-               M3 Expressive Motion Physics (Web Spring Curves)
+               M3 Expressive Motion Curves
+               (Separate clean radius curve from bouncy scale/translate)
                ========================================================= */
-            --md-spring-fast-spatial: cubic-bezier(0.42, 1.67, 0.21, 0.90);
-            --md-spring-fast-spatial-dur: 350ms;
-
-            --md-spring-default-spatial: cubic-bezier(0.38, 1.21, 0.22, 1.00);
-            --md-spring-default-spatial-dur: 500ms;
-
-            --md-spring-slow-spatial: cubic-bezier(0.39, 1.29, 0.35, 0.98);
-            --md-spring-slow-spatial-dur: 650ms;
-
-            --md-spring-fast-effects: cubic-bezier(0.31, 0.94, 0.34, 1.00);
-            --md-spring-fast-effects-dur: 150ms;
-
-            --md-spring-default-effects: cubic-bezier(0.34, 0.80, 0.34, 1.00);
-            --md-spring-default-effects-dur: 220ms;
-
-            /* Shape Tokens */
-            --md-shape-corner-full: 9999px;
-            --md-shape-corner-extra-large: 28px;
-            --md-shape-corner-large: 20px;
-            --md-shape-corner-medium: 14px;
-            --md-shape-corner-small: 10px;
+            --md-spring-spatial: cubic-bezier(0.34, 1.38, 0.64, 1);
+            --md-spring-gentle: cubic-bezier(0.38, 1.18, 0.24, 1);
+            --md-shape-ease: cubic-bezier(0.2, 0, 0, 1);
+            --md-effects-ease: cubic-bezier(0.31, 0.94, 0.34, 1);
         }
 
         html.dark {
@@ -139,9 +122,9 @@
             --md-sys-color-surface: #0E1514;
             --md-sys-color-surface-container-lowest: #090F0E;
             --md-sys-color-surface-container-low: #161D1C;
-            --md-sys-color-surface-container: #1A2120;
-            --md-sys-color-surface-container-high: #252B2A;
-            --md-sys-color-surface-container-highest: #2F3635;
+            --md-sys-color-surface-container: #1B2322;
+            --md-sys-color-surface-container-high: #252D2C;
+            --md-sys-color-surface-container-highest: #2F3836;
             --md-sys-color-on-surface: #DDE4E2;
             --md-sys-color-on-surface-variant: #BEC9C7;
             --md-sys-color-outline: #889391;
@@ -152,7 +135,7 @@
             --md-accent-blob-3: rgba(0, 80, 77, 0.25);
         }
 
-        /* Dynamic Seed Variants (M3 Dynamic Color Showcase) */
+        /* Dynamic Seed Variants (M3 Dynamic Color) */
         html[data-seed="cobalt"] {
             --md-sys-color-primary: #2B5BB5;
             --md-sys-color-on-primary: #FFFFFF;
@@ -186,9 +169,9 @@
             --md-sys-color-on-tertiary-container: #FAD8FD;
             --md-sys-color-surface: #111318;
             --md-sys-color-surface-container-low: #191C22;
-            --md-sys-color-surface-container: #1D2026;
-            --md-sys-color-surface-container-high: #282A30;
-            --md-sys-color-surface-container-highest: #32353B;
+            --md-sys-color-surface-container: #1E2128;
+            --md-sys-color-surface-container-high: #282B32;
+            --md-sys-color-surface-container-highest: #32363D;
             --md-accent-blob-1: rgba(173, 198, 255, 0.10);
             --md-accent-blob-2: rgba(221, 188, 224, 0.08);
             --md-accent-blob-3: rgba(6, 68, 155, 0.24);
@@ -227,8 +210,8 @@
             --md-sys-color-on-tertiary-container: #FFD8E4;
             --md-sys-color-surface: #141218;
             --md-sys-color-surface-container-low: #1D1B20;
-            --md-sys-color-surface-container: #211F26;
-            --md-sys-color-surface-container-high: #2B2930;
+            --md-sys-color-surface-container: #222027;
+            --md-sys-color-surface-container-high: #2C2A31;
             --md-sys-color-surface-container-highest: #36343B;
             --md-accent-blob-1: rgba(208, 188, 255, 0.11);
             --md-accent-blob-2: rgba(239, 184, 200, 0.08);
@@ -268,8 +251,8 @@
             --md-sys-color-on-tertiary-container: #FFDCC1;
             --md-sys-color-surface: #191113;
             --md-sys-color-surface-container-low: #22191B;
-            --md-sys-color-surface-container: #261D20;
-            --md-sys-color-surface-container-high: #31272A;
+            --md-sys-color-surface-container: #271E21;
+            --md-sys-color-surface-container-high: #32282B;
             --md-sys-color-surface-container-highest: #3C3235;
             --md-accent-blob-1: rgba(255, 176, 200, 0.10);
             --md-accent-blob-2: rgba(239, 189, 148, 0.08);
@@ -277,27 +260,27 @@
         }
 
         html {
-            scroll-padding-top: 112px;
+            scroll-padding-top: 108px;
         }
 
         body {
+            font-family: 'Roboto Flex', 'Roboto', system-ui, -apple-system, sans-serif;
             background-color: var(--md-sys-color-surface);
             color: var(--md-sys-color-on-surface);
-            transition: background-color var(--md-spring-default-effects-dur) var(--md-spring-default-effects),
-                        color var(--md-spring-default-effects-dur) var(--md-spring-default-effects);
+            transition: background-color 240ms var(--md-effects-ease), color 240ms var(--md-effects-ease);
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Material Symbols Variable Icon Defaults */
+        /* Material Symbols Variable Icons */
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
-            transition: font-variation-settings var(--md-spring-fast-effects-dur) var(--md-spring-fast-effects),
-                        transform var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial);
+            transition: transform 280ms var(--md-spring-spatial);
         }
         .icon-filled {
             font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
         }
 
-        /* Expressive Ambient Background Layer */
+        /* Expressive Ambient Surface Layer */
         #page-background {
             position: fixed;
             inset: 0;
@@ -315,21 +298,19 @@
         }
 
         .blob-1 {
-            width: 480px; height: 480px;
+            width: 460px; height: 460px;
             background: var(--md-accent-blob-1);
             top: -140px; left: -100px;
             animation: m3-blob-drift-1 26s infinite alternate ease-in-out;
         }
-
         .blob-2 {
-            width: 540px; height: 540px;
+            width: 520px; height: 520px;
             background: var(--md-accent-blob-2);
             bottom: -180px; right: -120px;
             animation: m3-blob-drift-2 24s infinite alternate ease-in-out;
         }
-
         .blob-3 {
-            width: 360px; height: 360px;
+            width: 340px; height: 340px;
             background: var(--md-accent-blob-3);
             top: 32%; left: 55%;
             animation: m3-blob-drift-3 30s infinite alternate ease-in-out;
@@ -349,27 +330,28 @@
         }
 
         /* =========================================================
-           M3 Expressive Components & Shape-Morphing Interactions
+           M3 Expressive Components — Clean Pixel Radii Morphing
+           (No 9999px clamping glitches!)
            ========================================================= */
 
-        /* Expressive Button (Pill -> Morphs to Squircle on Press) */
+        /* Expressive Pill Button (28px pill -> 14px squircle on press) */
         .m3-btn {
             position: relative;
-            overflow: hidden;
-            border-radius: 9999px;
-            transition: border-radius var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial),
-                        transform var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial),
-                        background-color var(--md-spring-fast-effects-dur) var(--md-spring-fast-effects),
-                        box-shadow var(--md-spring-default-effects-dur) var(--md-spring-default-effects);
-            will-change: transform, border-radius;
+            border-radius: 28px;
+            transition: border-radius 200ms var(--md-shape-ease),
+                        transform 260ms var(--md-spring-spatial),
+                        background-color 180ms var(--md-effects-ease),
+                        box-shadow 200ms var(--md-effects-ease);
             user-select: none;
         }
-        .m3-btn:hover {
-            transform: translateY(-2px);
+        @media (hover: hover) {
+            .m3-btn:hover {
+                transform: translateY(-2px);
+            }
         }
         .m3-btn:active {
-            border-radius: 14px !important;
-            transform: scale(0.96);
+            border-radius: 14px;
+            transform: scale(0.97);
         }
 
         /* M3 Expressive Split Button */
@@ -379,21 +361,20 @@
             gap: 3px;
         }
         .m3-split-main {
-            border-radius: 9999px 6px 6px 9999px;
-            transition: border-radius var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial),
-                        transform var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial),
-                        background-color var(--md-spring-fast-effects-dur) var(--md-spring-fast-effects);
+            border-radius: 28px 6px 6px 28px;
+            transition: border-radius 200ms var(--md-shape-ease),
+                        transform 260ms var(--md-spring-spatial),
+                        background-color 180ms var(--md-effects-ease);
         }
         .m3-split-main:active {
             border-radius: 14px 6px 6px 14px;
             transform: scale(0.97);
         }
         .m3-split-toggle {
-            border-radius: 6px 9999px 9999px 6px;
-            transition: border-radius var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial),
-                        transform var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial),
-                        background-color var(--md-spring-fast-effects-dur) var(--md-spring-fast-effects),
-                        width var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial);
+            border-radius: 6px 28px 28px 6px;
+            transition: border-radius 200ms var(--md-shape-ease),
+                        transform 260ms var(--md-spring-spatial),
+                        background-color 180ms var(--md-effects-ease);
         }
         .m3-split-toggle[aria-expanded="true"] {
             border-radius: 14px;
@@ -408,12 +389,12 @@
 
         .m3-split-menu {
             transform-origin: top center;
-            transition: opacity var(--md-spring-fast-effects-dur) var(--md-spring-fast-effects),
-                        transform var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial);
+            transition: opacity 180ms var(--md-effects-ease),
+                        transform 340ms var(--md-spring-spatial);
         }
         .m3-split-menu[data-open="false"] {
             opacity: 0;
-            transform: translateY(-8px) scale(0.94);
+            transform: translateY(-10px) scale(0.94);
             pointer-events: none;
         }
         .m3-split-menu[data-open="true"] {
@@ -422,95 +403,108 @@
             pointer-events: auto;
         }
 
-        /* M3 Expressive Floating Pill Top Navigation */
+        /* Floating Pill Top Navigation Bar */
         .m3-floating-nav {
-            transition: all var(--md-spring-default-spatial-dur) var(--md-spring-default-spatial);
+            border: 1px solid transparent;
+            transition: background-color 260ms var(--md-effects-ease),
+                        border-color 260ms var(--md-effects-ease),
+                        box-shadow 260ms var(--md-effects-ease);
         }
         .m3-floating-nav.is-scrolled {
-            background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 86%, transparent);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.12);
+            background-color: var(--md-sys-color-surface-container-high);
+            border-color: var(--md-sys-color-outline-variant);
+            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.16);
         }
 
         .m3-nav-pill {
-            border-radius: 9999px;
-            transition: background-color var(--md-spring-fast-effects-dur) var(--md-spring-fast-effects),
-                        color var(--md-spring-fast-effects-dur) var(--md-spring-fast-effects),
-                        border-radius var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial),
-                        transform var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial);
+            border-radius: 20px;
+            transition: background-color 180ms var(--md-effects-ease),
+                        color 180ms var(--md-effects-ease),
+                        border-radius 200ms var(--md-shape-ease),
+                        transform 260ms var(--md-spring-spatial);
         }
-        .m3-nav-pill:hover {
-            background-color: var(--md-sys-color-secondary-container);
-            color: var(--md-sys-color-on-secondary-container);
+        @media (hover: hover) {
+            .m3-nav-pill:hover {
+                background-color: var(--md-sys-color-secondary-container);
+                color: var(--md-sys-color-on-secondary-container);
+            }
         }
         .m3-nav-pill:active {
-            border-radius: 12px;
-            transform: scale(0.94);
+            border-radius: 10px;
+            transform: scale(0.95);
         }
 
-        /* M3 Expressive Icon Button (Circle -> Squircle on Active/Hover) */
+        /* M3 Expressive Icon Button (20px circle -> 12px squircle on press) */
         .m3-icon-btn {
-            border-radius: 9999px;
-            transition: border-radius var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial),
-                        transform var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial),
-                        background-color var(--md-spring-fast-effects-dur) var(--md-spring-fast-effects);
+            border-radius: 20px;
+            transition: border-radius 200ms var(--md-shape-ease),
+                        transform 260ms var(--md-spring-spatial),
+                        background-color 180ms var(--md-effects-ease);
         }
-        .m3-icon-btn:hover {
-            border-radius: 16px;
+        @media (hover: hover) {
+            .m3-icon-btn:hover {
+                border-radius: 14px;
+            }
         }
         .m3-icon-btn:active {
-            border-radius: 12px;
-            transform: scale(0.90);
+            border-radius: 10px;
+            transform: scale(0.92);
         }
 
-        /* M3 Expressive Connected Button Group */
-        .m3-connected-btn {
-            border-radius: 12px;
-            transition: border-radius var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial),
-                        transform var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial),
-                        padding var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial),
-                        background-color var(--md-spring-fast-effects-dur) var(--md-spring-fast-effects);
+        /* M3 Expressive Connected Media Controls (Clean, zero-jitter morphing) */
+        .m3-media-btn {
+            height: 48px;
+            border-radius: 14px;
+            transition: width 320ms var(--md-spring-gentle),
+                        border-radius 220ms var(--md-shape-ease),
+                        transform 240ms var(--md-spring-spatial),
+                        background-color 180ms var(--md-effects-ease),
+                        color 180ms var(--md-effects-ease);
+            user-select: none;
         }
-        .m3-connected-btn:first-child {
-            border-radius: 9999px 10px 10px 9999px;
+        .m3-media-btn--prev {
+            width: 48px;
+            border-radius: 24px 10px 10px 24px;
         }
-        .m3-connected-btn:last-child {
-            border-radius: 10px 9999px 9999px 10px;
+        .m3-media-btn--next {
+            width: 48px;
+            border-radius: 10px 24px 24px 10px;
         }
-        .m3-connected-btn:hover {
-            transform: scale(1.04);
+        .m3-media-btn--toggle {
+            width: 64px;
+            border-radius: 24px;
         }
-        .m3-connected-btn:active {
-            border-radius: 9999px !important;
+        .m3-media-btn--toggle[aria-pressed="true"] {
+            width: 52px;
+            border-radius: 14px;
+            background-color: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+        }
+        .m3-media-btn:active {
             transform: scale(0.93);
-        }
-        .m3-connected-btn[aria-pressed="true"] {
-            border-radius: 9999px !important;
-            background-color: var(--md-sys-color-primary) !important;
-            color: var(--md-sys-color-on-primary) !important;
         }
 
         /* M3 Expressive Tonal Bento Cards */
         .m3-expressive-card {
             border-radius: 28px;
-            transition: transform var(--md-spring-default-spatial-dur) var(--md-spring-default-spatial),
-                        border-radius var(--md-spring-default-spatial-dur) var(--md-spring-default-spatial),
-                        background-color var(--md-spring-default-effects-dur) var(--md-spring-default-effects),
-                        box-shadow var(--md-spring-default-effects-dur) var(--md-spring-default-effects);
-            will-change: transform, border-radius;
+            transition: transform 420ms var(--md-spring-gentle),
+                        border-radius 240ms var(--md-shape-ease),
+                        background-color 220ms var(--md-effects-ease),
+                        box-shadow 240ms var(--md-effects-ease);
+            will-change: transform;
         }
-        .m3-expressive-card:hover {
-            transform: translateY(-4px);
-            border-radius: 34px;
-            box-shadow: 0 20px 40px -20px color-mix(in srgb, var(--md-sys-color-primary) 28%, transparent);
-        }
-        .m3-expressive-card:hover .m3-card-shape-badge {
-            transform: rotate(18deg) scale(1.1);
+        @media (hover: hover) {
+            .m3-expressive-card:hover {
+                transform: translateY(-4px);
+                border-radius: 32px;
+                box-shadow: 0 20px 36px -18px color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent);
+            }
+            .m3-expressive-card:hover .m3-card-shape-badge {
+                transform: rotate(12deg) scale(1.08);
+            }
         }
         .m3-card-shape-badge {
-            transition: transform var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial);
+            transition: transform 320ms var(--md-spring-spatial);
         }
 
         /* M3 Expressive Segmented List (FAQ Accordion) */
@@ -522,8 +516,8 @@
         details.m3-segmented-item {
             background-color: var(--md-sys-color-surface-container);
             border-radius: 10px;
-            transition: border-radius var(--md-spring-default-spatial-dur) var(--md-spring-default-spatial),
-                        background-color var(--md-spring-default-effects-dur) var(--md-spring-default-effects);
+            transition: border-radius 280ms var(--md-shape-ease),
+                        background-color 220ms var(--md-effects-ease);
             overflow: hidden;
         }
         details.m3-segmented-item:first-child {
@@ -536,13 +530,15 @@
         }
         details.m3-segmented-item[open] {
             background-color: var(--md-sys-color-surface-container-high);
-            border-radius: 28px !important;
+            border-radius: 28px;
         }
         details.m3-segmented-item summary::-webkit-details-marker { display: none; }
         details.m3-segmented-item summary .faq-chevron-pill {
-            transition: transform var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial),
-                        background-color var(--md-spring-fast-effects-dur) var(--md-spring-fast-effects),
-                        border-radius var(--md-spring-fast-spatial-dur) var(--md-spring-fast-spatial);
+            border-radius: 18px;
+            transition: transform 320ms var(--md-spring-gentle),
+                        background-color 200ms var(--md-effects-ease),
+                        color 200ms var(--md-effects-ease),
+                        border-radius 220ms var(--md-shape-ease);
         }
         details.m3-segmented-item[open] summary .faq-chevron-pill {
             transform: rotate(180deg);
@@ -558,75 +554,79 @@
         .mockup-item {
             --px: 0px;
             --py: 0px;
-            transform: translate3d(var(--px), var(--py), 0);
-            transition: transform var(--md-spring-slow-spatial-dur) var(--md-spring-slow-spatial);
+            transform: translate3d(var(--px), 0px, 0);
+            transition: transform 500ms var(--md-spring-gentle);
             will-change: transform;
             backface-visibility: hidden;
             cursor: pointer;
         }
-        .mockup-item:hover {
-            transform: translate3d(var(--px), calc(var(--py) - 28px), 0) scale(1.05);
-            z-index: 40;
+        @media (min-width: 768px) {
+            .mockup-item {
+                transform: translate3d(var(--px), var(--py), 0);
+            }
+        }
+        @media (hover: hover) {
+            .mockup-item:hover {
+                transform: translate3d(var(--px), calc(var(--py) - 24px), 0) scale(1.04);
+                z-index: 40;
+            }
+            .mockup-item:hover .phone-frame {
+                box-shadow: 0 32px 60px -16px color-mix(in srgb, var(--md-sys-color-primary) 34%, transparent);
+            }
         }
         .phone-frame {
-            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.16);
-            transition: box-shadow var(--md-spring-default-spatial-dur) var(--md-spring-default-spatial),
-                        border-color var(--md-spring-default-effects-dur) var(--md-spring-default-effects);
+            box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.16);
+            transition: box-shadow 360ms var(--md-effects-ease);
         }
         html.dark .phone-frame {
-            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
-        }
-        .mockup-item:hover .phone-frame {
-            box-shadow: 0 32px 64px -16px color-mix(in srgb, var(--md-sys-color-primary) 35%, transparent);
+            box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.52);
         }
 
-        /* M3 Expressive Morphing Loading Shape Animation */
+        /* M3 Expressive Morphing Badge Shape */
         @keyframes m3-shape-spin-pulse {
             0% { transform: rotate(0deg) scale(1); }
-            25% { transform: rotate(90deg) scale(1.06); }
-            50% { transform: rotate(180deg) scale(0.96); }
-            75% { transform: rotate(270deg) scale(1.06); }
+            50% { transform: rotate(180deg) scale(1.05); }
             100% { transform: rotate(360deg) scale(1); }
         }
         .m3-morph-loader {
-            animation: m3-shape-spin-pulse 4.8s var(--md-spring-default-spatial) infinite;
+            animation: m3-shape-spin-pulse 8s linear infinite;
         }
 
-        /* M3 Expressive Wavy Line Slide Animation */
+        /* M3 Expressive Wavy Line Phase + Amplitude Control */
         @keyframes m3-wave-scroll {
             0% { transform: translateX(0); }
             100% { transform: translateX(-24px); }
         }
-        .m3-wavy-pattern {
-            animation: m3-wave-scroll 1.1s linear infinite;
+        .m3-wavy-svg {
+            animation: m3-wave-scroll 1s linear infinite;
+            transform-origin: center center;
+            transition: transform 280ms var(--md-shape-ease);
+        }
+        .m3-wavy-svg.is-paused {
+            animation-play-state: paused;
+            transform: scaleY(0.1);
         }
 
-        /* Scroll Reveal with M3 Expressive Spring */
+        /* Scroll Reveal */
         @keyframes m3-reveal-spring {
-            0% {
-                opacity: 0;
-                transform: translateY(36px) scale(0.97);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            0% { opacity: 0; transform: translateY(30px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .reveal-up {
             opacity: 0;
             will-change: opacity, transform;
         }
         .reveal-visible {
-            animation: m3-reveal-spring var(--md-spring-slow-spatial-dur) var(--md-spring-slow-spatial) forwards;
+            animation: m3-reveal-spring 580ms var(--md-spring-gentle) forwards;
         }
 
         /* Entrance Navbar */
         @keyframes m3-nav-enter {
-            0% { opacity: 0; transform: translateY(-28px) scale(0.96); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
         .animate-m3-nav {
-            animation: m3-nav-enter var(--md-spring-slow-spatial-dur) var(--md-spring-slow-spatial) forwards;
+            animation: m3-nav-enter 560ms var(--md-spring-gentle) forwards;
         }
 
         /* M3 Expressive Dialog & Mobile Sheet */
@@ -654,11 +654,11 @@
             background-color: rgba(0, 0, 0, 0);
             backdrop-filter: blur(0px);
             -webkit-backdrop-filter: blur(0px);
-            transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+            transition: background-color 260ms ease, backdrop-filter 260ms ease;
             z-index: 1;
         }
         dialog.is-open .dialog-backdrop {
-            background-color: rgba(0, 0, 0, 0.45);
+            background-color: rgba(0, 0, 0, 0.48);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
         }
@@ -669,10 +669,10 @@
             background: var(--md-sys-color-surface-container-high);
             border: 1px solid var(--md-sys-color-outline-variant);
             border-radius: 32px;
-            transform: scale(0.86) translateY(20px);
+            transform: scale(0.9) translateY(18px);
             opacity: 0;
-            transition: transform var(--md-spring-default-spatial-dur) var(--md-spring-default-spatial),
-                        opacity var(--md-spring-default-effects-dur) var(--md-spring-default-effects);
+            transition: transform 380ms var(--md-spring-gentle),
+                        opacity 220ms var(--md-effects-ease);
             z-index: 10;
         }
         dialog.is-open .m3-dialog-container {
@@ -694,17 +694,14 @@
             }
         }
 
-        /* Carousel Smooth Text Swap */
         .carousel-text-transition {
-            transition: opacity var(--md-spring-fast-effects-dur) var(--md-spring-fast-effects),
-                        transform var(--md-spring-default-spatial-dur) var(--md-spring-default-spatial);
+            transition: opacity 180ms var(--md-effects-ease),
+                        transform 320ms var(--md-spring-gentle);
         }
 
-        /* Hide horizontal scrollbar in phone gallery */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Respect Reduced Motion Accessibility */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -716,7 +713,7 @@
     </style>
 </head>
 
-<body class="font-sora antialiased selection:bg-md-primary-container selection:text-md-on-primary-container overflow-x-hidden">
+<body class="font-sans antialiased selection:bg-md-primary-container selection:text-md-on-primary-container overflow-x-hidden">
 
     <!-- Ambient Dynamic Surface Background -->
     <div id="page-background" aria-hidden="true">
@@ -728,42 +725,39 @@
     <!-- =========================================================
          M3 Expressive Floating Top Navigation Toolbar
          ========================================================= -->
-    <header class="fixed top-0 inset-x-0 z-[100] px-4 md:px-8 pt-4 pointer-events-none">
+    <header class="fixed top-0 inset-x-0 z-[100] px-4 md:px-8 pt-3.5 pointer-events-none">
         <nav id="top-navbar" class="m3-floating-nav pointer-events-auto max-w-6xl mx-auto px-3 md:px-5 py-2.5 rounded-full flex justify-between items-center animate-m3-nav">
             <!-- Brand Chip -->
-            <a href="/" class="flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-full hover:bg-md-surface-container-high/80 transition-colors group">
-                <div class="w-9 h-9 rounded-[14px] overflow-hidden bg-md-surface-lowest border border-md-outline-variant/60 shadow-sm flex items-center justify-center transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-105">
+            <a href="/" class="flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-full hover:bg-md-surface-container-highest/60 transition-colors group">
+                <div class="w-9 h-9 rounded-[12px] overflow-hidden bg-md-surface-container-lowest border border-md-outline-variant/60 shadow-sm flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                     <img src="/images/logo.png" alt="AvidTune Logo" class="w-full h-full object-cover" decoding="async" />
                 </div>
-                <span class="text-lg font-bold tracking-tight text-md-on-surface font-sora">AvidTune</span>
+                <span class="text-lg font-bold tracking-tight text-md-on-surface">AvidTune</span>
             </a>
 
             <!-- Desktop Pill Links -->
-            <div class="hidden md:flex items-center gap-1 bg-md-surface-container/70 backdrop-blur-md p-1 rounded-full border border-md-outline-variant/40">
-                <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant font-instrument" href="#features">Features</a>
-                <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant font-instrument" href="#screenshots">Gallery</a>
-                <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant font-instrument" href="#faq">FAQ</a>
-                <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant font-instrument" href="/docs/">Docs</a>
-                <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant font-instrument flex items-center gap-1" href="https://github.com/cgens67/avidtune" target="_blank">
+            <div class="hidden md:flex items-center gap-1 bg-md-surface-container/90 p-1 rounded-full border border-md-outline-variant/50">
+                <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant" href="#features">Features</a>
+                <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant" href="#screenshots">Gallery</a>
+                <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant" href="#faq">FAQ</a>
+                <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant" href="/docs/">Docs</a>
+                <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant flex items-center gap-1" href="https://github.com/cgens67/avidtune" target="_blank">
                     GitHub <span class="material-symbols-outlined text-[15px] opacity-70">arrow_outward</span>
                 </a>
             </div>
 
             <!-- Trailing Expressive Actions -->
             <div class="flex items-center gap-2">
-                <!-- Theme Toggle Icon Button -->
-                <button id="theme-toggle" class="m3-icon-btn w-10 h-10 flex items-center justify-center bg-md-surface-container-high text-md-on-surface hover:bg-md-secondary-container hover:text-md-on-secondary-container" aria-label="Toggle Light/Dark Theme">
+                <button id="theme-toggle" class="m3-icon-btn w-10 h-10 flex items-center justify-center bg-md-surface-container-high text-md-on-surface hover:bg-md-secondary-container hover:text-md-on-secondary-container border border-md-outline-variant/40" aria-label="Toggle Light/Dark Theme">
                     <span id="theme-icon" class="material-symbols-outlined text-[20px]">dark_mode</span>
                 </button>
 
-                <!-- Primary Filled Action -->
-                <button class="trigger-download-modal m3-btn hidden sm:inline-flex items-center gap-2 bg-md-primary text-md-on-primary px-5 py-2.5 text-sm font-bold shadow-md hover:shadow-lg font-instrument">
+                <button class="trigger-download-modal m3-btn hidden sm:inline-flex items-center gap-2 bg-md-primary text-md-on-primary px-5 py-2.5 text-sm font-bold shadow-md">
                     <span class="material-symbols-outlined text-[18px]">download</span>
                     <span>Download</span>
                 </button>
 
-                <!-- Mobile Menu Toggle -->
-                <button id="mobile-menu-btn" class="md:hidden m3-btn flex items-center gap-1.5 px-4 py-2 bg-md-secondary-container text-md-on-secondary-container text-sm font-semibold font-instrument" aria-expanded="false" aria-label="Open navigation menu">
+                <button id="mobile-menu-btn" class="m3-btn md:hidden flex items-center gap-1.5 px-4 py-2 bg-md-secondary-container text-md-on-secondary-container text-sm font-semibold" aria-expanded="false" aria-label="Open navigation menu">
                     <span>Menu</span>
                     <span class="material-symbols-outlined text-[18px] transition-transform duration-300" id="mobile-menu-chevron">expand_more</span>
                 </button>
@@ -771,24 +765,24 @@
         </nav>
 
         <!-- Mobile Expressive Floating Menu Sheet -->
-        <div id="mobile-menu" class="pointer-events-none max-w-xs ml-auto mt-2.5 p-3 rounded-[28px] bg-md-surface-container-high/95 backdrop-blur-xl border border-md-outline-variant/60 shadow-2xl transform -translate-y-4 scale-95 opacity-0 transition-all duration-300 md:hidden flex flex-col gap-1" style="transition-timing-function: var(--md-spring-fast-spatial);">
-            <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-instrument font-medium flex items-center justify-between transition-colors" href="#features">
+        <div id="mobile-menu" class="pointer-events-none max-w-xs ml-auto mt-2.5 p-3 rounded-[28px] bg-md-surface-container-high border border-md-outline-variant shadow-2xl transform -translate-y-4 scale-95 opacity-0 transition-all duration-300 md:hidden flex flex-col gap-1" style="transition-timing-function: var(--md-spring-spatial);">
+            <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-medium flex items-center justify-between transition-colors" href="#features">
                 <span>Features</span><span class="material-symbols-outlined text-[18px] opacity-60">auto_awesome</span>
             </a>
-            <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-instrument font-medium flex items-center justify-between transition-colors" href="#screenshots">
+            <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-medium flex items-center justify-between transition-colors" href="#screenshots">
                 <span>Gallery</span><span class="material-symbols-outlined text-[18px] opacity-60">devices</span>
             </a>
-            <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-instrument font-medium flex items-center justify-between transition-colors" href="#faq">
+            <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-medium flex items-center justify-between transition-colors" href="#faq">
                 <span>FAQ</span><span class="material-symbols-outlined text-[18px] opacity-60">help</span>
             </a>
-            <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-instrument font-medium flex items-center justify-between transition-colors" href="/docs/">
+            <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-medium flex items-center justify-between transition-colors" href="/docs/">
                 <span>Documentation</span><span class="material-symbols-outlined text-[18px] opacity-60">menu_book</span>
             </a>
-            <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-instrument font-medium flex items-center justify-between transition-colors" href="https://github.com/cgens67/avidtune" target="_blank">
+            <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-medium flex items-center justify-between transition-colors" href="https://github.com/cgens67/avidtune" target="_blank">
                 <span>GitHub</span><span class="material-symbols-outlined text-[18px] opacity-60">open_in_new</span>
             </a>
             <div class="pt-1">
-                <button class="trigger-download-modal m3-btn w-full flex items-center justify-center gap-2 bg-md-primary text-md-on-primary px-5 py-3 text-sm font-bold shadow-md font-instrument">
+                <button class="trigger-download-modal m3-btn w-full flex items-center justify-center gap-2 bg-md-primary text-md-on-primary px-5 py-3 text-sm font-bold shadow-md">
                     <span class="material-symbols-outlined text-[18px]">download</span>
                     <span>Download App</span>
                 </button>
@@ -799,30 +793,29 @@
     <!-- =========================================================
          HERO SECTION
          ========================================================= -->
-    <main id="home" class="relative pt-28 md:pt-36 pb-16 overflow-hidden">
-        <section class="max-w-6xl mx-auto px-6 text-center relative z-10 reveal-up">
+    <main id="home" class="relative pt-28 md:pt-36 pb-16 overflow-x-clip">
+        <section class="max-w-5xl mx-auto px-6 text-center relative z-30 reveal-up">
 
-            <!-- Expressive Brand Badge + Morphing Shape Accent -->
-            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-md-surface-container-high/90 border border-md-outline-variant/60 shadow-sm mb-8 backdrop-blur-md">
-                <div class="relative w-7 h-7 flex items-center justify-center">
-                    <!-- M3 Expressive Scalloped Container -->
-                    <svg class="w-7 h-7 text-md-primary-container m3-morph-loader" viewBox="0 0 40 40" fill="currentColor">
+            <!-- Expressive Brand Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-md-surface-container-high border border-md-outline-variant/60 shadow-sm mb-7">
+                <div class="relative w-6 h-6 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-md-primary-container m3-morph-loader" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
                         <path d="M20 2C23.5 2 25.5 5.2 28.8 6.4C32.1 7.6 35.6 6.2 37.4 9.1C39.2 12 37 15.2 37.6 18.6C38.2 22 40.2 25.1 38.6 28.2C37 31.3 33.2 30.8 30.6 33C28 35.2 27.6 38.9 24.1 39.6C20.6 40.3 18.2 37.3 14.8 36.8C11.4 36.3 7.8 38.2 5.4 35.7C3 33.2 4.8 29.6 3.7 26.3C2.6 23 0.1 20.3 1.2 17C2.3 13.7 6.1 13.5 8.3 10.9C10.5 8.3 10.3 4.5 13.6 3.2C16.9 1.9 16.5 2 20 2Z"/>
                     </svg>
-                    <img src="/images/logo.png" alt="AvidTune" class="w-4 h-4 rounded-sm object-cover absolute" decoding="async" />
+                    <img src="/images/logo.png" alt="AvidTune" class="w-3.5 h-3.5 rounded-sm object-cover absolute" decoding="async" />
                 </div>
-                <span class="text-xs font-bold tracking-wider uppercase text-md-on-surface-variant font-geist">Material Design 3 Expressive</span>
+                <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-md-on-surface-variant">Material Design 3 Expressive</span>
             </div>
 
-            <!-- Emphasized Hero Headline -->
-            <h1 class="text-4xl sm:text-6xl md:text-[72px] font-extrabold mb-6 tracking-[-0.04em] text-md-on-surface font-sora leading-[1.04] max-w-4xl mx-auto">
+            <!-- Emphasized Hero Headline (Roboto Flex) -->
+            <h1 class="text-4xl sm:text-6xl md:text-[68px] font-extrabold mb-6 tracking-[-0.03em] text-md-on-surface leading-[1.08] max-w-4xl mx-auto">
                 More Than Just
-                <span class="relative inline-block px-4 py-0.5 mx-1 rounded-[22px] bg-md-primary-container text-md-on-primary-container transform -rotate-1 hover:rotate-1 transition-transform duration-300" style="transition-timing-function: var(--md-spring-fast-spatial);">
+                <span class="inline-block px-4 py-0.5 mx-1 rounded-[20px] bg-md-primary-container text-md-on-primary-container">
                     Music
                 </span>
             </h1>
 
-            <p class="text-md-on-surface-variant text-base md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-geist">
+            <p class="text-md-on-surface-variant text-base md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
                 An elegant, open-source YouTube Music client for Android crafted with expressive shapes, dynamic color, synchronized lyrics, and ad-free high-fidelity streaming.
             </p>
 
@@ -830,11 +823,11 @@
             <div class="flex flex-col items-center justify-center gap-4 mb-8">
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
 
-                    <!-- M3 Expressive Split Button with Quick Channel Menu -->
-                    <div class="relative w-full sm:w-auto flex justify-center">
-                        <div class="m3-split-group w-full sm:w-auto shadow-lg rounded-full">
-                            <button class="trigger-download-modal m3-split-main flex-1 sm:flex-initial flex items-center justify-center gap-2.5 bg-md-primary text-md-on-primary pl-7 pr-5 py-4 text-sm md:text-base font-bold font-instrument cursor-pointer">
-                                <span class="material-symbols-outlined text-[21px]">download</span>
+                    <!-- M3 Expressive Split Button with Solid Popover Menu -->
+                    <div class="relative w-full sm:w-auto flex justify-center z-40">
+                        <div class="m3-split-group w-full sm:w-auto shadow-lg rounded-[28px]">
+                            <button class="trigger-download-modal m3-split-main flex-1 sm:flex-initial flex items-center justify-center gap-2.5 bg-md-primary text-md-on-primary pl-7 pr-5 py-4 text-sm md:text-base font-bold cursor-pointer">
+                                <span class="material-symbols-outlined text-[20px]">download</span>
                                 <span>Download App</span>
                             </button>
                             <button id="hero-split-toggle" aria-expanded="false" aria-label="More download options" class="m3-split-toggle flex items-center justify-center bg-md-primary text-md-on-primary px-4 py-4 border-l border-md-on-primary/15 cursor-pointer">
@@ -842,64 +835,64 @@
                             </button>
                         </div>
 
-                        <!-- Expressive Split Menu Popover -->
-                        <div id="hero-split-menu" data-open="false" class="m3-split-menu absolute top-full mt-2.5 w-64 p-2 rounded-[24px] bg-md-surface-container-high border border-md-outline-variant shadow-2xl z-40 text-left">
-                            <a id="split-dl-latest" href="https://github.com/cgens67/avidtune/releases/latest" target="_blank" class="flex items-center gap-3 p-3 rounded-[16px] hover:bg-md-primary-container hover:text-md-on-primary-container transition-colors text-md-on-surface">
-                                <span class="w-9 h-9 rounded-xl bg-md-primary/10 text-md-primary flex items-center justify-center shrink-0">
+                        <!-- Solid Opaque Expressive Split Menu Popover -->
+                        <div id="hero-split-menu" data-open="false" class="m3-split-menu absolute top-full left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 sm:translate-x-0 mt-2.5 w-72 p-2 rounded-[24px] bg-md-surface-container-highest border border-md-outline-variant shadow-2xl z-50 text-left">
+                            <a id="split-dl-latest" href="https://github.com/cgens67/avidtune/releases/latest" target="_blank" class="flex items-center gap-3 p-3 rounded-[18px] hover:bg-md-primary-container hover:text-md-on-primary-container transition-colors text-md-on-surface">
+                                <span class="w-10 h-10 rounded-[14px] bg-md-primary/15 text-md-primary flex items-center justify-center shrink-0">
                                     <span class="material-symbols-outlined text-[20px]">verified</span>
                                 </span>
                                 <div class="min-w-0">
-                                    <div class="text-sm font-bold font-instrument leading-tight">Latest Stable</div>
-                                    <div id="split-latest-tag" class="text-xs opacity-75 truncate font-geist">Android 7.0+ APK</div>
+                                    <div class="text-sm font-bold leading-tight">Latest Stable</div>
+                                    <div id="split-latest-tag" class="text-xs opacity-75 truncate">Android 7.0+ APK</div>
                                 </div>
                             </a>
-                            <a id="split-dl-beta" href="https://github.com/cgens67/avidtune/releases" target="_blank" class="flex items-center gap-3 p-3 rounded-[16px] hover:bg-md-tertiary-container hover:text-md-on-tertiary-container transition-colors text-md-on-surface">
-                                <span class="w-9 h-9 rounded-xl bg-md-tertiary/10 text-md-tertiary flex items-center justify-center shrink-0">
+                            <a id="split-dl-beta" href="https://github.com/cgens67/avidtune/releases" target="_blank" class="flex items-center gap-3 p-3 rounded-[18px] hover:bg-md-tertiary-container hover:text-md-on-tertiary-container transition-colors text-md-on-surface">
+                                <span class="w-10 h-10 rounded-[14px] bg-md-tertiary/15 text-md-tertiary flex items-center justify-center shrink-0">
                                     <span class="material-symbols-outlined text-[20px]">science</span>
                                 </span>
                                 <div class="min-w-0">
-                                    <div class="text-sm font-bold font-instrument leading-tight">Beta Pre-release</div>
-                                    <div id="split-beta-tag" class="text-xs opacity-75 truncate font-geist">Experimental build</div>
+                                    <div class="text-sm font-bold leading-tight">Beta Pre-release</div>
+                                    <div id="split-beta-tag" class="text-xs opacity-75 truncate">Experimental build</div>
                                 </div>
                             </a>
-                            <a href="https://github.com/cgens67/avidtune/releases" target="_blank" class="flex items-center gap-3 p-3 rounded-[16px] hover:bg-md-secondary-container hover:text-md-on-secondary-container transition-colors text-md-on-surface">
-                                <span class="w-9 h-9 rounded-xl bg-md-surface-highest flex items-center justify-center shrink-0">
+                            <a href="https://github.com/cgens67/avidtune/releases" target="_blank" class="flex items-center gap-3 p-3 rounded-[18px] hover:bg-md-secondary-container hover:text-md-on-secondary-container transition-colors text-md-on-surface">
+                                <span class="w-10 h-10 rounded-[14px] bg-md-surface-container-low flex items-center justify-center shrink-0">
                                     <span class="material-symbols-outlined text-[20px]">history</span>
                                 </span>
                                 <div class="min-w-0">
-                                    <div class="text-sm font-bold font-instrument leading-tight">All Releases</div>
-                                    <div class="text-xs opacity-75 truncate font-geist">Changelogs & older APKs</div>
+                                    <div class="text-sm font-bold leading-tight">All Releases</div>
+                                    <div class="text-xs opacity-75 truncate">Changelogs &amp; older APKs</div>
                                 </div>
                             </a>
                         </div>
                     </div>
 
                     <!-- Secondary Expressive Tonal Button -->
-                    <a href="/docs/" class="m3-btn w-full sm:w-auto flex items-center justify-center gap-2.5 bg-md-secondary-container text-md-on-secondary-container px-7 py-4 text-sm md:text-base font-bold font-instrument shadow-sm">
+                    <a href="/docs/" class="m3-btn w-full sm:w-auto flex items-center justify-center gap-2.5 bg-md-secondary-container text-md-on-secondary-container px-7 py-4 text-sm md:text-base font-bold shadow-sm">
                         <span class="material-symbols-outlined text-[20px]">menu_book</span>
                         <span>Documentation</span>
                     </a>
                 </div>
 
-                <!-- Release Channel Chips & Live Stats Pills -->
-                <div class="flex flex-wrap items-center justify-center gap-2.5 mt-3 font-geist text-xs">
-                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-md-primary-container/70 text-md-on-primary-container font-semibold">
+                <!-- Release Channel Chips -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 mt-2 text-xs">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-md-primary-container/80 text-md-on-primary-container font-semibold">
                         <span class="w-2 h-2 rounded-full bg-md-primary"></span>
                         Stable • Android 7.0+
                     </span>
-                    <a href="#beta-channel" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-md-tertiary-container/70 text-md-on-tertiary-container font-semibold hover:scale-105 transition-transform" style="transition-timing-function: var(--md-spring-fast-spatial);">
+                    <a href="#beta-channel" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-md-tertiary-container/80 text-md-on-tertiary-container font-semibold hover:opacity-90 transition-opacity">
                         <span class="material-symbols-outlined text-[14px]">science</span>
                         <span>Beta Pre-release builds</span>
                     </a>
                 </div>
 
                 <!-- Analog Odometer Stats inside M3 Tonal Chips -->
-                <div class="flex flex-wrap items-center justify-center gap-3 mt-1 text-xs font-geist text-md-on-surface-variant select-none">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-md-surface-container border border-md-outline-variant/40">
+                <div class="flex flex-wrap items-center justify-center gap-3 mt-1 text-xs text-md-on-surface-variant select-none">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-md-surface-container border border-md-outline-variant/50">
                         <span class="material-symbols-outlined text-[16px] text-md-primary icon-filled">star</span>
                         <span id="github-stars-hero" class="font-semibold text-md-on-surface">— GitHub stars</span>
                     </div>
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-md-surface-container border border-md-outline-variant/40">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-md-surface-container border border-md-outline-variant/50">
                         <span class="material-symbols-outlined text-[16px] text-md-primary">download</span>
                         <span id="total-downloads-hero" class="font-semibold text-md-on-surface">— total downloads</span>
                     </div>
@@ -908,23 +901,19 @@
         </section>
 
         <!-- Hero Expressive Showcase Stage -->
-        <section class="relative max-w-4xl mx-auto mt-10 px-6 flex flex-col items-center justify-center reveal-up" style="animation-delay: 140ms;">
-            <!-- Decorative Floating M3 Expressive Shapes -->
+        <section class="relative max-w-4xl mx-auto mt-10 px-6 flex flex-col items-center justify-center reveal-up" style="animation-delay: 120ms;">
             <div class="relative flex items-center justify-center">
-                <!-- Soft Geometric Cookie Shape Behind Phone -->
-                <svg class="hidden md:block absolute -left-24 top-12 w-28 h-28 text-md-primary-container/80 -z-10 transform -rotate-12 transition-transform duration-700 hover:rotate-12" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                <svg class="hidden md:block absolute -left-24 top-12 w-28 h-28 text-md-primary-container/85 -z-10 transform -rotate-12" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
                     <path d="M50 4C60.2 4 65.5 13.8 74.9 17.6C84.3 21.4 94.6 17.5 96 27.6C97.4 37.7 88.2 44.3 88.2 54.5C88.2 64.7 97.4 71.3 94.3 81C91.2 90.7 80.1 88.2 71.6 93.6C63.1 99 57.5 96 50 96C42.5 96 36.9 99 28.4 93.6C19.9 88.2 8.8 90.7 5.7 81C2.6 71.3 11.8 64.7 11.8 54.5C11.8 44.3 2.6 37.7 4 27.6C5.4 17.5 15.7 21.4 25.1 17.6C34.5 13.8 39.8 4 50 4Z"/>
                 </svg>
-                <!-- Clover Shape -->
                 <svg class="hidden md:block absolute -right-24 bottom-16 w-24 h-24 text-md-tertiary-container/90 -z-10 transform rotate-12" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
                     <rect x="14" y="14" width="72" height="72" rx="26" transform="rotate(22 50 50)"/>
                 </svg>
 
-                <!-- Center Hero Device Frame -->
-                <div class="relative z-20 w-64 md:w-[300px] aspect-[9/19] bg-neutral-950 rounded-[3rem] p-3 border-[6px] border-md-outline-variant/70 shadow-2xl transition-transform duration-500 hover:-translate-y-2" style="transition-timing-function: var(--md-spring-default-spatial);">
+                <div class="relative z-20 w-64 md:w-[300px] aspect-[9/19] bg-neutral-950 rounded-[3rem] p-3 border-[6px] border-md-outline-variant/75 shadow-2xl">
                     <div class="absolute top-3 left-1/2 -translate-x-1/2 w-24 h-5 bg-neutral-950 rounded-b-2xl z-30"></div>
                     <div class="w-full h-full rounded-[2.25rem] overflow-hidden bg-neutral-950">
-                        <img alt="AvidTune Lyrics & Player Preview" class="w-full h-full object-cover" src="/images/lyricsscreen.jpg">
+                        <img alt="AvidTune Lyrics &amp; Player Preview" class="w-full h-full object-cover" src="/images/lyricsscreen.jpg">
                     </div>
                 </div>
             </div>
@@ -932,81 +921,81 @@
     </main>
 
     <!-- =========================================================
-         SHOWCASE / GALLERY (Staggered Mockups with Parallax)
+         SHOWCASE / GALLERY (Even on Mobile, Staggered on Desktop)
          ========================================================= -->
-    <section id="screenshots" class="w-full pt-20 pb-24">
-        <div class="max-w-7xl mx-auto px-6 md:px-12 text-center mb-12 reveal-up">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-bold uppercase tracking-widest mb-5 font-geist">
+    <section id="screenshots" class="w-full pt-16 pb-20">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 text-center mb-10 reveal-up">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-bold uppercase tracking-widest mb-5">
                 <span class="material-symbols-outlined text-[15px]">palette</span>
                 <span>Adaptive Aesthetics</span>
             </div>
-            <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-5 tracking-[-0.03em] leading-[1.08] text-md-on-surface font-sora">
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-5 tracking-[-0.025em] leading-[1.08] text-md-on-surface">
                 Immersive,<br />dynamic playback.
             </h2>
-            <p class="text-md-on-surface-variant text-base md:text-lg max-w-2xl mx-auto font-geist leading-relaxed">
+            <p class="text-md-on-surface-variant text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
                 Experience a music player that adapts its tonal palette, expressive controls, and motion physics to every beat and album cover.
             </p>
         </div>
 
-        <div class="relative w-full pt-4 mockup-container">
-            <div id="dynamic-mockups" class="flex justify-start md:justify-center items-center md:items-end gap-6 md:gap-10 px-6 md:px-12 overflow-x-auto no-scrollbar min-h-[540px] md:min-h-[700px] snap-x snap-mandatory pt-10 pb-20">
+        <div class="relative w-full mockup-container">
+            <div id="dynamic-mockups" class="flex justify-start md:justify-center items-start md:items-end gap-5 md:gap-10 px-6 md:px-12 overflow-x-auto no-scrollbar md:min-h-[680px] snap-x snap-mandatory pt-6 pb-14">
                 <!-- Injected via JS -->
             </div>
         </div>
     </section>
 
     <!-- =========================================================
-         INTERACTIVE FEATURES CAROUSEL (Wavy Progress + Connected Controls)
+         INTERACTIVE FEATURES CAROUSEL (True M3 Wavy Progress)
          ========================================================= -->
-    <section id="features-carousel" class="w-full max-w-7xl mx-auto px-6 md:px-12 py-16 reveal-up">
-        <div class="rounded-[36px] bg-md-surface-container-low border border-md-outline-variant/50 p-8 md:p-14 shadow-sm">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 items-center">
+    <section id="features-carousel" class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 reveal-up">
+        <div class="rounded-[36px] bg-md-surface-container-low border border-md-outline-variant/50 p-7 md:p-14 shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
 
                 <!-- Left: Expressive Copy & Connected Controls -->
-                <div class="flex flex-col justify-between order-2 lg:order-1 min-h-[340px]">
-                    <div id="carousel-content" class="carousel-text-transition min-h-[230px]">
-                        <div id="slide-tagline" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.16em] font-bold bg-md-primary-container text-md-on-primary-container mb-6 font-geist">
+                <div class="flex flex-col justify-between order-2 lg:order-1">
+                    <div id="carousel-content" class="carousel-text-transition min-h-[210px] sm:min-h-[230px]">
+                        <div id="slide-tagline" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.14em] font-bold bg-md-primary-container text-md-on-primary-container mb-5">
                             PREMIUM EXPERIENCE
                         </div>
-                        <h2 id="slide-title" class="text-3xl md:text-5xl font-extrabold text-md-on-surface tracking-tight leading-[1.1] mb-5 font-sora">
+                        <h2 id="slide-title" class="text-3xl md:text-5xl font-extrabold text-md-on-surface tracking-tight leading-[1.12] mb-4">
                             Synced Lyrics
                         </h2>
-                        <p id="slide-desc" class="text-md-on-surface-variant font-geist text-base md:text-lg leading-relaxed max-w-xl mb-8">
+                        <p id="slide-desc" class="text-md-on-surface-variant text-base md:text-lg leading-relaxed max-w-xl mb-6">
                             Sing along with synchronized lyrics that follow every word in real-time. Experience your YouTube Music playlists like never before.
                         </p>
                     </div>
 
-                    <!-- Expressive Controls + Wavy Progress Indicator -->
-                    <div class="flex flex-col gap-6 w-full">
+                    <!-- Expressive Controls + True M3 LinearWavyProgressIndicator -->
+                    <div class="flex flex-col gap-5 w-full mt-2">
                         <!-- Morphing Pill Dots -->
                         <div class="flex gap-2 items-center" id="pagination-dots"></div>
 
                         <div class="flex flex-wrap items-center gap-4">
-                            <!-- M3 Expressive Connected Button Group -->
+                            <!-- Connected Media Controls (Zero-glitch radii) -->
                             <div class="inline-flex items-center gap-1" role="group" aria-label="Carousel controls">
-                                <button id="btn-prev" class="m3-connected-btn w-12 h-12 bg-md-surface-container-highest text-md-on-surface hover:bg-md-secondary-container hover:text-md-on-secondary-container flex items-center justify-center" aria-label="Previous slide">
+                                <button id="btn-prev" class="m3-media-btn m3-media-btn--prev bg-md-surface-container-highest text-md-on-surface hover:bg-md-secondary-container hover:text-md-on-secondary-container flex items-center justify-center" aria-label="Previous slide">
                                     <span class="material-symbols-outlined">arrow_back</span>
                                 </button>
-                                <button id="btn-play-pause" aria-pressed="false" class="m3-connected-btn w-12 h-12 bg-md-surface-container-highest text-md-on-surface hover:bg-md-secondary-container hover:text-md-on-secondary-container flex items-center justify-center" aria-label="Pause autoplay">
+                                <button id="btn-play-pause" aria-pressed="false" class="m3-media-btn m3-media-btn--toggle bg-md-primary-container text-md-on-primary-container flex items-center justify-center" aria-label="Pause autoplay">
                                     <span id="play-pause-icon" class="material-symbols-outlined icon-filled">pause</span>
                                 </button>
-                                <button id="btn-next" class="m3-connected-btn w-12 h-12 bg-md-surface-container-highest text-md-on-surface hover:bg-md-secondary-container hover:text-md-on-secondary-container flex items-center justify-center" aria-label="Next slide">
+                                <button id="btn-next" class="m3-media-btn m3-media-btn--next bg-md-surface-container-highest text-md-on-surface hover:bg-md-secondary-container hover:text-md-on-secondary-container flex items-center justify-center" aria-label="Next slide">
                                     <span class="material-symbols-outlined">arrow_forward</span>
                                 </button>
                             </div>
 
-                            <!-- M3 Expressive Wavy Linear Progress Indicator -->
-                            <div class="flex-1 min-w-[140px] max-w-[200px] h-5 flex items-center" aria-hidden="true">
-                                <div class="relative w-full h-4 overflow-hidden flex items-center">
-                                    <!-- Inactive Track -->
-                                    <div class="w-full h-1 rounded-full bg-md-surface-highest"></div>
-                                    <!-- Active Wavy Fill -->
-                                    <div id="autoplay-progress" class="absolute left-0 top-0 bottom-0 overflow-hidden" style="width: 0%;">
-                                        <svg class="h-4 w-[240px] text-md-primary m3-wavy-pattern" viewBox="0 0 240 16" fill="none" preserveAspectRatio="none">
-                                            <path d="M0 8 Q 6 2, 12 8 T 24 8 T 36 8 T 48 8 T 60 8 T 72 8 T 84 8 T 96 8 T 108 8 T 120 8 T 132 8 T 144 8 T 156 8 T 168 8 T 180 8 T 192 8 T 204 8 T 216 8 T 228 8 T 240 8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-                                        </svg>
-                                    </div>
+                            <!-- True M3 LinearWavyProgressIndicator (No Overlapping Lines) -->
+                            <div class="flex-1 min-w-[140px] max-w-[220px] h-5 relative flex items-center" aria-hidden="true">
+                                <!-- Active Wavy Segment (0% -> P%) -->
+                                <div id="wavy-active-wrap" class="absolute left-0 top-0 bottom-0 overflow-hidden flex items-center" style="width: 0%;">
+                                    <svg id="wavy-wave-svg" class="h-4 w-[264px] shrink-0 text-md-primary m3-wavy-svg" viewBox="0 0 264 16" fill="none" preserveAspectRatio="none">
+                                        <path d="M0 8 Q 6 2, 12 8 T 24 8 T 36 8 T 48 8 T 60 8 T 72 8 T 84 8 T 96 8 T 108 8 T 120 8 T 132 8 T 144 8 T 156 8 T 168 8 T 180 8 T 192 8 T 204 8 T 216 8 T 228 8 T 240 8 T 252 8 T 264 8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+                                    </svg>
                                 </div>
+                                <!-- Inactive Straight Track (P% + gap -> 100%) -->
+                                <div id="wavy-inactive-wrap" class="absolute top-1/2 -translate-y-1/2 right-0 h-[3.2px] rounded-full bg-md-surface-container-highest" style="left: 0%;"></div>
+                                <!-- End Stop Dot -->
+                                <span class="absolute right-0 top-1/2 -translate-y-1/2 w-1 h-1 rounded-full bg-md-primary"></span>
                             </div>
                         </div>
                     </div>
@@ -1014,8 +1003,8 @@
 
                 <!-- Right: Device Mockup -->
                 <div class="flex justify-center items-center order-1 lg:order-2 w-full">
-                    <div class="relative w-[240px] md:w-[290px] aspect-[9/19.5] rounded-[2.6rem] border-[6px] border-md-outline-variant/70 bg-neutral-950 overflow-hidden shadow-2xl">
-                        <img id="slide-img" class="w-full h-full object-cover transition-all duration-500" style="transition-timing-function: var(--md-spring-default-spatial);" src="/images/lyricsscreen.jpg" alt="Feature Slide">
+                    <div class="relative w-[235px] md:w-[290px] aspect-[9/19.5] rounded-[2.6rem] border-[6px] border-md-outline-variant/75 bg-neutral-950 overflow-hidden shadow-2xl">
+                        <img id="slide-img" class="w-full h-full object-cover transition-all duration-300" src="/images/lyricsscreen.jpg" alt="Feature Slide">
                     </div>
                 </div>
 
@@ -1029,10 +1018,10 @@
     <section id="features" class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 reveal-up">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
 
-            <!-- Card 01 (Wide Featured Card) -->
-            <div class="m3-expressive-card lg:col-span-2 bg-md-primary-container text-md-on-primary-container p-8 md:p-10 flex flex-col justify-between min-h-[260px] border border-md-outline-variant/20">
+            <!-- Card 01 -->
+            <div class="m3-expressive-card lg:col-span-2 bg-md-primary-container text-md-on-primary-container p-8 md:p-10 flex flex-col justify-between min-h-[250px] border border-md-outline-variant/25">
                 <div class="flex items-start justify-between gap-4 mb-6">
-                    <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-lowest/80 text-md-on-surface text-xs font-bold tracking-widest uppercase font-geist">
+                    <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest/90 text-md-on-surface text-xs font-bold tracking-widest uppercase">
                         01 / Brand Promise
                     </span>
                     <div class="m3-card-shape-badge w-12 h-12 rounded-2xl bg-md-primary text-md-on-primary flex items-center justify-center shadow-sm">
@@ -1040,17 +1029,17 @@
                     </div>
                 </div>
                 <div>
-                    <h3 class="text-2xl md:text-3xl font-bold mb-3 tracking-tight font-sora">Ad-Free &amp; Open Source</h3>
-                    <p class="text-sm md:text-base leading-relaxed max-w-2xl opacity-90 font-geist">
+                    <h3 class="text-2xl md:text-3xl font-bold mb-3 tracking-tight">Ad-Free &amp; Open Source</h3>
+                    <p class="text-sm md:text-base leading-relaxed max-w-2xl opacity-90">
                         Seamless background playback with high-fidelity streams from YouTube Music, completely ad-free forever. Open-source code for complete transparency.
                     </p>
                 </div>
             </div>
 
             <!-- Card 02 -->
-            <div class="m3-expressive-card bg-md-surface-container-high text-md-on-surface p-8 md:p-9 flex flex-col justify-between min-h-[260px] border border-md-outline-variant/40">
+            <div class="m3-expressive-card bg-md-surface-container-high text-md-on-surface p-8 md:p-9 flex flex-col justify-between min-h-[250px] border border-md-outline-variant/45">
                 <div class="flex items-start justify-between gap-4 mb-6">
-                    <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest text-md-on-surface-variant text-xs font-bold tracking-widest uppercase font-geist">
+                    <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest text-md-on-surface-variant text-xs font-bold tracking-widest uppercase">
                         02 / Core
                     </span>
                     <div class="m3-card-shape-badge w-12 h-12 rounded-full bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center">
@@ -1058,17 +1047,17 @@
                     </div>
                 </div>
                 <div>
-                    <h3 class="text-xl md:text-2xl font-bold mb-3 tracking-tight font-sora">Offline Mode</h3>
-                    <p class="text-md-on-surface-variant text-sm leading-relaxed font-geist">
+                    <h3 class="text-xl md:text-2xl font-bold mb-3 tracking-tight">Offline Mode</h3>
+                    <p class="text-md-on-surface-variant text-sm leading-relaxed">
                         Download and cache tracks onto your device. Intelligent storage management keeps your offline library neat automatically.
                     </p>
                 </div>
             </div>
 
             <!-- Card 03 -->
-            <div class="m3-expressive-card bg-md-surface-container text-md-on-surface p-8 md:p-9 flex flex-col justify-between min-h-[250px] border border-md-outline-variant/40">
+            <div class="m3-expressive-card bg-md-surface-container text-md-on-surface p-8 md:p-9 flex flex-col justify-between min-h-[240px] border border-md-outline-variant/45">
                 <div class="flex items-start justify-between gap-4 mb-6">
-                    <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest text-md-on-surface-variant text-xs font-bold tracking-widest uppercase font-geist">
+                    <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest text-md-on-surface-variant text-xs font-bold tracking-widest uppercase">
                         03 / Ecosystem
                     </span>
                     <div class="m3-card-shape-badge w-12 h-12 rounded-[16px] bg-md-tertiary-container text-md-on-tertiary-container flex items-center justify-center">
@@ -1076,17 +1065,17 @@
                     </div>
                 </div>
                 <div>
-                    <h3 class="text-xl font-bold mb-3 tracking-tight font-sora">YouTube Integration</h3>
-                    <p class="text-md-on-surface-variant text-sm leading-relaxed font-geist">
+                    <h3 class="text-xl font-bold mb-3 tracking-tight">YouTube Integration</h3>
+                    <p class="text-md-on-surface-variant text-sm leading-relaxed">
                         Sync your account to access your personalized libraries, playlists, and recommendations effortlessly.
                     </p>
                 </div>
             </div>
 
             <!-- Card 04 -->
-            <div class="m3-expressive-card bg-md-surface-container text-md-on-surface p-8 md:p-9 flex flex-col justify-between min-h-[250px] border border-md-outline-variant/40">
+            <div class="m3-expressive-card bg-md-surface-container text-md-on-surface p-8 md:p-9 flex flex-col justify-between min-h-[240px] border border-md-outline-variant/45">
                 <div class="flex items-start justify-between gap-4 mb-6">
-                    <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest text-md-on-surface-variant text-xs font-bold tracking-widest uppercase font-geist">
+                    <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest text-md-on-surface-variant text-xs font-bold tracking-widest uppercase">
                         04 / Ethics
                     </span>
                     <div class="m3-card-shape-badge w-12 h-12 rounded-[16px] bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center">
@@ -1094,17 +1083,17 @@
                     </div>
                 </div>
                 <div>
-                    <h3 class="text-xl font-bold mb-3 tracking-tight font-sora">100% Privacy-First</h3>
-                    <p class="text-md-on-surface-variant text-sm leading-relaxed font-geist">
+                    <h3 class="text-xl font-bold mb-3 tracking-tight">100% Privacy-First</h3>
+                    <p class="text-md-on-surface-variant text-sm leading-relaxed">
                         Zero trackers or telemetry. All your listening history, stats, and custom preferences remain local to your device.
                     </p>
                 </div>
             </div>
 
-            <!-- Card 05 (Interactive M3 Expressive Dynamic Color Switcher!) -->
-            <div class="m3-expressive-card bg-md-tertiary-container text-md-on-tertiary-container p-8 md:p-9 flex flex-col justify-between min-h-[250px] border border-md-outline-variant/20">
+            <!-- Card 05 (Live Dynamic Color Seed Switcher) -->
+            <div class="m3-expressive-card bg-md-tertiary-container text-md-on-tertiary-container p-8 md:p-9 flex flex-col justify-between min-h-[240px] border border-md-outline-variant/25">
                 <div class="flex items-start justify-between gap-4 mb-4">
-                    <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-lowest/85 text-md-on-surface text-xs font-bold tracking-widest uppercase font-geist">
+                    <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest/90 text-md-on-surface text-xs font-bold tracking-widest uppercase">
                         05 / Dynamic Color
                     </span>
                     <div class="m3-card-shape-badge w-12 h-12 rounded-2xl bg-md-tertiary text-md-on-tertiary flex items-center justify-center">
@@ -1112,12 +1101,11 @@
                     </div>
                 </div>
                 <div>
-                    <h3 class="text-xl font-bold mb-2 tracking-tight font-sora">Material Design 3</h3>
-                    <p class="text-sm leading-relaxed opacity-90 font-geist mb-4">
+                    <h3 class="text-xl font-bold mb-2 tracking-tight">Material Design 3</h3>
+                    <p class="text-sm leading-relaxed opacity-90 mb-4">
                         Test dynamic color palettes live across the page:
                     </p>
-                    <!-- Interactive Seed Pills -->
-                    <div class="flex items-center gap-2" role="group" aria-label="Dynamic Color Seed">
+                    <div class="flex items-center gap-2.5" role="group" aria-label="Dynamic Color Seed">
                         <button data-seed-btn="teal" aria-pressed="true" title="AvidTune Teal" class="seed-pill m3-icon-btn w-8 h-8 rounded-full bg-[#006A66] border-2 border-white shadow-sm ring-2 ring-md-on-tertiary-container/60 scale-110"></button>
                         <button data-seed-btn="cobalt" aria-pressed="false" title="Cobalt Blue" class="seed-pill m3-icon-btn w-8 h-8 rounded-full bg-[#2B5BB5] border-2 border-white/80 shadow-sm opacity-80 hover:opacity-100"></button>
                         <button data-seed-btn="violet" aria-pressed="false" title="Expressive Violet" class="seed-pill m3-icon-btn w-8 h-8 rounded-full bg-[#6750A4] border-2 border-white/80 shadow-sm opacity-80 hover:opacity-100"></button>
@@ -1132,21 +1120,21 @@
     <!-- =========================================================
          COMMUNITY & LEAD DEVELOPER SECTION
          ========================================================= -->
-    <section id="community" class="w-full max-w-7xl mx-auto px-6 md:px-12 py-16 reveal-up">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+    <section id="community" class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 reveal-up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
             <!-- Left: Vision Container -->
             <div class="lg:col-span-7 xl:col-span-8 rounded-[32px] bg-md-surface-container-low border border-md-outline-variant/50 p-8 md:p-12 flex flex-col justify-between">
                 <div>
-                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-bold uppercase tracking-wider mb-6 font-geist">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-bold uppercase tracking-wider mb-6">
                         <span class="material-symbols-outlined text-[15px]">groups</span>
                         Open Source Community
                     </span>
-                    <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-md-on-surface font-sora leading-[1.08] mb-6">
+                    <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-md-on-surface leading-[1.08] mb-6">
                         More Than Just a Project
                     </h2>
 
-                    <div class="space-y-4 text-md-on-surface-variant font-geist text-base md:text-lg leading-relaxed mb-10 max-w-2xl">
+                    <div class="space-y-4 text-md-on-surface-variant text-base md:text-lg leading-relaxed mb-10 max-w-2xl">
                         <p>
                             AvidTune is a free and open-source music player for Android that brings together the best features from modern music apps. Built with expressive design principles, it offers a fluid, personalized experience that adapts to your style.
                         </p>
@@ -1157,33 +1145,32 @@
                 </div>
 
                 <div>
-                    <a href="https://github.com/cgens67/avidtune" target="_blank" class="m3-btn inline-flex items-center justify-center gap-2.5 bg-md-primary text-md-on-primary px-7 py-3.5 text-sm font-bold shadow-md font-instrument w-full sm:w-auto">
+                    <a href="https://github.com/cgens67/avidtune" target="_blank" class="m3-btn inline-flex items-center justify-center gap-2.5 bg-md-primary text-md-on-primary px-7 py-3.5 text-sm font-bold shadow-md w-full sm:w-auto">
                         <span class="material-symbols-outlined text-[20px]">call_split</span>
                         <span>Contribute on GitHub</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Right: Lead Developer Card with M3 Scalloped Avatar -->
+            <!-- Right: Lead Developer Card -->
             <div class="lg:col-span-5 xl:col-span-4 rounded-[32px] bg-md-surface-container-high border border-md-outline-variant/50 p-8 md:p-10 flex flex-col items-center justify-center text-center group">
-                <!-- M3 Expressive Scalloped Avatar Container -->
                 <div class="relative w-32 h-32 mb-6 flex items-center justify-center">
-                    <svg class="w-32 h-32 text-md-primary-container transition-transform duration-500 group-hover:rotate-12 group-hover:scale-105" style="transition-timing-function: var(--md-spring-default-spatial);" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                    <svg class="w-32 h-32 text-md-primary-container transition-transform duration-500 group-hover:rotate-12" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
                         <path d="M50 2C59.5 2 64.6 10.7 73.2 14.3C81.8 17.9 91.3 14.4 94.5 23.1C97.7 31.8 89.8 38.8 90.8 48.2C91.8 57.6 99.6 64.9 95.8 73.5C92 82.1 82 81 74.3 86.7C66.6 92.4 63.4 99 54 98C44.6 97 41.2 89.9 32.1 87.1C23 84.3 13.7 87.3 8.4 79.4C3.1 71.5 9.1 63.4 7.7 54C6.3 44.6 0 38.2 3.8 29.6C7.6 21 17.7 21.8 25.1 15.8C32.5 9.8 40.5 2 50 2Z"/>
                     </svg>
-                    <img src="https://avatars.githubusercontent.com/u/237695506?v=4" alt="cgens67" class="w-24 h-24 object-cover rounded-[26px] border-2 border-md-surface-lowest shadow-md absolute transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
+                    <img src="https://avatars.githubusercontent.com/u/237695506?v=4" alt="cgens67" class="w-24 h-24 object-cover rounded-[26px] border-2 border-md-surface-container-lowest shadow-md absolute" loading="lazy" decoding="async" />
                 </div>
 
-                <h3 class="text-2xl font-bold text-md-on-surface mb-1 tracking-tight font-sora">cgens67</h3>
-                <span class="inline-flex items-center px-3 py-1 rounded-full bg-md-secondary-container text-md-on-secondary-container text-[11px] font-bold uppercase tracking-widest mb-4 font-geist">
+                <h3 class="text-2xl font-bold text-md-on-surface mb-1 tracking-tight">cgens67</h3>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-md-secondary-container text-md-on-secondary-container text-[11px] font-bold uppercase tracking-widest mb-4">
                     Lead Developer
                 </span>
 
-                <p class="text-md-on-surface-variant font-geist text-sm leading-relaxed mb-7 max-w-xs">
+                <p class="text-md-on-surface-variant text-sm leading-relaxed mb-7 max-w-xs">
                     Creator and lead developer. Passionate about building expressive, open-source Android experiences.
                 </p>
 
-                <a href="https://github.com/cgens67" target="_blank" class="m3-btn flex items-center justify-center gap-2 bg-md-surface-container-lowest border border-md-outline-variant text-md-on-surface px-7 py-3 text-sm font-bold shadow-sm w-full font-instrument hover:bg-md-secondary-container hover:text-md-on-secondary-container">
+                <a href="https://github.com/cgens67" target="_blank" class="m3-btn flex items-center justify-center gap-2 bg-md-surface-container-lowest border border-md-outline-variant text-md-on-surface px-7 py-3 text-sm font-bold shadow-sm w-full hover:bg-md-secondary-container hover:text-md-on-secondary-container">
                     <span class="material-symbols-outlined text-[18px]">account_circle</span>
                     <span>View Profile</span>
                 </a>
@@ -1198,14 +1185,14 @@
     <section class="w-full max-w-5xl mx-auto px-6 md:px-12 pb-12 reveal-up">
         <div class="rounded-[32px] bg-md-secondary-container text-md-on-secondary-container p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-md-outline-variant/30">
             <div class="max-w-xl">
-                <h2 class="text-3xl md:text-4xl font-bold tracking-tight font-sora leading-tight mb-3">
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-3">
                     Love the Project?
                 </h2>
-                <p class="font-geist text-base md:text-lg opacity-90 leading-relaxed">
+                <p class="text-base md:text-lg opacity-90 leading-relaxed">
                     AvidTune is built with passion and shared completely for free. Support the project by starring our repository on GitHub!
                 </p>
             </div>
-            <a href="https://github.com/cgens67/avidtune" target="_blank" class="m3-btn shrink-0 inline-flex items-center justify-center gap-2.5 bg-md-primary text-md-on-primary px-7 py-4 text-sm font-bold shadow-md w-full md:w-auto font-instrument">
+            <a href="https://github.com/cgens67/avidtune" target="_blank" class="m3-btn shrink-0 inline-flex items-center justify-center gap-2.5 bg-md-primary text-md-on-primary px-7 py-4 text-sm font-bold shadow-md w-full md:w-auto">
                 <span class="material-symbols-outlined text-[20px] text-amber-300 icon-filled">star</span>
                 <span>Star on GitHub</span>
             </a>
@@ -1221,19 +1208,19 @@
                 <span class="material-symbols-outlined text-[32px]">download_for_offline</span>
             </div>
 
-            <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-md-on-surface font-sora leading-[1.08] mb-5">
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-md-on-surface leading-[1.08] mb-5">
                 Ready to try AvidTune?
             </h2>
-            <p class="text-md-on-surface-variant font-geist text-base md:text-lg max-w-xl mb-8 leading-relaxed">
+            <p class="text-md-on-surface-variant text-base md:text-lg max-w-xl mb-8 leading-relaxed">
                 Take control of your music listening experience today. Enjoy a fast, ad-free, and deeply customizable open-source player.
             </p>
 
             <div class="flex flex-col items-center justify-center gap-3 w-full sm:w-auto">
-                <button class="trigger-download-modal m3-btn flex items-center justify-center gap-2.5 bg-md-primary text-md-on-primary px-8 py-4 text-base font-bold shadow-lg w-full sm:w-auto font-instrument">
+                <button class="trigger-download-modal m3-btn flex items-center justify-center gap-2.5 bg-md-primary text-md-on-primary px-8 py-4 text-base font-bold shadow-lg w-full sm:w-auto">
                     <span class="material-symbols-outlined text-[20px]">download</span>
                     <span>Download App</span>
                 </button>
-                <div class="inline-flex items-center gap-2 text-xs font-geist text-md-on-surface-variant select-none">
+                <div class="inline-flex items-center gap-2 text-xs text-md-on-surface-variant select-none">
                     <span class="px-2.5 py-0.5 rounded-full bg-md-primary-container text-md-on-primary-container text-[10px] font-bold tracking-wider uppercase">Stable</span>
                     <span>for Android 7.0+</span>
                 </div>
@@ -1247,17 +1234,17 @@
     <section id="beta-channel" class="w-full max-w-5xl mx-auto px-6 md:px-12 pb-16 reveal-up">
         <div class="rounded-[32px] bg-md-tertiary-container/50 border border-md-outline-variant/50 p-8 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div class="md:col-span-8 text-left">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-md-tertiary-container text-md-on-tertiary-container mb-4 select-none font-geist">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide bg-md-tertiary-container text-md-on-tertiary-container mb-4 select-none">
                     <span class="material-symbols-outlined text-[15px]">science</span>
                     Pre-releases
                 </span>
-                <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-md-on-surface font-sora leading-tight mb-4">
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-md-on-surface leading-tight mb-4">
                     Try the Beta
                 </h2>
-                <p class="text-md-on-surface-variant font-geist text-base md:text-lg max-w-xl leading-relaxed mb-5">
+                <p class="text-md-on-surface-variant text-base md:text-lg max-w-xl leading-relaxed mb-5">
                     Get bleeding-edge updates built directly from the latest source code commits. Preview new features and fixes before stable release.
                 </p>
-                <div class="text-xs text-md-on-surface-variant leading-relaxed font-geist flex items-start gap-2 max-w-xl">
+                <div class="text-xs text-md-on-surface-variant leading-relaxed flex items-start gap-2 max-w-xl">
                     <span class="material-symbols-outlined text-md-tertiary text-[18px] select-none shrink-0 mt-0.5">info</span>
                     <span>
                         <strong>Note:</strong> Beta builds may contain experimental features and are intended for testing and feedback.
@@ -1266,11 +1253,11 @@
             </div>
 
             <div class="md:col-span-4 flex flex-col items-stretch md:items-end justify-center w-full select-none">
-                <a id="dl-btn-beta-section" href="#" class="m3-btn flex items-center justify-center gap-2.5 bg-md-tertiary text-md-on-tertiary px-7 py-4 text-sm font-bold shadow-md w-full font-instrument">
+                <a id="dl-btn-beta-section" href="#" class="m3-btn flex items-center justify-center gap-2.5 bg-md-tertiary text-md-on-tertiary px-7 py-4 text-sm font-bold shadow-md w-full">
                     <span class="material-symbols-outlined text-[20px]">science</span>
                     <span>Download Beta</span>
                 </a>
-                <div class="flex items-center gap-2 text-[11px] font-geist text-md-on-surface-variant mt-3 w-full justify-center md:justify-end">
+                <div class="flex items-center gap-2 text-[11px] text-md-on-surface-variant mt-3 w-full justify-center md:justify-end">
                     <span class="px-2 py-0.5 rounded-full bg-md-tertiary-container text-md-on-tertiary-container text-[10px] font-bold uppercase tracking-wider">Pre-release</span>
                     <span>Direct GitHub Build</span>
                 </div>
@@ -1283,86 +1270,81 @@
          ========================================================= -->
     <section id="faq" class="w-full max-w-4xl mx-auto px-6 md:px-12 pb-28 reveal-up">
         <div class="text-center mb-10">
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-bold uppercase tracking-wider mb-4 font-geist">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-bold uppercase tracking-wider mb-4">
                 <span class="material-symbols-outlined text-[15px]">help</span>
                 Support
             </span>
-            <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-md-on-surface font-sora leading-tight">
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-md-on-surface leading-tight">
                 Frequently Asked Questions
             </h2>
         </div>
 
         <div class="m3-segmented-list">
-            <!-- FAQ Item 1 -->
             <details class="m3-segmented-item group">
-                <summary class="flex justify-between items-center p-6 text-md-on-surface font-sora font-semibold text-base md:text-lg cursor-pointer select-none focus:outline-none hover:bg-md-surface-container-highest/60 transition-colors gap-4">
+                <summary class="flex justify-between items-center p-6 text-md-on-surface font-semibold text-base md:text-lg cursor-pointer select-none focus:outline-none hover:bg-md-surface-container-highest/60 transition-colors gap-4">
                     <span>What is AvidTune?</span>
-                    <span class="faq-chevron-pill w-9 h-9 rounded-full bg-md-surface-container-highest text-md-on-surface-variant flex items-center justify-center shrink-0">
+                    <span class="faq-chevron-pill w-9 h-9 bg-md-surface-container-highest text-md-on-surface-variant flex items-center justify-center shrink-0">
                         <span class="material-symbols-outlined text-[20px]">expand_more</span>
                     </span>
                 </summary>
                 <div class="faq-content">
-                    <div class="px-6 pb-6 pt-0 text-md-on-surface-variant font-geist text-sm md:text-base leading-relaxed">
+                    <div class="px-6 pb-6 pt-0 text-md-on-surface-variant text-sm md:text-base leading-relaxed">
                         AvidTune is a free and open-source music player for Android. It streams high-fidelity music from YouTube Music completely ad-free and offers an expressive Material Design 3 interface that adapts to your style.
                     </div>
                 </div>
             </details>
 
-            <!-- FAQ Item 2 -->
             <details class="m3-segmented-item group">
-                <summary class="flex justify-between items-center p-6 text-md-on-surface font-sora font-semibold text-base md:text-lg cursor-pointer select-none focus:outline-none hover:bg-md-surface-container-highest/60 transition-colors gap-4">
+                <summary class="flex justify-between items-center p-6 text-md-on-surface font-semibold text-base md:text-lg cursor-pointer select-none focus:outline-none hover:bg-md-surface-container-highest/60 transition-colors gap-4">
                     <span>Is AvidTune free and ad-free?</span>
-                    <span class="faq-chevron-pill w-9 h-9 rounded-full bg-md-surface-container-highest text-md-on-surface-variant flex items-center justify-center shrink-0">
+                    <span class="faq-chevron-pill w-9 h-9 bg-md-surface-container-highest text-md-on-surface-variant flex items-center justify-center shrink-0">
                         <span class="material-symbols-outlined text-[20px]">expand_more</span>
                     </span>
                 </summary>
                 <div class="faq-content">
-                    <div class="px-6 pb-6 pt-0 text-md-on-surface-variant font-geist text-sm md:text-base leading-relaxed">
+                    <div class="px-6 pb-6 pt-0 text-md-on-surface-variant text-sm md:text-base leading-relaxed">
                         Yes, AvidTune is 100% free and open-source under the GPL-3.0 license. It contains no ads, paid subscriptions, or tracking.
                     </div>
                 </div>
             </details>
 
-            <!-- FAQ Item 3 -->
             <details class="m3-segmented-item group">
-                <summary class="flex justify-between items-center p-6 text-md-on-surface font-sora font-semibold text-base md:text-lg cursor-pointer select-none focus:outline-none hover:bg-md-surface-container-highest/60 transition-colors gap-4">
+                <summary class="flex justify-between items-center p-6 text-md-on-surface font-semibold text-base md:text-lg cursor-pointer select-none focus:outline-none hover:bg-md-surface-container-highest/60 transition-colors gap-4">
                     <span>Does it support offline playback?</span>
-                    <span class="faq-chevron-pill w-9 h-9 rounded-full bg-md-surface-container-highest text-md-on-surface-variant flex items-center justify-center shrink-0">
+                    <span class="faq-chevron-pill w-9 h-9 bg-md-surface-container-highest text-md-on-surface-variant flex items-center justify-center shrink-0">
                         <span class="material-symbols-outlined text-[20px]">expand_more</span>
                     </span>
                 </summary>
                 <div class="faq-content">
-                    <div class="px-6 pb-6 pt-0 text-md-on-surface-variant font-geist text-sm md:text-base leading-relaxed">
+                    <div class="px-6 pb-6 pt-0 text-md-on-surface-variant text-sm md:text-base leading-relaxed">
                         Yes! You can download and cache your favorite tracks to listen offline. The storage system organizes files neatly on your internal storage.
                     </div>
                 </div>
             </details>
 
-            <!-- FAQ Item 4 -->
             <details class="m3-segmented-item group">
-                <summary class="flex justify-between items-center p-6 text-md-on-surface font-sora font-semibold text-base md:text-lg cursor-pointer select-none focus:outline-none hover:bg-md-surface-container-highest/60 transition-colors gap-4">
+                <summary class="flex justify-between items-center p-6 text-md-on-surface font-semibold text-base md:text-lg cursor-pointer select-none focus:outline-none hover:bg-md-surface-container-highest/60 transition-colors gap-4">
                     <span>Is my listening data private?</span>
-                    <span class="faq-chevron-pill w-9 h-9 rounded-full bg-md-surface-container-highest text-md-on-surface-variant flex items-center justify-center shrink-0">
+                    <span class="faq-chevron-pill w-9 h-9 bg-md-surface-container-highest text-md-on-surface-variant flex items-center justify-center shrink-0">
                         <span class="material-symbols-outlined text-[20px]">expand_more</span>
                     </span>
                 </summary>
                 <div class="faq-content">
-                    <div class="px-6 pb-6 pt-0 text-md-on-surface-variant font-geist text-sm md:text-base leading-relaxed">
+                    <div class="px-6 pb-6 pt-0 text-md-on-surface-variant text-sm md:text-base leading-relaxed">
                         Yes. AvidTune respects your privacy with zero external tracking. Your playlists, listening stats, and preferences are stored locally on your device.
                     </div>
                 </div>
             </details>
 
-            <!-- FAQ Item 5 -->
             <details class="m3-segmented-item group">
-                <summary class="flex justify-between items-center p-6 text-md-on-surface font-sora font-semibold text-base md:text-lg cursor-pointer select-none focus:outline-none hover:bg-md-surface-container-highest/60 transition-colors gap-4">
+                <summary class="flex justify-between items-center p-6 text-md-on-surface font-semibold text-base md:text-lg cursor-pointer select-none focus:outline-none hover:bg-md-surface-container-highest/60 transition-colors gap-4">
                     <span>How do I install or update AvidTune?</span>
-                    <span class="faq-chevron-pill w-9 h-9 rounded-full bg-md-surface-container-highest text-md-on-surface-variant flex items-center justify-center shrink-0">
+                    <span class="faq-chevron-pill w-9 h-9 bg-md-surface-container-highest text-md-on-surface-variant flex items-center justify-center shrink-0">
                         <span class="material-symbols-outlined text-[20px]">expand_more</span>
                     </span>
                 </summary>
                 <div class="faq-content">
-                    <div class="px-6 pb-6 pt-0 text-md-on-surface-variant font-geist text-sm md:text-base leading-relaxed">
+                    <div class="px-6 pb-6 pt-0 text-md-on-surface-variant text-sm md:text-base leading-relaxed">
                         You can download the APK directly using the download buttons on this site or from our GitHub Releases page. Simply install the APK file on your Android device (Android 7.0+).
                     </div>
                 </div>
@@ -1379,9 +1361,9 @@
             <div class="col-span-1 flex flex-col gap-5">
                 <div class="flex items-center gap-3">
                     <img src="/images/logo.png" alt="AvidTune Logo" class="w-9 h-9 rounded-[12px] object-cover shadow-sm border border-md-outline-variant/60" />
-                    <span class="text-lg font-bold tracking-tight text-md-on-surface font-sora">AvidTune</span>
+                    <span class="text-lg font-bold tracking-tight text-md-on-surface">AvidTune</span>
                 </div>
-                <p class="text-md-on-surface-variant font-geist text-sm leading-relaxed max-w-xs">
+                <p class="text-md-on-surface-variant text-sm leading-relaxed max-w-xs">
                     Crafting a clean, expressive, and open-source YouTube Music experience for Android.
                 </p>
                 <div class="flex gap-3">
@@ -1393,8 +1375,8 @@
 
             <!-- Product -->
             <div>
-                <h4 class="font-bold mb-5 text-base text-md-on-surface font-sora">Product</h4>
-                <ul class="space-y-3.5 text-sm text-md-on-surface-variant font-geist">
+                <h4 class="font-bold mb-5 text-base text-md-on-surface">Product</h4>
+                <ul class="space-y-3.5 text-sm text-md-on-surface-variant">
                     <li><a class="hover:text-md-primary transition-colors" href="#features">Features</a></li>
                     <li><a class="trigger-download-modal hover:text-md-primary transition-colors cursor-pointer">Download</a></li>
                     <li><a class="hover:text-md-primary transition-colors" href="/docs/">Documentation</a></li>
@@ -1404,8 +1386,8 @@
 
             <!-- Community -->
             <div>
-                <h4 class="font-bold mb-5 text-base text-md-on-surface font-sora">Community</h4>
-                <ul class="space-y-3.5 text-sm text-md-on-surface-variant font-geist">
+                <h4 class="font-bold mb-5 text-base text-md-on-surface">Community</h4>
+                <ul class="space-y-3.5 text-sm text-md-on-surface-variant">
                     <li><a class="hover:text-md-primary transition-colors" href="https://github.com/cgens67/avidtune" target="_blank">GitHub Repository</a></li>
                     <li><a class="hover:text-md-primary transition-colors" href="https://github.com/cgens67/avidtune/issues" target="_blank">Bug Reports</a></li>
                     <li><a class="hover:text-md-primary transition-colors" href="https://github.com/cgens67/avidtune/releases" target="_blank">Releases</a></li>
@@ -1414,18 +1396,18 @@
 
             <!-- License -->
             <div>
-                <h4 class="font-bold mb-5 text-base text-md-on-surface font-sora">License</h4>
-                <p class="text-md-on-surface-variant font-geist text-sm leading-relaxed mb-5 max-w-[280px]">
+                <h4 class="font-bold mb-5 text-base text-md-on-surface">License</h4>
+                <p class="text-md-on-surface-variant text-sm leading-relaxed mb-5 max-w-[280px]">
                     AvidTune is released under the <strong class="text-md-on-surface font-semibold">GPL-3.0 License</strong>. Free and open software for everyone.
                 </p>
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-md-primary-container text-md-on-primary-container text-xs font-bold tracking-wide font-geist">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-md-primary-container text-md-on-primary-container text-xs font-bold tracking-wide">
                     <span class="material-symbols-outlined text-[16px]">verified</span>
                     <span>Fully Open Source</span>
                 </div>
             </div>
         </div>
 
-        <div class="max-w-7xl mx-auto pt-8 border-t border-md-outline-variant/50 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-geist text-md-on-surface-variant">
+        <div class="max-w-7xl mx-auto pt-8 border-t border-md-outline-variant/50 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-md-on-surface-variant">
             <p>© 2026 AvidTune. All rights reserved.</p>
             <p class="flex items-center gap-1">
                 <span>Created by</span>
@@ -1446,39 +1428,36 @@
             </div>
 
             <div>
-                <h3 class="text-2xl font-bold text-md-on-surface tracking-tight font-sora mb-1.5">Get AvidTune</h3>
-                <p class="text-md-on-surface-variant font-geist text-sm leading-relaxed px-2">
+                <h3 class="text-2xl font-bold text-md-on-surface tracking-tight mb-1.5">Get AvidTune</h3>
+                <p class="text-md-on-surface-variant text-sm leading-relaxed px-2">
                     Choose between the latest stable release or the experimental beta for Android.
                 </p>
             </div>
 
             <div class="grid grid-cols-2 gap-3 w-full mt-1">
-                <!-- Latest Stable -->
-                <a id="dl-latest" href="#" target="_blank" class="m3-expressive-card bg-md-primary-container text-md-on-primary-container p-4 flex flex-col items-center justify-center gap-1.5 border border-md-outline-variant/20 group">
-                    <span class="material-symbols-outlined text-3xl text-md-primary group-hover:scale-110 transition-transform">download</span>
-                    <span class="text-base font-bold font-instrument">Latest</span>
-                    <span id="dl-latest-label" class="text-xs opacity-80 truncate max-w-full font-geist">Stable Build</span>
+                <a id="dl-latest" href="#" target="_blank" class="m3-expressive-card bg-md-primary-container text-md-on-primary-container p-4 flex flex-col items-center justify-center gap-1.5 border border-md-outline-variant/25 group">
+                    <span class="material-symbols-outlined text-3xl text-md-primary">download</span>
+                    <span class="text-base font-bold">Latest</span>
+                    <span id="dl-latest-label" class="text-xs opacity-80 truncate max-w-full">Stable Build</span>
                 </a>
 
-                <!-- Beta Pre-release -->
-                <a id="dl-beta" href="#" target="_blank" class="m3-expressive-card bg-md-tertiary-container text-md-on-tertiary-container p-4 flex flex-col items-center justify-center gap-1.5 border border-md-outline-variant/20 group">
-                    <span class="material-symbols-outlined text-3xl text-md-tertiary group-hover:scale-110 transition-transform">science</span>
-                    <span class="text-base font-bold font-instrument">Beta</span>
-                    <span id="dl-beta-label" class="text-xs opacity-80 truncate max-w-full font-geist">Pre-release</span>
+                <a id="dl-beta" href="#" target="_blank" class="m3-expressive-card bg-md-tertiary-container text-md-on-tertiary-container p-4 flex flex-col items-center justify-center gap-1.5 border border-md-outline-variant/25 group">
+                    <span class="material-symbols-outlined text-3xl text-md-tertiary">science</span>
+                    <span class="text-base font-bold">Beta</span>
+                    <span id="dl-beta-label" class="text-xs opacity-80 truncate max-w-full">Pre-release</span>
                 </a>
             </div>
 
-            <!-- All Releases -->
-            <a href="https://github.com/cgens67/avidtune/releases" target="_blank" class="w-full flex items-center gap-3.5 p-4 rounded-[20px] bg-md-surface-container-low hover:bg-md-secondary-container hover:text-md-on-secondary-container border border-md-outline-variant/40 transition-colors text-left">
+            <a href="https://github.com/cgens67/avidtune/releases" target="_blank" class="w-full flex items-center gap-3.5 p-4 rounded-[20px] bg-md-surface-container-low hover:bg-md-secondary-container hover:text-md-on-secondary-container border border-md-outline-variant/45 transition-colors text-left">
                 <span class="material-symbols-outlined text-2xl text-md-on-surface-variant shrink-0">history</span>
                 <div class="flex-1 min-w-0">
-                    <span class="text-sm font-bold block leading-none mb-1 text-md-on-surface font-instrument">All GitHub Releases</span>
-                    <span class="text-xs text-md-on-surface-variant leading-none block truncate font-geist">View release notes &amp; older APKs</span>
+                    <span class="text-sm font-bold block leading-none mb-1 text-md-on-surface">All GitHub Releases</span>
+                    <span class="text-xs text-md-on-surface-variant leading-none block truncate">View release notes &amp; older APKs</span>
                 </div>
                 <span class="material-symbols-outlined text-[18px] opacity-60">arrow_outward</span>
             </a>
 
-            <button id="close-download-modal" class="m3-btn w-full py-3.5 bg-md-primary text-md-on-primary font-bold text-sm font-instrument cursor-pointer mt-1">
+            <button id="close-download-modal" class="m3-btn w-full py-3.5 bg-md-primary text-md-on-primary font-bold text-sm cursor-pointer mt-1">
                 Close
             </button>
         </div>
@@ -1517,7 +1496,7 @@
                 setTimeout(() => {
                     applyTheme(!isCurrentlyDark);
                     themeIcon.style.transform = 'rotate(0deg) scale(1)';
-                }, 140);
+                }, 130);
             });
 
             // --- 2. M3 Dynamic Color Seed Switcher ---
@@ -1560,7 +1539,7 @@
                 });
             }
 
-            // --- 4. M3 Expressive Spring Accordion (Web Animations API) ---
+            // --- 4. M3 Expressive Accordion (Web Animations API) ---
             class SmoothAccordion {
                 constructor(el) {
                     this.el = el;
@@ -1592,8 +1571,8 @@
                     this.animation = this.el.animate({
                         height: [startHeight, endHeight]
                     }, {
-                        duration: 380,
-                        easing: 'cubic-bezier(0.38, 1.21, 0.22, 1.00)'
+                        duration: 340,
+                        easing: 'cubic-bezier(0.38, 1.18, 0.24, 1)'
                     });
 
                     this.animation.onfinish = () => this.onAnimationFinish(false);
@@ -1616,8 +1595,8 @@
                     this.animation = this.el.animate({
                         height: [startHeight, endHeight]
                     }, {
-                        duration: 460,
-                        easing: 'cubic-bezier(0.38, 1.21, 0.22, 1.00)'
+                        duration: 420,
+                        easing: 'cubic-bezier(0.38, 1.18, 0.24, 1)'
                     });
 
                     this.animation.onfinish = () => this.onAnimationFinish(true);
@@ -1636,7 +1615,7 @@
 
             document.querySelectorAll('details.m3-segmented-item').forEach(el => new SmoothAccordion(el));
 
-            // --- 5. Reveal on Scroll (M3 Expressive Slow Spatial Spring) ---
+            // --- 5. Reveal on Scroll ---
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -1644,13 +1623,13 @@
                         observer.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+            }, { threshold: 0.08, rootMargin: "0px 0px -36px 0px" });
             document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
 
             // --- 6. Floating Pill Navbar Scroll State ---
             const navbar = document.getElementById('top-navbar');
             const updateNavbar = () => {
-                if (window.scrollY > 28) {
+                if (window.scrollY > 24) {
                     navbar.classList.add('is-scrolled');
                 } else {
                     navbar.classList.remove('is-scrolled');
@@ -1698,13 +1677,13 @@
             }
             function closeModal() {
                 modal.classList.remove('is-open');
-                setTimeout(() => modal.close(), 320);
+                setTimeout(() => modal.close(), 300);
             }
             openBtns.forEach(btn => btn.addEventListener('click', e => { e.preventDefault(); openModal(); }));
             closeBtn.addEventListener('click', closeModal);
             backdrop.addEventListener('click', closeModal);
 
-            // --- 9. Analog Odometer Counter Animation Helper ---
+            // --- 9. Analog Odometer Counter Animation ---
             function animateValue(id, end, duration, suffix) {
                 const obj = document.getElementById(id);
                 if (!obj) return;
@@ -1735,8 +1714,8 @@
                         digitWrap.style.display = 'inline-flex';
                         digitWrap.style.flexDirection = 'column';
 
-                        const staggeredDuration = 1.1 + (index * 0.22);
-                        digitWrap.style.transition = `transform ${staggeredDuration}s cubic-bezier(0.38, 1.21, 0.22, 1.00)`;
+                        const staggeredDuration = 1.0 + (index * 0.22);
+                        digitWrap.style.transition = `transform ${staggeredDuration}s cubic-bezier(0.38, 1.18, 0.24, 1)`;
 
                         let html = '';
                         const spins = 2;
@@ -1834,7 +1813,7 @@
                     document.getElementById('dl-btn-beta-section').href = fallbackAll;
                 });
 
-            // --- 11. Expressive Carousel with Wavy Progress & Pause Control ---
+            // --- 11. Expressive Carousel with Non-Overlapping LinearWavyProgressIndicator ---
             const slides = [
                 {
                     title: "Synced Lyrics",
@@ -1857,27 +1836,62 @@
             ];
 
             let currentSlide = 0;
-            let slideInterval;
             let isPaused = false;
             const SLIDE_DURATION = 7500;
+            let elapsedMs = 0;
+            let lastFrameTime = null;
 
             const titleEl = document.getElementById('slide-title');
             const descEl = document.getElementById('slide-desc');
             const imgEl = document.getElementById('slide-img');
             const tagEl = document.getElementById('slide-tagline');
             const dotsContainer = document.getElementById('pagination-dots');
-            const progressBar = document.getElementById('autoplay-progress');
+            const wavyActiveWrap = document.getElementById('wavy-active-wrap');
+            const wavyInactiveWrap = document.getElementById('wavy-inactive-wrap');
+            const wavyWaveSvg = document.getElementById('wavy-wave-svg');
             const playPauseBtn = document.getElementById('btn-play-pause');
             const playPauseIcon = document.getElementById('play-pause-icon');
 
             slides.forEach((_, idx) => {
                 const dot = document.createElement('button');
-                dot.className = 'h-2.5 rounded-full transition-all duration-500 border-none outline-none cursor-pointer';
-                dot.style.transitionTimingFunction = 'var(--md-spring-fast-spatial)';
+                dot.className = 'h-2.5 rounded-full transition-all duration-300 border-none outline-none cursor-pointer';
+                dot.style.transitionTimingFunction = 'var(--md-shape-ease)';
                 dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
                 dot.addEventListener('click', () => goToSlide(idx));
                 dotsContainer.appendChild(dot);
             });
+
+            function renderWavyProgress(pct) {
+                const clamped = Math.max(0, Math.min(100, pct));
+                wavyActiveWrap.style.width = `${clamped}%`;
+                if (clamped <= 0.5) {
+                    wavyInactiveWrap.style.left = '0%';
+                    wavyInactiveWrap.style.opacity = '1';
+                } else if (clamped >= 96.5) {
+                    wavyInactiveWrap.style.left = '100%';
+                    wavyInactiveWrap.style.opacity = '0';
+                } else {
+                    wavyInactiveWrap.style.left = `calc(${clamped}% + 6px)`;
+                    wavyInactiveWrap.style.opacity = '1';
+                }
+            }
+
+            function progressLoop(timestamp) {
+                if (!lastFrameTime) lastFrameTime = timestamp;
+                const delta = timestamp - lastFrameTime;
+                lastFrameTime = timestamp;
+
+                if (!isPaused) {
+                    elapsedMs += delta;
+                    if (elapsedMs >= SLIDE_DURATION) {
+                        elapsedMs = 0;
+                        goToSlide((currentSlide + 1) % slides.length);
+                    } else {
+                        renderWavyProgress((elapsedMs / SLIDE_DURATION) * 100);
+                    }
+                }
+                requestAnimationFrame(progressLoop);
+            }
 
             function updateSlide() {
                 const contentWrapper = document.getElementById('carousel-content');
@@ -1890,46 +1904,28 @@
                     tagEl.textContent = slides[currentSlide].tag;
                     contentWrapper.style.opacity = '1';
                     contentWrapper.style.transform = 'translateY(0)';
-                }, 180);
+                }, 160);
 
                 imgEl.style.opacity = '0';
-                imgEl.style.transform = 'scale(0.96)';
+                imgEl.style.transform = 'scale(0.97)';
                 setTimeout(() => {
                     imgEl.src = slides[currentSlide].img;
                     imgEl.style.opacity = '1';
                     imgEl.style.transform = 'scale(1)';
-                }, 180);
+                }, 160);
 
                 Array.from(dotsContainer.children).forEach((dot, idx) => {
                     if (idx === currentSlide) {
                         dot.classList.add('bg-md-primary', 'w-9');
-                        dot.classList.remove('bg-md-surface-highest', 'w-2.5');
+                        dot.classList.remove('bg-md-surface-container-highest', 'w-2.5');
                     } else {
                         dot.classList.remove('bg-md-primary', 'w-9');
-                        dot.classList.add('bg-md-surface-highest', 'w-2.5');
+                        dot.classList.add('bg-md-surface-container-highest', 'w-2.5');
                     }
                 });
 
-                resetProgress();
-            }
-
-            function resetProgress() {
-                clearInterval(slideInterval);
-                progressBar.style.transition = 'none';
-                progressBar.style.width = '0%';
-
-                if (isPaused) return;
-
-                requestAnimationFrame(() => {
-                    setTimeout(() => {
-                        progressBar.style.transition = `width ${SLIDE_DURATION}ms linear`;
-                        progressBar.style.width = '100%';
-                    }, 30);
-                });
-
-                slideInterval = setInterval(() => {
-                    goToSlide((currentSlide + 1) % slides.length);
-                }, SLIDE_DURATION);
+                elapsedMs = 0;
+                renderWavyProgress(0);
             }
 
             function goToSlide(index) {
@@ -1946,25 +1942,27 @@
             playPauseBtn.addEventListener('click', () => {
                 isPaused = !isPaused;
                 playPauseBtn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
+                playPauseBtn.setAttribute('aria-label', isPaused ? 'Resume autoplay' : 'Pause autoplay');
                 playPauseIcon.textContent = isPaused ? 'play_arrow' : 'pause';
-                resetProgress();
+                wavyWaveSvg.classList.toggle('is-paused', isPaused);
             });
 
             updateSlide();
+            requestAnimationFrame(progressLoop);
 
-            // --- 12. Dynamic Staggered Phone Mockups with Expressive Parallax ---
+            // --- 12. Dynamic Phone Mockups ---
             const dynamicMockups = document.getElementById('dynamic-mockups');
             if (dynamicMockups) {
                 const mockupsData = [
-                    { src: '/images/playerscreen.jpg', label: 'Now Playing', py: 36, delay: 60 },
+                    { src: '/images/playerscreen.jpg', label: 'Now Playing', py: 32, delay: 60 },
                     { src: '/images/lyricsscreen.jpg', label: 'Live Lyrics', py: 0, delay: 120 },
-                    { src: '/images/libraryscreen.jpg', label: 'Library', py: 22, delay: 180 },
-                    { src: '/images/settingsscreen.jpg', label: 'Settings', py: 52, delay: 240 }
+                    { src: '/images/libraryscreen.jpg', label: 'Library', py: 20, delay: 180 },
+                    { src: '/images/settingsscreen.jpg', label: 'Settings', py: 44, delay: 240 }
                 ];
 
                 mockupsData.forEach((mockup, index) => {
                     const wrapper = document.createElement('div');
-                    wrapper.className = 'snap-center shrink-0 w-[230px] md:w-[265px] reveal-up pb-12 pt-6';
+                    wrapper.className = 'snap-center shrink-0 w-[225px] md:w-[260px] reveal-up pb-8 pt-2';
                     wrapper.style.animationDelay = `${mockup.delay}ms`;
 
                     const item = document.createElement('div');
@@ -1980,7 +1978,7 @@
                     img.src = mockup.src;
 
                     const badge = document.createElement('span');
-                    badge.className = 'px-3.5 py-1 rounded-full bg-md-surface-container-high border border-md-outline-variant/50 text-xs font-semibold text-md-on-surface-variant font-geist';
+                    badge.className = 'px-3.5 py-1 rounded-full bg-md-surface-container-high border border-md-outline-variant/50 text-xs font-semibold text-md-on-surface-variant';
                     badge.textContent = mockup.label;
 
                     frame.appendChild(img);
@@ -1993,7 +1991,7 @@
                 });
 
                 const gallerySection = dynamicMockups.closest('section');
-                if (gallerySection) {
+                if (gallerySection && window.matchMedia('(hover: hover)').matches) {
                     gallerySection.addEventListener('mousemove', (e) => {
                         const rect = gallerySection.getBoundingClientRect();
                         const centerX = rect.left + rect.width / 2;
