@@ -4,57 +4,70 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>AvidTune - Documentation</title>
-    <meta name="description" content="Official documentation for AvidTune — A modern YouTube Music client for Android.">
+    <title>AvidTune — Documentation</title>
+    <meta name="description" content="Official documentation for AvidTune — Advanced Material Design 3 YouTube Music Client for Android.">
 
     <!-- Favicon -->
     <link rel="icon" href="/images/logo.png" sizes="any">
 
-    <!-- Google Fonts: Sora, Geist, Instrument Sans, Material Symbols -->
+    <!-- Google Fonts: Roboto Flex, Roboto & Material Symbols -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Geist:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..900&family=Roboto:wght@400;500;700;900&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS v3 -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
 
-    <!-- Tailwind Configuration -->
+    <!-- Tailwind Configuration mapped to Material 3 Tokens -->
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
                     colors: {
-                        "primary": "var(--text-primary)",
-                        "surface": "var(--surface-bg)",
-                        "on-surface-variant": "var(--text-muted)",
-                        "accent": {
-                            blue: '#2563eb',
-                            purple: '#4f46e5',
-                            light: 'var(--accent-light)'
-                        }
+                        "md-primary": "var(--md-sys-color-primary)",
+                        "md-on-primary": "var(--md-sys-color-on-primary)",
+                        "md-primary-container": "var(--md-sys-color-primary-container)",
+                        "md-on-primary-container": "var(--md-sys-color-on-primary-container)",
+                        "md-secondary": "var(--md-sys-color-secondary)",
+                        "md-on-secondary": "var(--md-sys-color-on-secondary)",
+                        "md-secondary-container": "var(--md-sys-color-secondary-container)",
+                        "md-on-secondary-container": "var(--md-sys-color-on-secondary-container)",
+                        "md-tertiary": "var(--md-sys-color-tertiary)",
+                        "md-on-tertiary": "var(--md-sys-color-on-tertiary)",
+                        "md-tertiary-container": "var(--md-sys-color-tertiary-container)",
+                        "md-on-tertiary-container": "var(--md-sys-color-on-tertiary-container)",
+                        "md-surface": "var(--md-sys-color-surface)",
+                        "md-surface-container-lowest": "var(--md-sys-color-surface-container-lowest)",
+                        "md-surface-container-low": "var(--md-sys-color-surface-container-low)",
+                        "md-surface-container": "var(--md-sys-color-surface-container)",
+                        "md-surface-container-high": "var(--md-sys-color-surface-container-high)",
+                        "md-surface-container-highest": "var(--md-sys-color-surface-container-highest)",
+                        "md-on-surface": "var(--md-sys-color-on-surface)",
+                        "md-on-surface-variant": "var(--md-sys-color-on-surface-variant)",
+                        "md-outline": "var(--md-sys-color-outline)",
+                        "md-outline-variant": "var(--md-sys-color-outline-variant)",
                     },
                     fontFamily: {
-                        sora: ['Sora', 'sans-serif'],
-                        instrument: ['"Instrument Sans"', 'sans-serif'],
-                        geist: ["Geist", "sans-serif"]
+                        sans: ['"Roboto Flex"', 'Roboto', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['"Roboto Flex"', 'Roboto', 'system-ui', '-apple-system', 'sans-serif'],
                     },
                     typography: {
                         DEFAULT: {
                             css: {
-                                color: 'var(--text-muted)',
-                                h1: { color: 'var(--text-primary)', fontFamily: 'Sora, sans-serif', tracking: '-0.02em' },
-                                h2: { color: 'var(--text-primary)', fontFamily: 'Sora, sans-serif', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.5rem', marginTop: '3.5rem' },
-                                h3: { color: 'var(--text-primary)', fontFamily: 'Geist, sans-serif', fontWeight: '600', marginTop: '2rem' },
-                                h4: { color: 'var(--text-primary)', fontFamily: 'Geist, sans-serif', fontWeight: '600', marginTop: '1.5rem' },
-                                strong: { color: 'var(--text-primary)' },
-                                a: { color: '#2563eb', textDecoration: 'none', '&:hover': { textDecoration: 'underline' } },
-                                code: { color: 'var(--text-primary)', backgroundColor: 'var(--tag-bg)', padding: '0.2rem 0.4rem', borderRadius: '0.25rem', fontWeight: '500' },
+                                color: 'var(--md-sys-color-on-surface-variant)',
+                                h1: { color: 'var(--md-sys-color-on-surface)', fontFamily: '"Roboto Flex", Roboto, sans-serif' },
+                                h2: { color: 'var(--md-sys-color-on-surface)', fontFamily: '"Roboto Flex", Roboto, sans-serif', borderBottom: '1px solid var(--md-sys-color-outline-variant)', paddingBottom: '0.6rem', marginTop: '3.2rem' },
+                                h3: { color: 'var(--md-sys-color-on-surface)', fontFamily: '"Roboto Flex", Roboto, sans-serif', fontWeight: '700', marginTop: '2rem' },
+                                h4: { color: 'var(--md-sys-color-on-surface)', fontFamily: '"Roboto Flex", Roboto, sans-serif', fontWeight: '700', marginTop: '1.5rem' },
+                                strong: { color: 'var(--md-sys-color-on-surface)' },
+                                a: { color: 'var(--md-sys-color-primary)', textDecoration: 'none', fontWeight: '600', '&:hover': { textDecoration: 'underline' } },
+                                code: { color: 'var(--md-sys-color-on-secondary-container)', backgroundColor: 'var(--md-sys-color-secondary-container)', padding: '0.15rem 0.45rem', borderRadius: '0.45rem', fontWeight: '600' },
                                 'code::before': { content: '""' },
                                 'code::after': { content: '""' },
-                                blockquote: { borderLeftColor: '#2563eb', color: 'var(--text-muted)', fontStyle: 'italic' },
-                                ul: { markerColor: 'var(--text-muted)' },
-                                ol: { markerColor: 'var(--text-muted)' },
+                                blockquote: { borderLeftColor: 'var(--md-sys-color-primary)', color: 'var(--md-sys-color-on-surface-variant)' },
+                                ul: { markerColor: 'var(--md-sys-color-primary)' },
+                                ol: { markerColor: 'var(--md-sys-color-primary)' },
                             }
                         }
                     }
@@ -62,400 +75,635 @@
             }
         }
     </script>
-    
-    <!-- Custom CSS (AvidTune Theming + Layout logic) -->
+
+    <!-- Material Design 3 Expressive Tokens & Docs Layout -->
     <style>
         :root {
-            /* Light Mode */
-            --bg-gradient: radial-gradient(circle at 50% 0%, #f1f5fd 0%, #fafcff 40%, #ffffff 100%);
-            --text-primary: #09090b;
-            --text-muted: #475569;
-            --surface-bg: rgba(255, 255, 255, 0.75);
-            --border-color: rgba(226, 232, 240, 0.85);
-            --accent-light: #dbeafe;
-            --nav-bg: rgba(255, 255, 255, 0.9);
-            --tag-bg: #f1f5f9;
-            --tag-text: #334155;
-            --tag-border: #cbd5e1;
-            
-            /* Blob Colors - Light */
-            --blob-color-1: rgba(37, 99, 235, 0.15);
-            --blob-color-2: rgba(79, 70, 229, 0.12);
-            --blob-color-3: rgba(14, 165, 233, 0.15);
+            --md-sys-color-primary: #006A66;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #9DF1EC;
+            --md-sys-color-on-primary-container: #00201F;
+
+            --md-sys-color-secondary: #4A6361;
+            --md-sys-color-on-secondary: #FFFFFF;
+            --md-sys-color-secondary-container: #CCE8E5;
+            --md-sys-color-on-secondary-container: #051F1E;
+
+            --md-sys-color-tertiary: #46617A;
+            --md-sys-color-on-tertiary: #FFFFFF;
+            --md-sys-color-tertiary-container: #CDE5FF;
+            --md-sys-color-on-tertiary-container: #001D33;
+
+            --md-sys-color-surface: #F4FBF9;
+            --md-sys-color-surface-container-lowest: #FFFFFF;
+            --md-sys-color-surface-container-low: #EDF5F3;
+            --md-sys-color-surface-container: #E7EFED;
+            --md-sys-color-surface-container-high: #E0E8E6;
+            --md-sys-color-surface-container-highest: #D9E2E0;
+            --md-sys-color-on-surface: #161D1C;
+            --md-sys-color-on-surface-variant: #3F4947;
+            --md-sys-color-outline: #6F7977;
+            --md-sys-color-outline-variant: #BEC9C7;
+
+            --md-accent-blob-1: rgba(0, 106, 102, 0.12);
+            --md-accent-blob-2: rgba(70, 97, 122, 0.10);
+            --md-accent-blob-3: rgba(157, 241, 236, 0.32);
+
+            --md-spring-spatial: cubic-bezier(0.34, 1.38, 0.64, 1);
+            --md-spring-gentle: cubic-bezier(0.38, 1.18, 0.24, 1);
+            --md-shape-ease: cubic-bezier(0.2, 0, 0, 1);
+            --md-effects-ease: cubic-bezier(0.31, 0.94, 0.34, 1);
         }
 
         html.dark {
-            /* Dark Mode */
-            --bg-gradient: radial-gradient(circle at 50% 0%, #18181b 0%, #09090b 50%, #000000 100%);
-            --text-primary: #f8fafc;
-            --text-muted: #a1a1aa;
-            --surface-bg: rgba(255, 255, 255, 0.04);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --accent-light: rgba(255, 255, 255, 0.1);
-            --nav-bg: rgba(9, 9, 11, 0.85);
-            --tag-bg: rgba(255, 255, 255, 0.1);
-            --tag-text: #f8fafc;
-            --tag-border: rgba(255, 255, 255, 0.2);
+            --md-sys-color-primary: #80D5D0;
+            --md-sys-color-on-primary: #003735;
+            --md-sys-color-primary-container: #00504D;
+            --md-sys-color-on-primary-container: #9DF1EC;
 
-            /* Blob Colors - Dark */
-            --blob-color-1: rgba(37, 99, 235, 0.08);
-            --blob-color-2: rgba(79, 70, 229, 0.07);
-            --blob-color-3: rgba(14, 165, 233, 0.08);
+            --md-sys-color-secondary: #B0CCC9;
+            --md-sys-color-on-secondary: #1B3533;
+            --md-sys-color-secondary-container: #324B49;
+            --md-sys-color-on-secondary-container: #CCE8E5;
+
+            --md-sys-color-tertiary: #AECAE6;
+            --md-sys-color-on-tertiary: #16334A;
+            --md-sys-color-tertiary-container: #2E4962;
+            --md-sys-color-on-tertiary-container: #CDE5FF;
+
+            --md-sys-color-surface: #0E1514;
+            --md-sys-color-surface-container-lowest: #090F0E;
+            --md-sys-color-surface-container-low: #161D1C;
+            --md-sys-color-surface-container: #1B2322;
+            --md-sys-color-surface-container-high: #252D2C;
+            --md-sys-color-surface-container-highest: #2F3836;
+            --md-sys-color-on-surface: #DDE4E2;
+            --md-sys-color-on-surface-variant: #BEC9C7;
+            --md-sys-color-outline: #889391;
+            --md-sys-color-outline-variant: #3F4947;
+
+            --md-accent-blob-1: rgba(128, 213, 208, 0.09);
+            --md-accent-blob-2: rgba(174, 202, 230, 0.08);
+            --md-accent-blob-3: rgba(0, 80, 77, 0.22);
         }
 
-        /* Prevent body scroll. Allow independent columns to scroll */
+        html[data-seed="cobalt"] {
+            --md-sys-color-primary: #2B5BB5;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #D8E2FF;
+            --md-sys-color-on-primary-container: #001A41;
+            --md-sys-color-secondary: #565E71;
+            --md-sys-color-secondary-container: #DAE2F9;
+            --md-sys-color-on-secondary-container: #131C2B;
+            --md-sys-color-tertiary: #705574;
+            --md-sys-color-tertiary-container: #FAD8FD;
+            --md-sys-color-on-tertiary-container: #29132E;
+            --md-sys-color-surface: #F9F9FF;
+            --md-sys-color-surface-container-low: #F1F3FA;
+            --md-sys-color-surface-container: #EBEEF6;
+            --md-sys-color-surface-container-high: #E5E8F0;
+            --md-sys-color-surface-container-highest: #DFE2EA;
+            --md-accent-blob-1: rgba(43, 91, 181, 0.13);
+            --md-accent-blob-2: rgba(112, 85, 116, 0.11);
+            --md-accent-blob-3: rgba(216, 226, 255, 0.45);
+        }
+        html.dark[data-seed="cobalt"] {
+            --md-sys-color-primary: #ADC6FF;
+            --md-sys-color-on-primary: #002E69;
+            --md-sys-color-primary-container: #06449B;
+            --md-sys-color-on-primary-container: #D8E2FF;
+            --md-sys-color-secondary: #BEC6DC;
+            --md-sys-color-secondary-container: #3E4759;
+            --md-sys-color-on-secondary-container: #DAE2F9;
+            --md-sys-color-tertiary: #DDBCE0;
+            --md-sys-color-tertiary-container: #573E5C;
+            --md-sys-color-on-tertiary-container: #FAD8FD;
+            --md-sys-color-surface: #111318;
+            --md-sys-color-surface-container-low: #191C22;
+            --md-sys-color-surface-container: #1E2128;
+            --md-sys-color-surface-container-high: #282B32;
+            --md-sys-color-surface-container-highest: #32363D;
+            --md-accent-blob-1: rgba(173, 198, 255, 0.10);
+            --md-accent-blob-2: rgba(221, 188, 224, 0.08);
+            --md-accent-blob-3: rgba(6, 68, 155, 0.24);
+        }
+
+        html[data-seed="violet"] {
+            --md-sys-color-primary: #6750A4;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #EADDFF;
+            --md-sys-color-on-primary-container: #21005D;
+            --md-sys-color-secondary: #625B71;
+            --md-sys-color-secondary-container: #E8DEF8;
+            --md-sys-color-on-secondary-container: #1D192B;
+            --md-sys-color-tertiary: #7D5260;
+            --md-sys-color-tertiary-container: #FFD8E4;
+            --md-sys-color-on-tertiary-container: #31111D;
+            --md-sys-color-surface: #FEF7FF;
+            --md-sys-color-surface-container-low: #F7F2FA;
+            --md-sys-color-surface-container: #F3EDF7;
+            --md-sys-color-surface-container-high: #ECE6F0;
+            --md-sys-color-surface-container-highest: #E6E0E9;
+            --md-accent-blob-1: rgba(103, 80, 164, 0.13);
+            --md-accent-blob-2: rgba(125, 82, 96, 0.11);
+            --md-accent-blob-3: rgba(234, 221, 255, 0.45);
+        }
+        html.dark[data-seed="violet"] {
+            --md-sys-color-primary: #D0BCFF;
+            --md-sys-color-on-primary: #381E72;
+            --md-sys-color-primary-container: #4F378B;
+            --md-sys-color-on-primary-container: #EADDFF;
+            --md-sys-color-secondary: #CCC2DC;
+            --md-sys-color-secondary-container: #4A4458;
+            --md-sys-color-on-secondary-container: #E8DEF8;
+            --md-sys-color-tertiary: #EFB8C8;
+            --md-sys-color-tertiary-container: #633B48;
+            --md-sys-color-on-tertiary-container: #FFD8E4;
+            --md-sys-color-surface: #141218;
+            --md-sys-color-surface-container-low: #1D1B20;
+            --md-sys-color-surface-container: #222027;
+            --md-sys-color-surface-container-high: #2C2A31;
+            --md-sys-color-surface-container-highest: #36343B;
+            --md-accent-blob-1: rgba(208, 188, 255, 0.11);
+            --md-accent-blob-2: rgba(239, 184, 200, 0.08);
+            --md-accent-blob-3: rgba(79, 55, 139, 0.25);
+        }
+
+        html[data-seed="coral"] {
+            --md-sys-color-primary: #984061;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #FFD9E2;
+            --md-sys-color-on-primary-container: #3E001D;
+            --md-sys-color-secondary: #74565F;
+            --md-sys-color-secondary-container: #FFD9E2;
+            --md-sys-color-on-secondary-container: #2B151C;
+            --md-sys-color-tertiary: #7C5635;
+            --md-sys-color-tertiary-container: #FFDCC1;
+            --md-sys-color-on-tertiary-container: #2E1500;
+            --md-sys-color-surface: #FFF8F8;
+            --md-sys-color-surface-container-low: #FDF0F2;
+            --md-sys-color-surface-container: #F7EAEC;
+            --md-sys-color-surface-container-high: #F1E4E6;
+            --md-sys-color-surface-container-highest: #EBDEE1;
+            --md-accent-blob-1: rgba(152, 64, 97, 0.13);
+            --md-accent-blob-2: rgba(124, 86, 53, 0.11);
+            --md-accent-blob-3: rgba(255, 217, 226, 0.5);
+        }
+        html.dark[data-seed="coral"] {
+            --md-sys-color-primary: #FFB0C8;
+            --md-sys-color-on-primary: #5E1133;
+            --md-sys-color-primary-container: #7B2949;
+            --md-sys-color-on-primary-container: #FFD9E2;
+            --md-sys-color-secondary: #E3BDC6;
+            --md-sys-color-secondary-container: #5A3F47;
+            --md-sys-color-on-secondary-container: #FFD9E2;
+            --md-sys-color-tertiary: #EFBD94;
+            --md-sys-color-tertiary-container: #613F20;
+            --md-sys-color-on-tertiary-container: #FFDCC1;
+            --md-sys-color-surface: #191113;
+            --md-sys-color-surface-container-low: #22191B;
+            --md-sys-color-surface-container: #271E21;
+            --md-sys-color-surface-container-high: #32282B;
+            --md-sys-color-surface-container-highest: #3C3235;
+            --md-accent-blob-1: rgba(255, 176, 200, 0.10);
+            --md-accent-blob-2: rgba(239, 189, 148, 0.08);
+            --md-accent-blob-3: rgba(123, 41, 73, 0.25);
+        }
+
+        html.m3-palette-morphing,
+        html.m3-palette-morphing body,
+        html.m3-palette-morphing nav,
+        html.m3-palette-morphing aside,
+        html.m3-palette-morphing div,
+        html.m3-palette-morphing a,
+        html.m3-palette-morphing button,
+        html.m3-palette-morphing span {
+            transition: background-color 2.8s ease,
+                        color 2.8s ease,
+                        border-color 2.8s ease !important;
+        }
+
+        /* 3-Column Scroll Shell */
         html, body {
             height: 100vh;
-            overflow: hidden; 
-            background-color: transparent !important;
-            color: var(--text-primary);
-            transition: color 0.3s ease;
+            overflow: hidden;
+            font-family: 'Roboto Flex', 'Roboto', system-ui, -apple-system, sans-serif;
+            background-color: var(--md-sys-color-surface);
+            color: var(--md-sys-color-on-surface);
+            transition: background-color 240ms var(--md-effects-ease), color 240ms var(--md-effects-ease);
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Fixed Background Container */
         #page-background {
-            position: fixed; 
-            top: 0; left: 0; right: 0; bottom: 0;
-            width: 100vw; height: 100vh; 
+            position: fixed;
+            inset: 0;
             z-index: -1;
-            background: var(--bg-gradient);
-            transition: background 0.4s ease;
             pointer-events: none;
             overflow: hidden;
         }
+        .m3-ambient-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            will-change: transform;
+            transition: background-color 2.8s ease;
+        }
+        .blob-1 { width: 420px; height: 420px; background: var(--md-accent-blob-1); top: -10%; left: -10%; animation: m3-blob-1 26s infinite alternate ease-in-out; }
+        .blob-2 { width: 500px; height: 500px; background: var(--md-accent-blob-2); bottom: -18%; right: -10%; animation: m3-blob-2 24s infinite alternate ease-in-out; }
+        .blob-3 { width: 340px; height: 340px; background: var(--md-accent-blob-3); top: 40%; left: 42%; animation: m3-blob-3 28s infinite alternate ease-in-out; }
+        @keyframes m3-blob-1 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(12vw, 12vh) scale(1.1); } }
+        @keyframes m3-blob-2 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-14vw, -12vh) scale(0.92); } }
+        @keyframes m3-blob-3 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-8vw, 10vh) scale(1.12); } }
 
-        /* Floating Background Blobs */
-        .bg-blob {
-            position: absolute; border-radius: 50%; filter: blur(80px);
-            will-change: transform; pointer-events: none; transition: background-color 0.4s ease;
-        }
-        .blob-1 {
-            width: 400px; height: 400px; background-color: var(--blob-color-1);
-            top: -10%; left: -10%; animation: blob-float-1 25s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .blob-2 {
-            width: 500px; height: 500px; background-color: var(--blob-color-2);
-            bottom: -20%; right: -10%; animation: blob-float-2 22s infinite alternate cubic-bezier(0.4, 0, 0.2, 1); animation-delay: -5s;
-        }
-        .blob-3 {
-            width: 350px; height: 350px; background-color: var(--blob-color-3);
-            top: 40%; left: 40%; animation: blob-float-3 28s infinite alternate cubic-bezier(0.4, 0, 0.2, 1); animation-delay: -10s;
-        }
-        @keyframes blob-float-1 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(15vw, 15vh) scale(1.1); } 100% { transform: translate(-5vw, 25vh) scale(0.95); } }
-        @keyframes blob-float-2 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-15vw, -20vh) scale(0.9); } 100% { transform: translate(-25vw, 5vh) scale(1.05); } }
-        @keyframes blob-float-3 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(10vw, -15vh) scale(1.15); } 100% { transform: translate(-10vw, -5vh) scale(0.9); } }
-
-        /* Initial Page Load Animations */
-        @keyframes fadeSlideUp {
-            0% { opacity: 0; transform: translateY(20px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeSlideDown {
-            0% { opacity: 0; transform: translateY(-20px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes popIn {
-            0% { opacity: 0; transform: scale(0.9); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-        .animate-in-down {
-            animation: fadeSlideDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-        .animate-in-up {
-            animation: fadeSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-        .animate-pop {
-            animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-        .delay-100 { animation-delay: 100ms; }
-        .delay-200 { animation-delay: 200ms; }
-        .delay-300 { animation-delay: 300ms; }
-
-        /* Scroll Margins for jumping to anchors */
         h2[id], h3[id], h4[id] { scroll-margin-top: 24px; }
-        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24; }
 
-        /* Navbar Styles */
-        #top-navbar {
-            transition: padding 0.4s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        /* Floating Pill Navbar */
+        .m3-floating-nav {
+            background-color: var(--md-sys-color-surface-container-high);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            transition: background-color 240ms var(--md-effects-ease), box-shadow 240ms var(--md-effects-ease);
         }
-        .nav-link {
-            display: inline-flex;
-            align-items: center;
-            color: var(--text-muted) !important; padding: 8px 16px; border-radius: 50px;
-            font-size: 14px; font-weight: 500; transition: all 0.2s ease;
+        .m3-floating-nav.is-scrolled {
+            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.18);
         }
-        .nav-link:hover { color: var(--text-primary) !important; background-color: var(--accent-light) !important; }
 
-        /* Custom Scrollbars for all 3 Sliders */
+        .m3-nav-pill {
+            border-radius: 20px;
+            transition: background-color 180ms var(--md-effects-ease),
+                        color 180ms var(--md-effects-ease),
+                        border-radius 200ms var(--md-shape-ease),
+                        transform 240ms var(--md-spring-spatial);
+        }
+        @media (hover: hover) {
+            .m3-nav-pill:hover {
+                background-color: var(--md-sys-color-secondary-container);
+                color: var(--md-sys-color-on-secondary-container);
+            }
+        }
+        .m3-nav-pill:active {
+            border-radius: 10px;
+            transform: scale(0.95);
+        }
+
+        .m3-btn {
+            border-radius: 28px;
+            transition: border-radius 200ms var(--md-shape-ease),
+                        transform 260ms var(--md-spring-spatial),
+                        background-color 180ms var(--md-effects-ease);
+            user-select: none;
+        }
+        @media (hover: hover) {
+            .m3-btn:hover { transform: translateY(-2px); }
+        }
+        .m3-btn:active {
+            border-radius: 14px;
+            transform: scale(0.97);
+        }
+
+        .m3-icon-btn {
+            border-radius: 20px;
+            transition: border-radius 200ms var(--md-shape-ease),
+                        transform 260ms var(--md-spring-spatial),
+                        background-color 180ms var(--md-effects-ease);
+        }
+        @media (hover: hover) {
+            .m3-icon-btn:hover { border-radius: 14px; }
+        }
+        .m3-icon-btn:active {
+            border-radius: 10px;
+            transform: scale(0.92);
+        }
+
+        /* Custom Scrollbars */
         .custom-scroll {
             overflow-y: auto;
             scroll-behavior: smooth;
         }
         .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scroll::-webkit-scrollbar-track { background: transparent; }
-        .custom-scroll::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
-        .custom-scroll::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+        .custom-scroll::-webkit-scrollbar-thumb { background: var(--md-sys-color-outline-variant); border-radius: 10px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: var(--md-sys-color-outline); }
 
-        /* Collapsible Sidebar Styles */
+        /* Collapsible Sidebar Groups */
         .sidebar-group.collapsed ul {
-            max-height: 0 !important; opacity: 0; margin: 0; padding-top: 0; padding-bottom: 0; pointer-events: none; border-color: transparent;
+            max-height: 0 !important;
+            opacity: 0;
+            margin: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            pointer-events: none;
         }
         .sidebar-group.collapsed .chevron { transform: rotate(-90deg); }
         .sidebar-group ul {
-            max-height: 800px; opacity: 1; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden;
+            max-height: 900px;
+            opacity: 1;
+            transition: max-height 340ms var(--md-spring-gentle), opacity 220ms var(--md-effects-ease);
+            overflow: hidden;
         }
-        .chevron { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-        
-        /* Active Link State */
+        .chevron { transition: transform 280ms var(--md-spring-gentle); }
+
+        /* Active Sidebar & TOC Pill */
+        .nav-link-sidebar, .toc-link {
+            border-radius: 16px;
+            transition: background-color 180ms var(--md-effects-ease), color 180ms var(--md-effects-ease);
+        }
         .nav-active {
-            color: #2563eb !important; font-weight: 600;
-        }
-        html.dark .nav-active {
-            color: #60a5fa !important;
+            background-color: var(--md-sys-color-primary-container) !important;
+            color: var(--md-sys-color-on-primary-container) !important;
+            font-weight: 700;
         }
 
-        /* Mobile Drawer */
+        /* Mobile Expressive Drawer */
         .mobile-drawer-backdrop {
-            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-            z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.48);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 240ms ease;
         }
         .mobile-drawer-backdrop.open { opacity: 1; pointer-events: auto; }
-        
+
         .mobile-drawer {
-            position: fixed; top: 0; left: 0; width: 280px; max-width: 80vw; height: 100vh;
-            background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            z-index: 201; transform: translateX(-100%); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            overflow-y: auto; overscroll-behavior: contain; border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            bottom: 10px;
+            width: 300px;
+            max-width: 84vw;
+            background: var(--md-sys-color-surface-container-high);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: 28px;
+            z-index: 201;
+            transform: translateX(calc(-100% - 24px));
+            transition: transform 380ms var(--md-spring-gentle);
+            overflow-y: auto;
+            overscroll-behavior: contain;
         }
         .mobile-drawer.open { transform: translateX(0); }
+
+        /* Animations */
+        @keyframes m3-enter-up {
+            0% { opacity: 0; transform: translateY(18px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in-up { animation: m3-enter-up 520ms var(--md-spring-gentle) both; }
+        .delay-100 { animation-delay: 80ms; }
+        .delay-200 { animation-delay: 140ms; }
+        .delay-300 { animation-delay: 200ms; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 
-<body class="bg-transparent text-primary font-geist selection:bg-accent-light selection:text-accent-blue overflow-x-hidden">
+<body class="font-sans antialiased selection:bg-md-primary-container selection:text-md-on-primary-container overflow-x-hidden">
 
-    <!-- Fixed Gradient Element with Blobs -->
-    <div id="page-background">
-        <div class="bg-blob blob-1"></div>
-        <div class="bg-blob blob-2"></div>
-        <div class="bg-blob blob-3"></div>
+    <!-- Ambient Surface Background -->
+    <div id="page-background" aria-hidden="true">
+        <div class="m3-ambient-blob blob-1"></div>
+        <div class="m3-ambient-blob blob-2"></div>
+        <div class="m3-ambient-blob blob-3"></div>
     </div>
 
-    <!-- Top Navigation Bar -->
-    <nav id="top-navbar" class="fixed top-0 w-full z-[100] h-20 px-6 md:px-12 flex justify-between items-center bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--border-color)] shadow-sm animate-in-down">
-        <div class="flex items-center gap-6">
-            <a href="/" class="flex items-center gap-3">
-                <img src="/images/logo.png" alt="AvidTune Logo" class="w-8 h-8 rounded-[8px] object-cover shadow-sm border border-slate-200 dark:border-slate-800" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzI1NjNlYiIvPjwvc3ZnPg=='" />
-                <span class="text-xl font-bold tracking-tight text-primary hidden sm:block font-sora">AvidTune Docs</span>
-            </a>
-            <div class="hidden md:flex items-center gap-2 text-sm font-medium ml-4">
-                <a href="/" class="nav-link"><span class="material-symbols-outlined text-[18px] mr-1.5">home</span> Home</a>
-                <a href="#welcome" class="nav-link"><span class="material-symbols-outlined text-[18px] mr-1.5">menu_book</span> Guide</a>
-                <a href="#chapter-4" class="nav-link"><span class="material-symbols-outlined text-[18px] mr-1.5">build</span> Troubleshooting</a>
+    <!-- =========================================================
+         M3 Expressive Floating Top Navigation Bar
+         ========================================================= -->
+    <header class="fixed top-0 inset-x-0 z-[100] px-4 md:px-6 pt-3 pointer-events-none">
+        <nav id="top-navbar" class="m3-floating-nav pointer-events-auto max-w-[1440px] mx-auto px-3 md:px-5 py-2.5 rounded-full flex justify-between items-center shadow-sm">
+            <div class="flex items-center gap-4">
+                <a href="/" class="flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-full hover:bg-md-surface-container-highest/60 transition-colors">
+                    <img src="/images/logo.png" alt="AvidTune Logo" class="w-8 h-8 rounded-[10px] object-cover border border-md-outline-variant/60 bg-md-surface-container-lowest" />
+                    <span class="text-lg font-bold tracking-tight text-md-on-surface hidden sm:block">AvidTune Docs</span>
+                </a>
+                <div class="hidden md:flex items-center gap-1 bg-md-surface-container/90 p-1 rounded-full border border-md-outline-variant/50 text-sm font-medium">
+                    <a href="/" class="m3-nav-pill px-3.5 py-1.5 text-md-on-surface-variant flex items-center gap-1.5"><span class="material-symbols-outlined text-[17px]">home</span> Home</a>
+                    <a href="#welcome" class="m3-nav-pill px-3.5 py-1.5 text-md-on-surface-variant flex items-center gap-1.5"><span class="material-symbols-outlined text-[17px]">menu_book</span> Guide</a>
+                    <a href="#features" class="m3-nav-pill px-3.5 py-1.5 text-md-on-surface-variant flex items-center gap-1.5"><span class="material-symbols-outlined text-[17px]">auto_awesome</span> Features</a>
+                    <a href="#chapter-4" class="m3-nav-pill px-3.5 py-1.5 text-md-on-surface-variant flex items-center gap-1.5"><span class="material-symbols-outlined text-[17px]">build</span> Troubleshooting</a>
+                </div>
             </div>
-        </div>
-        
-        <!-- Right Actions -->
-        <div class="flex items-center gap-3">
-            <div id="search-trigger" class="hidden lg:flex items-center bg-black/5 dark:bg-white/5 border border-[var(--border-color)] rounded-full pl-4 pr-3 py-2 w-64 cursor-pointer hover:bg-black/10 dark:hover:bg-white/10 transition-colors group">
-                <span class="material-symbols-outlined text-[18px] text-slate-400 mr-2 group-hover:text-primary transition-colors">search</span>
-                <span class="text-sm text-slate-400 group-hover:text-primary transition-colors flex-1 flex justify-between items-center">
-                    Search docs... 
-                    <kbd class="hidden xl:inline-block bg-black/10 dark:bg-white/10 text-slate-500 px-1.5 py-0.5 rounded text-[11px] font-sans font-semibold ml-2 border border-[var(--border-color)] shadow-sm">Ctrl K</kbd>
-                </span>
+
+            <div class="flex items-center gap-2">
+                <!-- Search Trigger Pill -->
+                <button id="search-trigger" class="hidden lg:flex items-center bg-md-surface-container border border-md-outline-variant/60 rounded-full pl-3.5 pr-2.5 py-1.5 w-60 hover:bg-md-secondary-container/60 transition-colors text-left">
+                    <span class="material-symbols-outlined text-[18px] text-md-on-surface-variant mr-2">search</span>
+                    <span class="text-xs text-md-on-surface-variant flex-1 flex justify-between items-center font-medium">
+                        Search docs…
+                        <kbd class="bg-md-surface-container-highest text-md-on-surface px-1.5 py-0.5 rounded-md text-[10px] font-bold border border-md-outline-variant/60">Ctrl K</kbd>
+                    </span>
+                </button>
+
+                <button id="mobile-search-btn" class="lg:hidden m3-icon-btn w-10 h-10 flex items-center justify-center bg-md-surface-container text-md-on-surface" aria-label="Search docs">
+                    <span class="material-symbols-outlined text-[20px]">search</span>
+                </button>
+
+                <button id="theme-toggle" class="m3-icon-btn w-10 h-10 flex items-center justify-center bg-md-surface-container text-md-on-surface hover:bg-md-secondary-container hover:text-md-on-secondary-container" aria-label="Toggle Theme">
+                    <span id="theme-icon" class="material-symbols-outlined text-[20px]">dark_mode</span>
+                </button>
+
+                <a href="https://github.com/cgens67/AvidTune" target="_blank" class="m3-btn hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-md-primary text-md-on-primary text-xs font-bold shadow-sm">
+                    <span class="material-symbols-outlined text-[17px]">code</span>
+                    <span>GitHub</span>
+                </a>
+
+                <button id="mobile-menu-btn" class="lg:hidden m3-icon-btn w-10 h-10 flex items-center justify-center bg-md-secondary-container text-md-on-secondary-container" aria-label="Open menu">
+                    <span class="material-symbols-outlined text-[20px]">menu</span>
+                </button>
             </div>
-            
-            <!-- Mobile Search Icon -->
-            <button id="mobile-search-btn" class="lg:hidden p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-primary transition-colors flex items-center justify-center ml-1" aria-label="Search">
-                <span class="material-symbols-outlined text-[20px]">search</span>
-            </button>
+        </nav>
+    </header>
 
-            <!-- Theme Toggler -->
-            <button id="theme-toggle" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-primary transition-colors flex items-center justify-center ml-1 lg:ml-2" aria-label="Toggle Theme">
-                <span id="theme-icon" class="material-symbols-outlined text-[20px]">dark_mode</span>
-            </button>
-
-            <a href="https://github.com/cgens67/avidtune" target="_blank" class="hidden sm:flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-black dark:bg-white text-white dark:text-black text-sm font-bold hover:scale-105 transition-all">
-                <span class="material-symbols-outlined text-[18px]">code</span> GitHub
-            </a>
-
-            <!-- Hamburger Button (mobile only) -->
-            <button id="mobile-menu-btn" class="lg:hidden flex items-center justify-center w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 border border-[var(--border-color)] hover:bg-black/10 dark:hover:bg-white/10 transition-colors" aria-label="Open menu">
-                <span class="material-symbols-outlined text-primary text-[20px]">menu</span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Search Modal -->
-    <div id="search-modal-backdrop" class="fixed inset-0 bg-black/40 dark:bg-black/60 backdrop-blur-sm z-[200] hidden opacity-0 transition-opacity duration-300"></div>
-    <div id="search-modal" class="fixed top-20 left-1/2 -translate-x-1/2 w-[90%] max-w-xl bg-[var(--nav-bg)] backdrop-blur-xl border border-[var(--border-color)] rounded-2xl shadow-2xl z-[201] hidden opacity-0 scale-95 transition-all duration-300 flex flex-col overflow-hidden">
-        <div class="p-4 border-b border-[var(--border-color)] flex items-center gap-3 text-primary">
-            <span class="material-symbols-outlined text-accent-blue">search</span>
-            <input type="text" id="search-input" class="flex-1 bg-transparent border-none outline-none focus:ring-0 text-primary placeholder-slate-400 font-medium text-base p-0" placeholder="Search documentation...">
-            <button id="close-search" class="text-slate-400 hover:text-primary bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 p-1.5 rounded-lg transition-colors flex items-center justify-center">
+    <!-- =========================================================
+         M3 EXPRESSIVE SEARCH MODAL
+         ========================================================= -->
+    <div id="search-modal-backdrop" class="fixed inset-0 bg-black/45 backdrop-blur-sm z-[200] hidden opacity-0 transition-opacity duration-200"></div>
+    <div id="search-modal" class="fixed top-20 left-1/2 -translate-x-1/2 w-[92%] max-w-xl bg-md-surface-container-high border border-md-outline-variant rounded-[28px] shadow-2xl z-[201] hidden opacity-0 scale-95 transition-all duration-200 flex flex-col overflow-hidden">
+        <div class="p-4 border-b border-md-outline-variant/60 flex items-center gap-3">
+            <span class="material-symbols-outlined text-md-primary">search</span>
+            <input type="text" id="search-input" class="flex-1 bg-transparent border-none outline-none focus:ring-0 text-md-on-surface placeholder-md-on-surface-variant/60 font-medium text-base p-0" placeholder="Search documentation...">
+            <button id="close-search" class="m3-icon-btn w-9 h-9 bg-md-surface-container-highest text-md-on-surface-variant flex items-center justify-center">
                 <span class="material-symbols-outlined text-[18px]">close</span>
             </button>
         </div>
-        <div id="search-results" class="max-h-[60vh] md:max-h-80 overflow-y-auto custom-scroll p-2 flex flex-col gap-1">
-            <!-- Results populated by JS -->
-            <div class="p-6 text-center text-sm text-slate-500">Type something to start searching...</div>
+        <div id="search-results" class="max-h-[60vh] md:max-h-80 overflow-y-auto custom-scroll p-2.5 flex flex-col gap-1">
+            <div class="p-6 text-center text-sm text-md-on-surface-variant">Type something to start searching…</div>
         </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
+    <!-- =========================================================
+         MOBILE NAVIGATION SHEET DRAWER
+         ========================================================= -->
     <div class="mobile-drawer-backdrop" id="mobile-backdrop"></div>
-    <div class="mobile-drawer custom-scroll" id="mobile-drawer">
-        <div class="px-6 py-5 flex items-center justify-between border-b border-[var(--border-color)] sticky top-0 bg-[var(--nav-bg)] z-10">
-            <div class="flex items-center gap-3">
-                <img src="/images/logo.png" alt="AvidTune" class="w-7 h-7 rounded-lg object-cover border border-slate-200 dark:border-slate-800" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzI1NjNlYiIvPjwvc3ZnPg=='" />
-                <span class="text-base font-bold text-primary tracking-tight font-sora">Docs Menu</span>
+    <div class="mobile-drawer custom-scroll shadow-2xl" id="mobile-drawer">
+        <div class="px-5 py-4 flex items-center justify-between border-b border-md-outline-variant/60 sticky top-0 bg-md-surface-container-high z-10">
+            <div class="flex items-center gap-2.5">
+                <img src="/images/logo.png" alt="AvidTune" class="w-7 h-7 rounded-[10px] object-cover border border-md-outline-variant/60" />
+                <span class="text-base font-bold text-md-on-surface">Docs Menu</span>
             </div>
-            <button id="mobile-close-btn" class="flex items-center justify-center w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
-                <span class="material-symbols-outlined text-primary text-[20px]">close</span>
+            <button id="mobile-close-btn" class="m3-icon-btn w-8 h-8 bg-md-surface-container-highest text-md-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]">close</span>
             </button>
         </div>
 
-        <div class="px-4 py-4 flex flex-col gap-1 border-b border-[var(--border-color)]">
-            <a href="/" class="flex items-center gap-3 text-on-surface-variant hover:text-primary transition-colors py-2.5 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5">
+        <div class="px-3 py-3 flex flex-col gap-1 border-b border-md-outline-variant/50 text-sm font-medium">
+            <a href="/" class="flex items-center gap-3 text-md-on-surface-variant hover:bg-md-secondary-container hover:text-md-on-secondary-container py-2.5 px-3 rounded-2xl transition-colors">
                 <span class="material-symbols-outlined text-[18px]">home</span> Back to Home
             </a>
-            <a href="https://github.com/cgens67/avidtune" target="_blank" class="flex items-center gap-3 text-on-surface-variant hover:text-primary transition-colors py-2.5 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5">
+            <a href="https://github.com/cgens67/AvidTune" target="_blank" class="flex items-center gap-3 text-md-on-surface-variant hover:bg-md-secondary-container hover:text-md-on-secondary-container py-2.5 px-3 rounded-2xl transition-colors">
                 <span class="material-symbols-outlined text-[18px]">code</span> GitHub Repo
             </a>
         </div>
 
-        <div class="px-5 py-2 pb-10">
-            <div class="flex flex-col gap-6 text-sm py-4">
-                <!-- Mobile Sidebar Groups -->
+        <div class="px-4 py-3 pb-10">
+            <div class="flex flex-col gap-5 text-sm py-2">
                 <div class="sidebar-group">
-                    <h4 class="font-bold text-primary mb-3 uppercase tracking-wider text-xs cursor-pointer select-none flex items-center">
-                        <span class="material-symbols-outlined text-[18px] text-accent-blue mr-2">import_contacts</span> Introduction
+                    <h4 class="font-bold text-md-on-surface mb-2 uppercase tracking-wider text-[11px] cursor-pointer select-none flex items-center px-2">
+                        <span class="material-symbols-outlined text-[17px] text-md-primary mr-2">import_contacts</span> Introduction
                         <span class="material-symbols-outlined ml-auto text-[16px] chevron">expand_more</span>
                     </h4>
-                    <ul class="flex flex-col gap-3 pl-4 border-l border-[var(--border-color)] ml-2">
-                        <li><a href="#welcome" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">Welcome</a></li>
-                        <li><a href="#features" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">Key Features</a></li>
+                    <ul class="flex flex-col gap-1 pl-2">
+                        <li><a href="#welcome" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link nav-link-sidebar">Welcome</a></li>
+                        <li><a href="#features" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link nav-link-sidebar">Features Overview</a></li>
+                        <li><a href="#disclaimer" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link nav-link-sidebar">Disclaimer</a></li>
                     </ul>
                 </div>
 
                 <div class="sidebar-group collapsed">
-                    <h4 class="font-bold text-primary mb-3 uppercase tracking-wider text-xs cursor-pointer select-none flex items-center">
-                        <span class="material-symbols-outlined text-[18px] text-accent-blue mr-2">download</span> Installation
-                        <span class="material-symbols-outlined ml-auto text-[16px] chevron text-slate-400">expand_more</span>
+                    <h4 class="font-bold text-md-on-surface mb-2 uppercase tracking-wider text-[11px] cursor-pointer select-none flex items-center px-2">
+                        <span class="material-symbols-outlined text-[17px] text-md-primary mr-2">download</span> Installation
+                        <span class="material-symbols-outlined ml-auto text-[16px] chevron">expand_more</span>
                     </h4>
-                    <ul class="flex flex-col gap-3 pl-4 border-l border-[var(--border-color)] ml-2">
-                        <li><a href="#sys-req" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">System Requirements</a></li>
-                        <li><a href="#installing" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">Installing AvidTune</a></li>
-                        <li><a href="#first-launch" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">First Launch</a></li>
-                        <li><a href="#updating" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">Updating</a></li>
+                    <ul class="flex flex-col gap-1 pl-2">
+                        <li><a href="#sys-req" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">System Requirements</a></li>
+                        <li><a href="#installing" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">Installing AvidTune</a></li>
+                        <li><a href="#first-launch" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">First Launch</a></li>
+                        <li><a href="#updating" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">Updating</a></li>
                     </ul>
                 </div>
 
                 <div class="sidebar-group collapsed">
-                    <h4 class="font-bold text-primary mb-3 uppercase tracking-wider text-xs cursor-pointer select-none flex items-center">
-                        <span class="material-symbols-outlined text-[18px] text-accent-blue mr-2">settings</span> Setting Up
-                        <span class="material-symbols-outlined ml-auto text-[16px] chevron text-slate-400">expand_more</span>
+                    <h4 class="font-bold text-md-on-surface mb-2 uppercase tracking-wider text-[11px] cursor-pointer select-none flex items-center px-2">
+                        <span class="material-symbols-outlined text-[17px] text-md-primary mr-2">tune</span> Setting Up &amp; Features
+                        <span class="material-symbols-outlined ml-auto text-[16px] chevron">expand_more</span>
                     </h4>
-                    <ul class="flex flex-col gap-3 pl-4 border-l border-[var(--border-color)] ml-2">
-                        <li><a href="#account" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">Account & Sync</a></li>
-                        <li><a href="#player-audio" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">Player & Audio</a></li>
-                        <li><a href="#music-together" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">Music Together</a></li>
-                        <li><a href="#appearance" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">Appearance</a></li>
-                        <li><a href="#privacy" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">Privacy & Storage</a></li>
+                    <ul class="flex flex-col gap-1 pl-2">
+                        <li><a href="#account" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">Account &amp; Sync</a></li>
+                        <li><a href="#playback-export" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">Playback &amp; Export</a></li>
+                        <li><a href="#connectivity" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">Connectivity &amp; Alarms</a></li>
+                        <li><a href="#experience" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">Experience &amp; Lyrics</a></li>
+                        <li><a href="#controls-tweaks" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">Controls, EQ &amp; Tweaks</a></li>
+                        <li><a href="#appearance" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">Appearance &amp; Privacy</a></li>
                     </ul>
                 </div>
 
                 <div class="sidebar-group collapsed">
-                    <h4 class="font-bold text-primary mb-3 uppercase tracking-wider text-xs cursor-pointer select-none flex items-center">
-                        <span class="material-symbols-outlined text-[18px] text-accent-blue mr-2">code</span> Developers
-                        <span class="material-symbols-outlined ml-auto text-[16px] chevron text-slate-400">expand_more</span>
+                    <h4 class="font-bold text-md-on-surface mb-2 uppercase tracking-wider text-[11px] cursor-pointer select-none flex items-center px-2">
+                        <span class="material-symbols-outlined text-[17px] text-md-primary mr-2">code</span> Developers
+                        <span class="material-symbols-outlined ml-auto text-[16px] chevron">expand_more</span>
                     </h4>
-                    <ul class="flex flex-col gap-3 pl-4 border-l border-[var(--border-color)] ml-2">
-                        <li><a href="#architecture" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">Architecture & Stack</a></li>
-                        <li><a href="#contributing" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">How to Contribute</a></li>
+                    <ul class="flex flex-col gap-1 pl-2">
+                        <li><a href="#architecture" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">Architecture &amp; Stack</a></li>
+                        <li><a href="#contributing" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">How to Contribute</a></li>
+                        <li><a href="#community-links" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">Translation &amp; Community</a></li>
                     </ul>
                 </div>
 
                 <div class="sidebar-group collapsed">
-                    <h4 class="font-bold text-primary mb-3 uppercase tracking-wider text-xs cursor-pointer select-none flex items-center">
-                        <span class="material-symbols-outlined text-[18px] text-accent-blue mr-2">build</span> Troubleshooting
-                        <span class="material-symbols-outlined ml-auto text-[16px] chevron text-slate-400">expand_more</span>
+                    <h4 class="font-bold text-md-on-surface mb-2 uppercase tracking-wider text-[11px] cursor-pointer select-none flex items-center px-2">
+                        <span class="material-symbols-outlined text-[17px] text-md-primary mr-2">build</span> Support &amp; Legal
+                        <span class="material-symbols-outlined ml-auto text-[16px] chevron">expand_more</span>
                     </h4>
-                    <ul class="flex flex-col gap-3 pl-4 border-l border-[var(--border-color)] ml-2">
-                        <li><a href="#playback-issues" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">Playback Issues</a></li>
-                        <li><a href="#app-crashes" class="text-on-surface-variant hover:text-primary transition-colors mobile-nav-link">App Crashes</a></li>
+                    <ul class="flex flex-col gap-1 pl-2">
+                        <li><a href="#playback-issues" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">Playback Issues</a></li>
+                        <li><a href="#app-crashes" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">App Crashes</a></li>
+                        <li><a href="#legal-license" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface mobile-nav-link">Legal &amp; License</a></li>
                     </ul>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Main Layout Container (Fixed Height + 3 Sliders) -->
-    <div class="max-w-[1440px] mx-auto px-6 lg:px-8 flex gap-8 relative pt-[80px] h-screen">
-        
-        <!-- Left Sidebar (Slider 1) -->
-        <div class="hidden lg:block w-56 shrink-0 h-full py-6 animate-in-up delay-100">
-            <aside class="custom-scroll pr-4 pb-20 border-r border-[var(--border-color)] h-full">
-                <div class="flex flex-col gap-8 text-sm pb-10">
-                    
+    <!-- =========================================================
+         3-COLUMN RESPONSIVE DOCS SHELL
+         ========================================================= -->
+    <div class="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 flex gap-7 relative pt-[84px] h-screen">
+
+        <!-- Left Sidebar (Navigation Rail) -->
+        <div class="hidden lg:block w-64 shrink-0 h-full py-5 animate-in-up delay-100">
+            <aside class="custom-scroll p-4 pb-20 rounded-[28px] bg-md-surface-container-low border border-md-outline-variant/50 h-full">
+                <div class="flex flex-col gap-6 text-sm pb-10">
+
                     <div class="sidebar-group">
-                        <h4 class="font-bold text-primary mb-3 uppercase tracking-wider text-xs cursor-pointer select-none flex items-center hover:text-accent-blue transition-colors">
-                            <span class="material-symbols-outlined text-[18px] text-accent-blue mr-2">import_contacts</span> Introduction
+                        <h4 class="font-bold text-md-on-surface mb-2 uppercase tracking-wider text-[11px] cursor-pointer select-none flex items-center px-2 hover:text-md-primary transition-colors">
+                            <span class="material-symbols-outlined text-[17px] text-md-primary mr-2">import_contacts</span> Introduction
                             <span class="material-symbols-outlined ml-auto text-[16px] chevron">expand_more</span>
                         </h4>
-                        <ul class="flex flex-col gap-3 pl-4 border-l border-[var(--border-color)] ml-2 font-medium">
-                            <li><a href="#welcome" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">Welcome</a></li>
-                            <li><a href="#features" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">Key Features</a></li>
+                        <ul class="flex flex-col gap-1 font-medium">
+                            <li><a href="#welcome" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Welcome</a></li>
+                            <li><a href="#features" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Features Overview</a></li>
+                            <li><a href="#disclaimer" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Disclaimer</a></li>
                         </ul>
                     </div>
 
                     <div class="sidebar-group collapsed">
-                        <h4 class="font-bold text-primary mb-3 uppercase tracking-wider text-xs cursor-pointer select-none flex items-center hover:text-accent-blue transition-colors">
-                            <span class="material-symbols-outlined text-[18px] text-accent-blue mr-2">download</span> Installation
+                        <h4 class="font-bold text-md-on-surface mb-2 uppercase tracking-wider text-[11px] cursor-pointer select-none flex items-center px-2 hover:text-md-primary transition-colors">
+                            <span class="material-symbols-outlined text-[17px] text-md-primary mr-2">download</span> Installation
                             <span class="material-symbols-outlined ml-auto text-[16px] chevron">expand_more</span>
                         </h4>
-                        <ul class="flex flex-col gap-3 pl-4 border-l border-[var(--border-color)] ml-2 font-medium">
-                            <li><a href="#sys-req" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">System Requirements</a></li>
-                            <li><a href="#installing" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">Installing AvidTune</a></li>
-                            <li><a href="#first-launch" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">First Launch</a></li>
-                            <li><a href="#updating" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">Updating AvidTune</a></li>
+                        <ul class="flex flex-col gap-1 font-medium">
+                            <li><a href="#sys-req" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">System Requirements</a></li>
+                            <li><a href="#installing" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Installing AvidTune</a></li>
+                            <li><a href="#first-launch" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">First Launch</a></li>
+                            <li><a href="#updating" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Updating AvidTune</a></li>
                         </ul>
                     </div>
 
                     <div class="sidebar-group collapsed">
-                        <h4 class="font-bold text-primary mb-3 uppercase tracking-wider text-xs cursor-pointer select-none flex items-center hover:text-accent-blue transition-colors">
-                            <span class="material-symbols-outlined text-[18px] text-accent-blue mr-2">settings</span> Setting Up
+                        <h4 class="font-bold text-md-on-surface mb-2 uppercase tracking-wider text-[11px] cursor-pointer select-none flex items-center px-2 hover:text-md-primary transition-colors">
+                            <span class="material-symbols-outlined text-[17px] text-md-primary mr-2">tune</span> Setting Up &amp; Features
                             <span class="material-symbols-outlined ml-auto text-[16px] chevron">expand_more</span>
                         </h4>
-                        <ul class="flex flex-col gap-3 pl-4 border-l border-[var(--border-color)] ml-2 font-medium">
-                            <li><a href="#account" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">Account & Sync</a></li>
-                            <li><a href="#player-audio" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">Player & Audio</a></li>
-                            <li><a href="#music-together" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">Music Together</a></li>
-                            <li><a href="#appearance" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">Appearance</a></li>
-                            <li><a href="#privacy" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">Privacy & Storage</a></li>
+                        <ul class="flex flex-col gap-1 font-medium">
+                            <li><a href="#account" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Account &amp; Sync</a></li>
+                            <li><a href="#playback-export" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Playback &amp; Export</a></li>
+                            <li><a href="#connectivity" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Connectivity &amp; Alarms</a></li>
+                            <li><a href="#experience" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Experience &amp; Lyrics</a></li>
+                            <li><a href="#controls-tweaks" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Controls, EQ &amp; Tweaks</a></li>
+                            <li><a href="#appearance" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Appearance &amp; Privacy</a></li>
                         </ul>
                     </div>
 
                     <div class="sidebar-group collapsed">
-                        <h4 class="font-bold text-primary mb-3 uppercase tracking-wider text-xs cursor-pointer select-none flex items-center hover:text-accent-blue transition-colors">
-                            <span class="material-symbols-outlined text-[18px] text-accent-blue mr-2">code</span> Developers
+                        <h4 class="font-bold text-md-on-surface mb-2 uppercase tracking-wider text-[11px] cursor-pointer select-none flex items-center px-2 hover:text-md-primary transition-colors">
+                            <span class="material-symbols-outlined text-[17px] text-md-primary mr-2">code</span> Developers
                             <span class="material-symbols-outlined ml-auto text-[16px] chevron">expand_more</span>
                         </h4>
-                        <ul class="flex flex-col gap-3 pl-4 border-l border-[var(--border-color)] ml-2 font-medium">
-                            <li><a href="#architecture" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">Architecture & Stack</a></li>
-                            <li><a href="#contributing" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">How to Contribute</a></li>
+                        <ul class="flex flex-col gap-1 font-medium">
+                            <li><a href="#architecture" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Architecture &amp; Stack</a></li>
+                            <li><a href="#contributing" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">How to Contribute</a></li>
+                            <li><a href="#community-links" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Translation &amp; Community</a></li>
                         </ul>
                     </div>
 
                     <div class="sidebar-group collapsed">
-                        <h4 class="font-bold text-primary mb-3 uppercase tracking-wider text-xs cursor-pointer select-none flex items-center hover:text-accent-blue transition-colors">
-                            <span class="material-symbols-outlined text-[18px] text-accent-blue mr-2">build</span> Troubleshooting
-                            <span class="material-symbols-outlined ml-auto text-[16px] chevron text-slate-400">expand_more</span>
+                        <h4 class="font-bold text-md-on-surface mb-2 uppercase tracking-wider text-[11px] cursor-pointer select-none flex items-center px-2 hover:text-md-primary transition-colors">
+                            <span class="material-symbols-outlined text-[17px] text-md-primary mr-2">build</span> Support &amp; Legal
+                            <span class="material-symbols-outlined ml-auto text-[16px] chevron">expand_more</span>
                         </h4>
-                        <ul class="flex flex-col gap-3 pl-4 border-l border-[var(--border-color)] ml-2 font-medium">
-                            <li><a href="#playback-issues" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">Playback Issues</a></li>
-                            <li><a href="#app-crashes" class="text-on-surface-variant hover:text-primary transition-colors nav-link-sidebar">App Crashes</a></li>
+                        <ul class="flex flex-col gap-1 font-medium">
+                            <li><a href="#playback-issues" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Playback Issues</a></li>
+                            <li><a href="#app-crashes" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">App Crashes</a></li>
+                            <li><a href="#legal-license" class="block px-3 py-1.5 text-md-on-surface-variant hover:text-md-on-surface hover:bg-md-surface-container-high nav-link-sidebar">Legal &amp; License</a></li>
                         </ul>
                     </div>
 
@@ -463,215 +711,360 @@
             </aside>
         </div>
 
-        <!-- Main Content Area (Slider 2) -->
-        <main id="main-scroll-area" class="flex-1 min-w-0 py-6 px-1 md:px-4 max-w-4xl h-full custom-scroll relative z-10 animate-in-up delay-200">
+        <!-- Main Content Area -->
+        <main id="main-scroll-area" class="flex-1 min-w-0 py-5 px-1 md:px-4 max-w-4xl h-full custom-scroll relative z-10 animate-in-up delay-200">
             <div class="pb-24">
-                <!-- Page Header -->
-                <div class="mb-14 border-b border-[var(--border-color)] pb-10 mt-4">
-                    <div class="flex items-center gap-3 mb-6">
-                        <!-- Skeleton Loader for Version -->
-                        <span id="docs-version-badge" class="bg-[var(--tag-bg)] text-primary px-3 py-1.5 rounded-full text-xs font-bold tracking-wide border border-[var(--tag-border)] flex items-center justify-center w-24 h-7 animate-pulse">
-                            <span class="w-12 h-2 bg-slate-300 dark:bg-slate-600 rounded-full"></span>
+
+                <!-- Docs Hero Card -->
+                <div class="rounded-[32px] bg-md-surface-container-low border border-md-outline-variant/50 p-7 md:p-10 mb-12 mt-2">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-5">
+                        <span id="docs-version-badge" class="inline-flex items-center gap-2 bg-md-primary-container text-md-on-primary-container px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide">
+                            <svg id="docs-version-loader" class="w-4 h-4 text-md-primary" viewBox="0 0 100 100" aria-hidden="true">
+                                <path id="docs-version-loader-path" fill="currentColor" d=""></path>
+                            </svg>
+                            <span id="docs-version-text">Loading version…</span>
                         </span>
-                        
-                        <span class="bg-black/5 dark:bg-white/5 text-on-surface-variant px-3 py-1.5 rounded-full text-xs font-bold tracking-wide border border-[var(--border-color)]">Android Platform</span>
+                        <span class="bg-md-secondary-container text-md-on-secondary-container px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide">Android 8.0+</span>
+                        <span class="bg-md-tertiary-container text-md-on-tertiary-container px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide">GPLv3</span>
                     </div>
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-primary mb-6 tracking-tight font-sora leading-tight">Official Documentation</h1>
-                    
-                    <div class="flex flex-wrap gap-4 mt-8">
-                        <a href="/" class="flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-5 py-2.5 rounded-xl text-sm font-bold hover:scale-105 transition-all shadow-md">
-                            <span class="material-symbols-outlined text-[20px]">public</span> Main Website
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-md-on-surface mb-3 tracking-tight leading-tight">
+                        Official Documentation
+                    </h1>
+                    <p class="text-md-on-surface-variant text-base md:text-lg leading-relaxed max-w-2xl mb-7">
+                        Advanced Material Design 3 YouTube Music Client for Android. Learn how to install, customize, export audio, sync playback with friends, and contribute.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3">
+                        <a href="/" class="m3-btn inline-flex items-center gap-2 bg-md-primary text-md-on-primary px-5 py-3 text-sm font-bold shadow-md">
+                            <span class="material-symbols-outlined text-[19px]">public</span> Main Website
                         </a>
-                        <a href="https://github.com/cgens67/avidtune" target="_blank" class="flex items-center gap-2 bg-black/5 dark:bg-white/5 text-primary px-5 py-2.5 rounded-xl border border-[var(--border-color)] text-sm font-bold hover:bg-black/10 dark:hover:bg-white/10 transition-all">
-                            <span class="material-symbols-outlined text-[20px]">code</span> GitHub Repo
+                        <a href="https://github.com/cgens67/AvidTune" target="_blank" class="m3-btn inline-flex items-center gap-2 bg-md-secondary-container text-md-on-secondary-container px-5 py-3 text-sm font-bold">
+                            <span class="material-symbols-outlined text-[19px]">code</span> GitHub Repo
+                        </a>
+                        <a href="https://avidtune.gitbook.io/" target="_blank" class="m3-btn inline-flex items-center gap-2 bg-md-surface-container-highest text-md-on-surface px-5 py-3 text-sm font-bold">
+                            <span class="material-symbols-outlined text-[19px]">open_in_new</span> GitBook Docs
                         </a>
                     </div>
                 </div>
 
-                <!-- Markdown-like Content -->
-                <div class="prose dark:prose-invert max-w-none font-geist">
+                <!-- Prose Content -->
+                <div class="prose dark:prose-invert max-w-none">
 
-                    <h2 id="welcome" class="flex items-center gap-3"><span class="material-symbols-outlined text-accent-blue text-3xl">waving_hand</span> Welcome to AvidTune</h2>
-                    <p>AvidTune is a modern, free, and open-source Android music streaming app designed to deliver a premium listening experience. Built with Material Design 3, it offers ad-free streaming directly from YouTube Music, deeply customizable aesthetics, and native offline playback.</p>
-                    
-                    <h3 id="what-is">What is AvidTune?</h3>
-                    <p>Developed by <strong>cgens67</strong>, AvidTune serves as an alternative YouTube Music client focused on performance, design, and privacy. Unlike official clients, AvidTune completely removes tracking, telemetry, and advertisements.</p>
-                    
-                    <h3 id="features">Key Features at a Glance</h3>
-                    <ul>
-                        <li><strong>Ad-Free Playback:</strong> Enjoy uninterrupted music without visual or audio advertisements.</li>
-                        <li><strong>Offline Mode:</strong> Download tracks and playlists for listening without an internet connection.</li>
-                        <li><strong>Synchronized Lyrics:</strong> Real-time lyrics that flow with your music.</li>
-                        <li><strong>Material Design 3:</strong> Fluid animations, dynamic colors, and customizable themes.</li>
-                        <li><strong>YouTube Integration:</strong> Sign in securely to sync your playlists and liked songs.</li>
-                        <li><strong>Privacy-First:</strong> No trackers, analytics, or background data collection.</li>
-                    </ul>
+                    <h2 id="welcome" class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-md-primary text-3xl">waving_hand</span>
+                        Welcome to AvidTune
+                    </h2>
+                    <p>
+                        <strong>AvidTune</strong> is an advanced, free, and open-source Material Design 3 YouTube Music client for Android developed by <strong>cgens67</strong> and the community. Built natively with Kotlin, Jetpack Compose, and Media3, it combines ad-free streaming, multi-source synced lyrics, offline downloads, background audio export, Google Cast, Android Auto, Wear OS support, and Music Together sync in one cohesive experience.
+                    </p>
 
-                    <hr class="my-12 border-[var(--border-color)]">
+                    <div id="disclaimer" class="not-prose rounded-[24px] bg-md-tertiary-container text-md-on-tertiary-container p-5 my-6 flex gap-4 items-start border border-md-outline-variant/30">
+                        <span class="material-symbols-outlined text-md-tertiary mt-0.5 text-2xl shrink-0">info</span>
+                        <div>
+                            <strong class="block mb-1 text-base font-bold">Important Notice</strong>
+                            <p class="m-0 leading-relaxed text-sm opacity-90">
+                                AvidTune is <strong>not affiliated with, endorsed by, or connected to YouTube or Google</strong> in any way. Use it at your own discretion.
+                            </p>
+                        </div>
+                    </div>
 
-                    <h2 id="chapter-1" class="flex items-center gap-3"><span class="material-symbols-outlined text-accent-blue text-3xl">download_for_offline</span> Chapter 1 — Installation</h2>
-                    <p>This section walks you through getting AvidTune onto your Android device safely and correctly.</p>
+                    <h3 id="features">Features Overview</h3>
+                    <p>AvidTune brings desktop-grade control and expressive Android aesthetics together across four core pillars:</p>
+
+                    <!-- M3 Expressive Bento Grid inside Docs -->
+                    <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                        <div class="rounded-[24px] bg-md-surface-container-low border border-md-outline-variant/50 p-6">
+                            <div class="flex items-center gap-2.5 mb-3">
+                                <span class="w-9 h-9 rounded-xl bg-md-primary-container text-md-on-primary-container flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[20px]">play_circle</span>
+                                </span>
+                                <h4 class="font-bold text-base text-md-on-surface m-0">Playback</h4>
+                            </div>
+                            <ul class="text-sm text-md-on-surface-variant space-y-2 m-0 pl-4 list-disc">
+                                <li>Search, browse, and play songs, albums, music videos, podcasts, and playlists from YouTube Music.</li>
+                                <li><strong>Music Video Player</strong> with quality selection, fullscreen, volume/brightness swipe gestures, SponsorBlock skipping, and audio/video switching.</li>
+                                <li><strong>Offline downloads &amp; instant cache</strong> — start cached tracks immediately without waiting on network checks.</li>
+                                <li><strong>Audio Export to Device</strong> — save M4A, Opus, or MP3 files in the background with metadata tags, cover art, lyrics, custom filename templates, and batch export.</li>
+                                <li><strong>Local music library</strong> integration and Media3 foreground background playback.</li>
+                            </ul>
+                        </div>
+
+                        <div class="rounded-[24px] bg-md-surface-container-low border border-md-outline-variant/50 p-6">
+                            <div class="flex items-center gap-2.5 mb-3">
+                                <span class="w-9 h-9 rounded-xl bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[20px]">devices</span>
+                                </span>
+                                <h4 class="font-bold text-base text-md-on-surface m-0">Connectivity &amp; Accounts</h4>
+                            </div>
+                            <ul class="text-sm text-md-on-surface-variant space-y-2 m-0 pl-4 list-disc">
+                                <li><strong>YouTube Music account sync</strong> for library, playlists, liked songs, and listening history.</li>
+                                <li><strong>Google Cast, Android Auto &amp; Wear OS</strong> — unified output switcher, car browsing/queue, and watch quick actions.</li>
+                                <li><strong>Music Together</strong> — synchronized listening over LAN or Worldwide relay with room chat, track requests, skip voting, and QR invites.</li>
+                                <li><strong>Discord Rich Presence</strong> with customizable status display.</li>
+                                <li><strong>Built-in Music Alarms</strong> with fade-in, vibration, and snooze controls.</li>
+                            </ul>
+                        </div>
+
+                        <div class="rounded-[24px] bg-md-surface-container-low border border-md-outline-variant/50 p-6">
+                            <div class="flex items-center gap-2.5 mb-3">
+                                <span class="w-9 h-9 rounded-xl bg-md-tertiary-container text-md-on-tertiary-container flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[20px]">lyrics</span>
+                                </span>
+                                <h4 class="font-bold text-base text-md-on-surface m-0">Experience</h4>
+                            </div>
+                            <ul class="text-sm text-md-on-surface-variant space-y-2 m-0 pl-4 list-disc">
+                                <li><strong>Material 3 Expressive UI</strong> — artwork-driven theming, Immersive Artwork background, Custom Theme Creator, player designs (<code>v1</code>, <code>v2</code>, <code>v3</code>), and mini-player shapes.</li>
+                                <li><strong>Multi-source synced lyrics</strong> — <code>AvidLyrics</code>, <code>LyricsPlus</code>, <code>BetterLyrics</code>, <code>SimpMusic</code>, <code>LrcRed</code>, <code>Musixmatch</code>, <code>Unison</code>, <code>Paxsenix</code>, <code>BiniLyrics</code>, <code>LRCLIB</code>, <code>KuGou</code>, <code>NetEase</code>, <code>Genius</code>, and YouTube Subtitles.</li>
+                                <li><strong>Glyphmind Romanization &amp; Share Cards</strong> — local romanization beneath non-Latin lyrics and customizable lyric image cards.</li>
+                                <li><strong>YouTube Comments</strong> with replies, likes, timestamp links, fullscreen GIFs, and translations.</li>
+                                <li><strong>Artist Canvas &amp; Discovery</strong> — animated artist backgrounds (<code>AvidCanvas</code>, Apple Music), Apple Music Trending charts, News, and AvidTune Insight stats.</li>
+                                <li><strong>Multi-language support</strong> including English, Chinese (Simplified &amp; Traditional), Spanish, French, German, Japanese, Korean, Malay, and Indonesian.</li>
+                            </ul>
+                        </div>
+
+                        <div class="rounded-[24px] bg-md-surface-container-low border border-md-outline-variant/50 p-6">
+                            <div class="flex items-center gap-2.5 mb-3">
+                                <span class="w-9 h-9 rounded-xl bg-md-primary-container text-md-on-primary-container flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[20px]">equalizer</span>
+                                </span>
+                                <h4 class="font-bold text-base text-md-on-surface m-0">Controls &amp; Tweaks</h4>
+                            </div>
+                            <ul class="text-sm text-md-on-surface-variant space-y-2 m-0 pl-4 list-disc">
+                                <li><strong>Parametric Equalizer &amp; Effects</strong> — multi-band EQ presets, Mega Bass, Surround, Reverb, and System Equalizer support.</li>
+                                <li><strong>Tempo, pitch &amp; audio controls</strong> — independent or varispeed tempo/pitch adjustment, skip silence, volume normalization, and audio fading.</li>
+                                <li><strong>Performance &amp; battery options</strong> — minimal player mode, configurable album art resolution, blur toggle, and reduced background overhead.</li>
+                                <li><strong>AI Content Filter (<code>AiSList</code>)</strong> and customizable YouTube client fallback priority.</li>
+                                <li><strong>Nerd Stats</strong> — real-time codec, bitrate, sample rate, buffer health, and track metadata.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <hr class="my-10 border-md-outline-variant/60">
+
+                    <h2 id="chapter-1" class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-md-primary text-3xl">download_for_offline</span>
+                        Chapter 1 — Installation
+                    </h2>
+                    <p>Follow these steps to install AvidTune safely on your Android device.</p>
 
                     <h3 id="sys-req">System Requirements</h3>
                     <ul>
-                        <li><strong>OS:</strong> Android 7.0 (Nougat) or higher.</li>
-                        <li><strong>Storage:</strong> ~35 MB for the base app. Recommended 1GB+ if utilizing offline caching and downloads.</li>
-                        <li><strong>Network:</strong> Internet connection required for streaming and initial login.</li>
+                        <li><strong>OS:</strong> Android 8.0 (Oreo) or higher.</li>
+                        <li><strong>Storage:</strong> ~35 MB for the base APK. Recommended 1 GB+ when utilizing offline caching, downloads, or Audio Export.</li>
+                        <li><strong>Network:</strong> Internet connection required for streaming, lyrics lookup, and account sync.</li>
                     </ul>
 
                     <h3 id="installing">Installing AvidTune</h3>
-                    <p>Because AvidTune is a third-party YouTube client, it is not available on the Google Play Store. You must install the APK manually.</p>
-                    
-                    <a id="docs-dl-btn" href="https://github.com/cgens67/avidtune/releases/latest" target="_blank" class="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-5 py-2.5 rounded-xl text-sm font-bold hover:scale-105 transition-all shadow-md mt-2 mb-4 no-underline">
-                        <span class="material-symbols-outlined text-[20px]">download</span> Install AvidTune
-                    </a>
-                    
+                    <p>Because AvidTune is an independent third-party YouTube Music client, it is distributed via signed APKs on GitHub rather than the Google Play Store.</p>
+
+                    <div class="not-prose my-5">
+                        <a id="docs-dl-btn" href="https://github.com/cgens67/AvidTune/releases/latest" target="_blank" class="m3-btn inline-flex items-center gap-2 bg-md-primary text-md-on-primary px-6 py-3.5 text-sm font-bold shadow-md">
+                            <span class="material-symbols-outlined text-[20px]">download</span>
+                            <span>Download Latest APK</span>
+                        </a>
+                    </div>
+
                     <ol>
-                        <li>Visit the <a href="https://github.com/cgens67/avidtune/releases" target="_blank">GitHub Releases</a> page (or use the button above to grab the latest stable APK).</li>
-                        <li>Download the latest <code>.apk</code> file (usually named <code>app-universal-release.apk</code>).</li>
-                        <li>Open the file on your device. You may be prompted to allow <strong>"Install from unknown sources"</strong> in your Android security settings.</li>
-                        <li>Tap Install and wait for the process to complete.</li>
+                        <li>Visit the <a href="https://github.com/cgens67/AvidTune/releases" target="_blank">GitHub Releases</a> page or use the button above to download the latest signed <code>.apk</code> (usually <code>app-universal-release.apk</code>).</li>
+                        <li>Open the downloaded APK on your device. If prompted, enable <strong>"Install unknown apps"</strong> for your browser or file manager in Android settings.</li>
+                        <li>Tap <strong>Install</strong> and launch AvidTune once complete.</li>
                     </ol>
 
-                    <div class="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/50 rounded-2xl p-5 my-8 flex gap-4 items-start shadow-sm">
-                        <span class="material-symbols-outlined text-amber-500 mt-0.5 text-2xl">warning</span>
+                    <div class="not-prose rounded-[24px] bg-amber-500/10 border border-amber-500/35 p-5 my-7 flex gap-4 items-start">
+                        <span class="material-symbols-outlined text-amber-500 mt-0.5 text-2xl shrink-0">warning</span>
                         <div>
-                            <strong class="text-amber-700 dark:text-amber-400 block mb-1 text-base">Security Warning</strong>
-                            <p class="text-amber-600/90 dark:text-amber-300/80 m-0 leading-relaxed text-sm">Always download either in the official website of AvidTune (<a href="https://avidtune.vercel.app" class="underline text-amber-700 dark:text-amber-300">avidtune.vercel.app</a>), or the official github repo.</p>
+                            <strong class="text-md-on-surface block mb-1 text-base font-bold">Download Verification</strong>
+                            <p class="text-md-on-surface-variant m-0 leading-relaxed text-sm">
+                                Always download AvidTune exclusively from the official website (<a href="https://avidtune.vercel.app" class="text-md-primary underline font-semibold">avidtune.vercel.app</a>) or the official <a href="https://github.com/cgens67/AvidTune/releases" target="_blank" class="text-md-primary underline font-semibold">GitHub Releases</a> repository.
+                            </p>
                         </div>
                     </div>
 
-                    <h3 id="first-launch">First Launch & Permissions</h3>
-                    <p>On your first launch, AvidTune will request basic permissions to function optimally:</p>
+                    <h3 id="first-launch">First Launch &amp; Permissions</h3>
+                    <p>On first launch, AvidTune may request permissions depending on the features you use:</p>
                     <ul>
-                        <li><strong>Notifications:</strong> Required to show the media playback controls in your notification shade and lock screen.</li>
-                        <li><strong>Storage/Media:</strong> Required if you wish to export backups or save downloaded music to public directories.</li>
+                        <li><strong>Notifications:</strong> Displays media controls in your notification shade and lock screen, and keeps foreground Media3 playback alive.</li>
+                        <li><strong>Storage / Audio Media:</strong> Required for scanning your local music library, exporting M4A/Opus/MP3 files to your device, or saving lyric share cards.</li>
+                        <li><strong>Alarms &amp; Reminders / Nearby Devices:</strong> Needed for Built-in Music Alarms, LAN Music Together discovery, and Google Cast.</li>
                     </ul>
 
                     <h3 id="updating">Updating AvidTune</h3>
-                    <p>AvidTune includes an in-app updater. Go to <strong>Settings</strong>, and it will say "New version available!" if there's an update. Simply tap it to download the latest release.</p>
+                    <p>AvidTune includes an in-app update prompt inside <strong>Settings</strong> whenever a newer release is published. You can also check <a href="https://t.me/avidtuneupdates" target="_blank">Telegram Updates</a> or GitHub Releases for stable and pre-release builds.</p>
 
-                    <hr class="my-12 border-[var(--border-color)]">
+                    <hr class="my-10 border-md-outline-variant/60">
 
-                    <h2 id="chapter-2" class="flex items-center gap-3"><span class="material-symbols-outlined text-accent-blue text-3xl">tune</span> Chapter 2 — Setting Up</h2>
-                    <p>Customize AvidTune to match your preferences and synchronize your data.</p>
+                    <h2 id="chapter-2" class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-md-primary text-3xl">tune</span>
+                        Chapter 2 — Setting Up &amp; Features
+                    </h2>
+                    <p>Configure your account, audio engine, lyrics providers, and Material 3 Expressive look.</p>
 
-                    <h3 id="account">Account & Sync</h3>
-                    <p>Navigate to <strong>Settings > Account</strong> and choose "Login" to securely connect your Google account. Doing this will link your YouTube Music library, automatically syncing your liked songs, playlists, and listening algorithms.</p>
-                    
+                    <h3 id="account">Account &amp; Sync</h3>
+                    <p>Go to <strong>Settings &gt; Account</strong> and select <strong>Login</strong> to connect your Google account and sync your YouTube Music library, playlists, liked songs, and history.</p>
+
                     <h4 id="token-login">Token-Based Login</h4>
-                    <p>If you prefer not to use the standard Google sign-in flow, AvidTune supports token-based authentication. Navigate to <strong>Settings > Account</strong> and tap "Tap to show token" to view or enter a raw login token. This is especially convenient for users migrating from other alternative clients like InnerTune or OuterTune.</p>
+                    <p>AvidTune also supports raw token authentication under <strong>Settings &gt; Account</strong> (<strong>Tap to show token</strong>) for easy migration or headless sign-in.</p>
 
-                    <div class="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/50 rounded-2xl p-5 my-6 flex gap-4 items-start shadow-sm">
-                        <span class="material-symbols-outlined text-amber-500 mt-0.5 text-2xl">security</span>
+                    <div class="not-prose rounded-[24px] bg-amber-500/10 border border-amber-500/35 p-5 my-6 flex gap-4 items-start">
+                        <span class="material-symbols-outlined text-amber-500 mt-0.5 text-2xl shrink-0">security</span>
                         <div>
-                            <strong class="text-amber-700 dark:text-amber-400 block mb-1 text-base">Security Warning</strong>
-                            <p class="text-amber-600/90 dark:text-amber-300/80 m-0 leading-relaxed text-sm">Please keep your authentication token completely private. Sharing it grants full access to your linked account.</p>
+                            <strong class="text-md-on-surface block mb-1 text-base font-bold">Keep Your Token Private</strong>
+                            <p class="text-md-on-surface-variant m-0 leading-relaxed text-sm">
+                                Your authentication token grants full access to your linked YouTube Music account. Never share it publicly or include it in bug reports.
+                            </p>
                         </div>
                     </div>
 
-                    <h3 id="player-audio">Player & Audio Settings</h3>
-                    <p>Navigate to <strong>Settings > Player and audio</strong> to fine-tune your listening experience. Here is a breakdown of what each setting does:</p>
+                    <h3 id="playback-export">Playback, Video Player &amp; Audio Export</h3>
                     <ul>
-                        <li><strong>Audio Quality:</strong> Choose between High, Auto, and Low to balance high-fidelity audio against mobile data usage.</li>
-                        <li><strong>Double Tap to Seek:</strong> Customize the jump duration (5, 10, 15, or 30 seconds) when double-tapping the player screen to skip forward or backward.</li>
-                        <li><strong>Skip Silence:</strong> Automatically fast-forwards through dead air and silent parts at the beginning or end of tracks.</li>
-                        <li><strong>Enable SponsorBlock:</strong> An essential feature that automatically skips non-music sections, lengthy intros, and sponsorships commonly embedded within YouTube music videos.</li>
-                        <li><strong>Premium Audio Fading:</strong> Smoothly fades the volume in and out when pausing, playing, or skipping tracks for a highly polished feel.</li>
-                        <li><strong>Audio Normalization:</strong> Keeps all tracks at a consistent volume level, preventing sudden loud jumps when transitioning between different albums or eras of music.</li>
+                        <li><strong>Music Video Player:</strong> Switch seamlessly between audio-only and video playback with quality selection, fullscreen mode, vertical swipe gestures for volume/brightness, and automatic <strong>SponsorBlock</strong> segment skipping.</li>
+                        <li><strong>Offline Cache &amp; Downloads:</strong> Cached songs start immediately without waiting for fresh network handshakes, and downloaded playlists play cleanly offline.</li>
+                        <li><strong>Audio Export to Device:</strong> Export single tracks or batch-export playlists in the background as <code>M4A</code>, <code>Opus</code>, or <code>MP3</code> with embedded ID3/metadata tags, high-res cover art, synced lyrics, and customizable filename templates.</li>
                     </ul>
 
-                    <h3 id="music-together">Music Together</h3>
-                    <p>AvidTune allows you to seamlessly share and sync your playback with friends on the same local network (LAN). You can access this feature directly from the main menu's top header or via <strong>Settings > Music Together</strong>.</p>
+                    <h3 id="connectivity">Connectivity, Music Together &amp; Alarms</h3>
                     <ul>
-                        <li>One person acts as the <strong>Host</strong> by creating a new room.</li>
-                        <li>Other users on the network can join the session using a 6-digit PIN, by clicking a direct session link (e.g., <code>AvidTune://together?host=...</code>), or by using the built-in auto-detection tool to scan for active rooms.</li>
+                        <li><strong>Google Cast, Android Auto &amp; Wear OS:</strong> Switch playback destinations from the unified output &amp; Cast switcher, browse your queue safely in your car on Android Auto, or trigger quick actions from your Wear OS smartwatch.</li>
+                        <li><strong>Music Together:</strong> Listen in sync with friends over <strong>LAN</strong> or the <strong>Worldwide</strong> relay! Sessions feature real-time room chat, track requests, skip voting, 6-digit PINs, QR code invites, and direct session links (e.g. <code>AvidTune://together?host=...</code>).</li>
+                        <li><strong>Discord Rich Presence:</strong> Display what you're listening to on Discord with customizable status formatting.</li>
+                        <li><strong>Built-in Music Alarms:</strong> Schedule alarms using local or online tracks with gradual fade-in, vibration, and snooze controls.</li>
                     </ul>
 
-                    <h3 id="appearance">Appearance & Theming</h3>
-                    <p>In <strong>Settings > Appearance</strong>, you can force a specific color palette or force Dark/Light mode to perfectly match your aesthetic.</p>
+                    <h3 id="experience">Experience, Synced Lyrics &amp; Discovery</h3>
+                    <ul>
+                        <li><strong>Multi-Source Synced Lyrics:</strong> AvidTune supports 14+ lyric providers out of the box—<code>AvidLyrics</code>, <code>LyricsPlus</code>, <code>BetterLyrics</code>, <code>SimpMusic</code>, <code>LrcRed</code>, <code>Musixmatch</code>, <code>Unison</code>, <code>Paxsenix</code>, <code>BiniLyrics</code>, <code>LRCLIB</code>, <code>KuGou</code>, <code>NetEase</code>, <code>Genius</code>, and YouTube Subtitles.</li>
+                        <li><strong>Glyphmind Romanization &amp; Share Cards:</strong> Automatically generates local romanization beneath non-Latin scripts (Japanese, Korean, Chinese, etc.) and lets you craft customizable lyric share image cards.</li>
+                        <li><strong>YouTube Comments:</strong> Browse comments, replies, likes, clickable timestamp links, fullscreen GIFs, and built-in translations right inside the player.</li>
+                        <li><strong>Artist Canvas &amp; Discovery:</strong> Enjoy animated artist canvases (<code>AvidCanvas</code> &amp; Apple Music), Apple Music Trending charts, News, and <strong>AvidTune Insight</strong> listening statistics.</li>
+                    </ul>
 
-                    <h3 id="privacy">Privacy & Storage</h3>
-                    <p>Manage your footprint locally. In <strong>Settings > Privacy</strong>, you can clear your search history and listening cache.</p>
-                    <p>In <strong>Settings > Storage</strong>, you can define exactly how much megabytes/gigabytes of space AvidTune is allowed to use for caching images and streaming audio. You can also wipe all offline downloads here with one tap.</p>
+                    <h3 id="controls-tweaks">Controls, Parametric EQ &amp; Tweaks</h3>
+                    <ul>
+                        <li><strong>Built-in Parametric Equalizer &amp; Effects:</strong> Fine-tune sound with multi-band EQ presets, Mega Bass, Surround, Reverb, or delegate to the System Equalizer.</li>
+                        <li><strong>Tempo, Pitch &amp; Audio Polish:</strong> Adjust tempo and pitch independently or via varispeed, enable Skip Silence, Volume Normalization, Double Tap to Seek, and smooth Audio Fading.</li>
+                        <li><strong>Performance &amp; Battery Mode:</strong> Enable Minimal Player mode, adjust artwork resolution, toggle blur effects, and trim background overhead.</li>
+                        <li><strong>AI Content Filter (<code>AiSList</code>) &amp; Fallback Priority:</strong> Filter unwanted AI-generated tracks and customize YouTube client fallback priority.</li>
+                        <li><strong>Nerd Stats:</strong> Inspect real-time audio codec, bitrate, sample rate, buffer health, and stream details.</li>
+                    </ul>
 
-                    <hr class="my-12 border-[var(--border-color)]">
+                    <h3 id="appearance">Appearance, Privacy &amp; Storage</h3>
+                    <p>Customize AvidTune's Material 3 Expressive look in <strong>Settings &gt; Appearance</strong>—choose between player layouts (<code>v1</code>, <code>v2</code>, <code>v3</code>), Immersive Artwork backgrounds, the <strong>Custom Theme Creator</strong>, and customizable mini-player shapes.</p>
+                    <p>Under <strong>Settings &gt; Privacy</strong> and <strong>Storage</strong>, you can clear local search history, manage cache limits, and organize offline downloads with zero telemetry or tracking.</p>
 
-                    <h2 id="chapter-3" class="flex items-center gap-3"><span class="material-symbols-outlined text-accent-blue text-3xl">code</span> Chapter 3 — For Developers</h2>
-                    <p>AvidTune is proudly open-source and deeply values contributions from the community. If you are a developer looking to fix a bug or add a highly requested feature, this section covers how to get involved.</p>
+                    <hr class="my-10 border-md-outline-variant/60">
 
-                    <h3 id="architecture">Architecture & Tech Stack</h3>
-                    <p>AvidTune is a native Android application built entirely with <strong>Kotlin</strong>. It embraces modern Android development paradigms to ensure a robust, reactive, and easily maintainable codebase.</p>
+                    <h2 id="chapter-3" class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-md-primary text-3xl">code</span>
+                        Chapter 3 — Developers &amp; Community
+                    </h2>
+                    <p>AvidTune is open-source and shaped by community developers, designers, and translators.</p>
+
+                    <h3 id="architecture">Architecture &amp; Tech Stack</h3>
                     <ul>
                         <li><strong>Language:</strong> 100% Kotlin.</li>
-                        <li><strong>User Interface:</strong> Built with <strong>Jetpack Compose</strong> for a fluid, reactive, and highly customizable Material Design 3 aesthetic.</li>
-                        <li><strong>Audio Engine:</strong> Powered by Google's robust <strong>ExoPlayer / Media3</strong> framework, guaranteeing seamless buffering, background processing, and gapless playback support.</li>
+                        <li><strong>User Interface:</strong> Built with <strong>Jetpack Compose</strong> and Material Design 3 Expressive components.</li>
+                        <li><strong>Media Engine:</strong> Powered by <strong>ExoPlayer / Media3</strong> foreground media sessions for gapless playback, background audio, Android Auto, and Cast integration.</li>
                     </ul>
 
                     <h3 id="contributing">How to Contribute</h3>
-                    <p>We welcome all pull requests! To ensure a smooth review process, please follow these steps:</p>
+                    <p>Before opening a Pull Request, please review our <a href="https://github.com/cgens67/AvidTune/blob/main/CONTRIBUTING.md" target="_blank">Contributing Guide</a> and <a href="https://github.com/cgens67/AvidTune/blob/main/CODE_OF_CONDUCT.md" target="_blank">Code of Conduct</a>:</p>
                     <ol>
-                        <li><strong>Fork the Repository:</strong> Head over to our GitHub and fork the AvidTune repository to your own account.</li>
-                        <li><strong>Create a Branch:</strong> Create a new branch specifically for your feature or bug fix (e.g., <code>feature/add-new-theme</code> or <code>fix/player-crash</code>).</li>
-                        <li><strong>Develop & Test:</strong> Make your changes and test them thoroughly on an emulator or physical device.</li>
-                        <li><strong>Submit a Pull Request:</strong> Open a PR against the main repository with a clear, concise description of what you changed, how you tested it, and why the change is necessary.</li>
+                        <li><strong>Fork the Repository:</strong> Fork <a href="https://github.com/cgens67/AvidTune" target="_blank">cgens67/AvidTune</a> to your GitHub account.</li>
+                        <li><strong>Create a Branch:</strong> Use a clear branch name (e.g., <code>feature/new-player-layout</code> or <code>fix/export-metadata</code>).</li>
+                        <li><strong>Develop &amp; Test:</strong> Verify your changes on an Android 8.0+ emulator or physical device.</li>
+                        <li><strong>Submit a Pull Request:</strong> Open a PR describing what changed, why it's needed, and how it was tested.</li>
                     </ol>
 
-                    <hr class="my-12 border-[var(--border-color)]">
+                    <h3 id="community-links">Translation &amp; Community</h3>
+                    <p>AvidTune includes translations for English, Chinese (Simplified &amp; Traditional), Spanish, French, German, Japanese, Korean, Malay, Indonesian, and more. Help translate or join the community:</p>
+                    <ul>
+                        <li><strong>Translate on Crowdin:</strong> <a href="https://crowdin.com/project/avidtune" target="_blank">crowdin.com/project/avidtune</a></li>
+                        <li><strong>Translate on POEditor:</strong> <a href="https://poeditor.com/join/project/208BwCVazA" target="_blank">Join AvidTune on POEditor</a></li>
+                        <li><strong>Telegram Updates:</strong> <a href="https://t.me/avidtuneupdates" target="_blank">t.me/avidtuneupdates</a></li>
+                        <li><strong>Contributors:</strong> <a href="https://github.com/cgens67/AvidTune/graphs/contributors" target="_blank">View all contributors on GitHub</a></li>
+                    </ul>
 
-                    <h2 id="chapter-4" class="flex items-center gap-3"><span class="material-symbols-outlined text-accent-blue text-3xl">handyman</span> Chapter 4 — Troubleshooting</h2>
+                    <hr class="my-10 border-md-outline-variant/60">
+
+                    <h2 id="chapter-4" class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-md-primary text-3xl">handyman</span>
+                        Chapter 4 — Troubleshooting &amp; Legal
+                    </h2>
 
                     <h3 id="playback-issues">Playback Issues</h3>
-                    <p><strong>Music won't play or buffers endlessly:</strong></p>
+                    <p><strong>Tracks buffer endlessly or fail to start:</strong></p>
                     <ul>
-                        <li>Verify your internet connection.</li>
-                        <li>YouTube occasionally rotates their API structures. If playback breaks globally, check GitHub for a new update.</li>
-                        <li>Try clearing the app cache via Android Settings.</li>
+                        <li>Verify your internet connection or toggle airplane mode briefly.</li>
+                        <li>YouTube periodically rotates client endpoints—adjust your <strong>YouTube client fallback priority</strong> in Settings or update to the latest APK on GitHub Releases.</li>
+                        <li>Open <strong>Nerd Stats</strong> on the player to inspect buffer health and stream responses, or clear the app cache in Android Settings.</li>
                     </ul>
 
                     <h3 id="app-crashes">App Crashes</h3>
-                    <p>If the app crashes consistently on launch:</p>
+                    <p>If the app crashes repeatedly after an update or configuration change:</p>
                     <ol>
-                        <li>Go to Android Settings > Apps > AvidTune.</li>
-                        <li>Tap "Storage & Cache".</li>
-                        <li>Tap "Clear Data" (Note: This will log you out and remove local settings).</li>
+                        <li>Open <strong>Android Settings &gt; Apps &gt; AvidTune</strong>.</li>
+                        <li>Tap <strong>Storage &amp; cache</strong>.</li>
+                        <li>Try <strong>Clear cache</strong> first; if the issue persists, tap <strong>Clear storage</strong> (note: this resets local preferences and signs you out).</li>
                     </ol>
 
-                    <div class="mt-12 bg-black/5 dark:bg-white/5 border border-[var(--border-color)] rounded-2xl p-6">
-                        <h4 class="font-bold text-primary mb-2 mt-0">Still need help?</h4>
-                        <p class="text-sm m-0">
-                            The best way to get support or report a bug is by opening an issue on our GitHub tracker. Be sure to include your Android version and the exact steps to reproduce the issue.
-                        </p>
-                        <a href="https://github.com/cgens67/avidtune/issues" target="_blank" class="inline-block mt-4 text-sm font-bold text-accent-blue hover:underline">Go to GitHub Issues &rarr;</a>
+                    <h3 id="legal-license">Disclaimer, Legal Notice &amp; License</h3>
+                    <p>AvidTune is an independent, community-driven third-party audio player and client. It is <strong>not</strong> associated with Google LLC, YouTube, YouTube Music, Apple Music, or any of their parent companies.</p>
+                    <ul>
+                        <li><strong>No Media Hosting:</strong> AvidTune does not host, upload, or store copyrighted music files. It operates strictly as an interface to scan local device storage or stream media directly from public or user-authenticated APIs.</li>
+                        <li><strong>Fair Use &amp; API Usage:</strong> Created for personal research, educational, and fair-use purposes. Users are responsible for complying with local copyright laws and applicable Terms of Service.</li>
+                        <li><strong>No Ad-Blocking Guarantee:</strong> While AvidTune focuses on a clean listening environment, it does not guarantee permanent bypasses or modifications to third-party platform conditions.</li>
+                        <li><strong>GNU GPLv3 License:</strong> AvidTune is free software licensed under the <a href="https://github.com/cgens67/AvidTune/blob/main/LICENSE" target="_blank">GNU General Public License v3.0 (GPLv3)</a>. Any redistribution must include the Corresponding Source under the same license.</li>
+                    </ul>
+
+                    <div class="not-prose mt-10 rounded-[28px] bg-md-secondary-container text-md-on-secondary-container p-6 md:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-md-outline-variant/30">
+                        <div>
+                            <h4 class="font-bold text-lg mb-1 mt-0">Still need help?</h4>
+                            <p class="text-sm m-0 opacity-90">
+                                Open an issue on GitHub with your Android version, app version, and steps to reproduce.
+                            </p>
+                        </div>
+                        <a href="https://github.com/cgens67/AvidTune/issues" target="_blank" class="m3-btn shrink-0 inline-flex items-center gap-2 bg-md-primary text-md-on-primary px-5 py-3 text-sm font-bold shadow-md">
+                            <span class="material-symbols-outlined text-[18px]">bug_report</span>
+                            <span>GitHub Issues</span>
+                        </a>
                     </div>
+
                 </div>
             </div>
         </main>
 
-        <!-- Right Sidebar (Slider 3) -->
-        <div class="hidden xl:block w-56 shrink-0 h-full py-6 animate-in-up delay-300">
-            <aside class="custom-scroll pl-6 pb-20 border-l border-[var(--border-color)] h-full">
-                <div class="font-bold text-primary mb-6 text-xs uppercase tracking-widest font-sora">On this page</div>
-                
-                <ul id="toc-menu" class="flex flex-col gap-3 text-sm text-on-surface-variant font-medium">
-                    <li><a href="#welcome" class="hover:text-primary transition-colors toc-link block truncate">Welcome to AvidTune</a></li>
-                    <li><a href="#chapter-1" class="hover:text-primary transition-colors toc-link block truncate">Installation</a></li>
-                    <li><a href="#chapter-2" class="hover:text-primary transition-colors toc-link block truncate">Setting Up</a></li>
-                    <li><a href="#chapter-3" class="hover:text-primary transition-colors toc-link block truncate">Developers</a></li>
-                    <li><a href="#chapter-4" class="hover:text-primary transition-colors toc-link block truncate">Troubleshooting</a></li>
+        <!-- Right Sidebar ("On this page") -->
+        <div class="hidden xl:block w-60 shrink-0 h-full py-5 animate-in-up delay-300">
+            <aside class="custom-scroll p-4 pb-20 rounded-[28px] bg-md-surface-container-low border border-md-outline-variant/50 h-full">
+                <div class="font-bold text-md-on-surface mb-3 px-3 text-[11px] uppercase tracking-widest">On this page</div>
+
+                <ul id="toc-menu" class="flex flex-col gap-1 text-sm text-md-on-surface-variant font-medium">
+                    <li><a href="#welcome" class="toc-link block px-3 py-1.5 hover:bg-md-surface-container-high hover:text-md-on-surface truncate">Welcome to AvidTune</a></li>
+                    <li><a href="#features" class="toc-link block px-3 py-1.5 hover:bg-md-surface-container-high hover:text-md-on-surface truncate">Features Overview</a></li>
+                    <li><a href="#chapter-1" class="toc-link block px-3 py-1.5 hover:bg-md-surface-container-high hover:text-md-on-surface truncate">1. Installation</a></li>
+                    <li><a href="#chapter-2" class="toc-link block px-3 py-1.5 hover:bg-md-surface-container-high hover:text-md-on-surface truncate">2. Setting Up &amp; Features</a></li>
+                    <li><a href="#chapter-3" class="toc-link block px-3 py-1.5 hover:bg-md-surface-container-high hover:text-md-on-surface truncate">3. Developers &amp; Community</a></li>
+                    <li><a href="#chapter-4" class="toc-link block px-3 py-1.5 hover:bg-md-surface-container-high hover:text-md-on-surface truncate">4. Troubleshooting &amp; Legal</a></li>
                 </ul>
-                
-                <!-- Helpful links card -->
-                <div class="mt-10 bg-black/5 dark:bg-white/5 border border-[var(--border-color)] rounded-2xl p-5">
-                    <div class="font-bold text-primary mb-4 text-xs uppercase tracking-widest font-sora">Helpful Links</div>
-                    <div class="flex flex-col gap-3 text-sm font-medium">
-                        <a href="https://github.com/cgens67/avidtune/releases" target="_blank" class="flex items-center gap-2 text-accent-blue hover:underline transition-all">
+
+                <!-- Helpful Links Card -->
+                <div class="mt-8 rounded-[22px] bg-md-surface-container border border-md-outline-variant/50 p-4">
+                    <div class="font-bold text-md-on-surface mb-3 text-[11px] uppercase tracking-widest">Helpful Links</div>
+                    <div class="flex flex-col gap-2.5 text-sm font-semibold">
+                        <a href="https://github.com/cgens67/AvidTune/releases" target="_blank" class="flex items-center gap-2 text-md-primary hover:underline">
                             <span class="material-symbols-outlined text-[16px]">system_update</span> Releases
                         </a>
-                        <a href="https://github.com/cgens67/avidtune/issues" target="_blank" class="flex items-center gap-2 text-accent-blue hover:underline transition-all">
+                        <a href="https://github.com/cgens67/AvidTune/issues" target="_blank" class="flex items-center gap-2 text-md-primary hover:underline">
                             <span class="material-symbols-outlined text-[16px]">bug_report</span> Report an Issue
                         </a>
-                        <a href="https://github.com/sponsors/cgens67" target="_blank" class="flex items-center gap-2 text-pink-500 hover:underline transition-all">
+                        <a href="https://crowdin.com/project/avidtune" target="_blank" class="flex items-center gap-2 text-md-primary hover:underline">
+                            <span class="material-symbols-outlined text-[16px]">translate</span> Crowdin Translations
+                        </a>
+                        <a href="https://t.me/avidtuneupdates" target="_blank" class="flex items-center gap-2 text-md-primary hover:underline">
+                            <span class="material-symbols-outlined text-[16px]">campaign</span> Telegram Updates
+                        </a>
+                        <a href="https://github.com/sponsors/cgens67" target="_blank" class="flex items-center gap-2 text-pink-500 hover:underline">
                             <span class="material-symbols-outlined text-[16px]">favorite</span> Sponsor
                         </a>
                     </div>
@@ -681,51 +1074,13 @@
 
     </div>
 
-    <!-- Interactive Scripts -->
+    <!-- =========================================================
+         INTERACTIVE SCRIPTS
+         ========================================================= -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
 
-            // --- Fetch Latest Stable Release details for Version & APK ---
-            fetch('https://api.github.com/repos/cgens67/avidtune/releases')
-                .then(res => res.json())
-                .then(releases => {
-                    const versionBadge = document.getElementById('docs-version-badge');
-                    
-                    if (Array.isArray(releases) && releases.length > 0) {
-                        const latestStable = releases.find(r => !r.prerelease) || releases[0];
-                        
-                        // Update Version Badge
-                        if (versionBadge && latestStable.tag_name) {
-                            const cleanVersion = latestStable.tag_name.replace(/^v/i, '');
-                            
-                            // Remove skeleton classes and set text
-                            versionBadge.classList.remove('w-24', 'h-7', 'flex', 'items-center', 'justify-center', 'animate-pulse');
-                            versionBadge.textContent = `Version ${cleanVersion}`;
-                            
-                            // Add a little pop effect to celebrate the load
-                            versionBadge.classList.add('animate-pop');
-                        }
-
-                        // Update Download Button
-                        let apkUrl = latestStable.html_url;
-                        if (latestStable.assets && latestStable.assets.length > 0) {
-                            // Find universal apk, fallback to any apk
-                            const universal = latestStable.assets.find(a => a.name === 'app-universal-release.apk' || (a.name.includes('universal') && a.name.endsWith('.apk'))) || latestStable.assets.find(a => a.name.endsWith('.apk'));
-                            if (universal) apkUrl = universal.browser_download_url;
-                        }
-                        const dlBtn = document.getElementById('docs-dl-btn');
-                        if (dlBtn) dlBtn.href = apkUrl;
-                    }
-                }).catch(e => {
-                    console.error('Failed to fetch latest release:', e);
-                    const versionBadge = document.getElementById('docs-version-badge');
-                    if(versionBadge) {
-                        versionBadge.classList.remove('w-24', 'h-7', 'flex', 'items-center', 'justify-center', 'animate-pulse');
-                        versionBadge.textContent = `Version N/A`;
-                    }
-                });
-
-            // --- Theme Management ---
+            // --- 1. Theme Management ---
             const themeToggleBtn = document.getElementById('theme-toggle');
             const themeIcon = document.getElementById('theme-icon');
             const htmlElement = document.documentElement;
@@ -748,10 +1103,115 @@
 
             themeToggleBtn.addEventListener('click', () => {
                 const isCurrentlyDark = htmlElement.classList.contains('dark');
-                applyTheme(!isCurrentlyDark);
+                themeIcon.style.transform = 'rotate(180deg) scale(0.8)';
+                setTimeout(() => {
+                    applyTheme(!isCurrentlyDark);
+                    themeIcon.style.transform = 'rotate(0deg) scale(1)';
+                }, 130);
             });
 
-            // --- Search Functionality ---
+            // --- 2. Automatic Dynamic Color Cycling Every 2 Minutes ---
+            const dynamicSeeds = ['teal', 'cobalt', 'violet', 'coral'];
+            let seedIndex = 0;
+
+            function setDynamicSeed(seed, smoothMorph = false) {
+                if (smoothMorph) htmlElement.classList.add('m3-palette-morphing');
+                if (seed === 'teal') {
+                    htmlElement.removeAttribute('data-seed');
+                } else {
+                    htmlElement.setAttribute('data-seed', seed);
+                }
+                if (smoothMorph) {
+                    setTimeout(() => htmlElement.classList.remove('m3-palette-morphing'), 2900);
+                }
+            }
+
+            setDynamicSeed(dynamicSeeds[0], false);
+            setInterval(() => {
+                seedIndex = (seedIndex + 1) % dynamicSeeds.length;
+                setDynamicSeed(dynamicSeeds[seedIndex], true);
+            }, 120000);
+
+            // --- 3. M3 Expressive Morphing Version Badge Loader ---
+            let versionLoaderActive = true;
+            const versionLoaderSvg = document.getElementById('docs-version-loader');
+            const versionLoaderPath = document.getElementById('docs-version-loader-path');
+            const shapeFns = [
+                (t) => 38 + 7 * Math.cos(4 * t),
+                (t) => 36 + 9 * Math.abs(Math.cos(4 * t)),
+                (t) => 39 + 5.5 * Math.cos(7 * t),
+                (t) => 41
+            ];
+            function springOut(t) {
+                const c1 = 1.70158, c3 = c1 + 1;
+                return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+            }
+            function buildClosedPath(pts) {
+                const n = pts.length;
+                let d = '';
+                for (let i = 0; i < n; i++) {
+                    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+                    const cp1x = p1.x + (p2.x - p0.x) / 6, cp1y = p1.y + (p2.y - p0.y) / 6;
+                    const cp2x = p2.x - (p3.x - p1.x) / 6, cp2y = p2.y - (p3.y - p1.y) / 6;
+                    if (i === 0) d += `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+                    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+                }
+                return d + ' Z';
+            }
+            let loaderStart = null;
+            function stepVersionLoader(ts) {
+                if (!versionLoaderActive || !versionLoaderPath) return;
+                if (!loaderStart) loaderStart = ts;
+                const elapsed = ts - loaderStart;
+                const stepIdx = Math.floor(elapsed / 650);
+                const rawT = (elapsed % 650) / 650;
+                const t = rawT < 0.72 ? Math.min(1.12, springOut(Math.min(1, rawT / 0.72))) : 1;
+                const fnA = shapeFns[stepIdx % shapeFns.length];
+                const fnB = shapeFns[(stepIdx + 1) % shapeFns.length];
+                const pts = [];
+                for (let i = 0; i < 20; i++) {
+                    const theta = (i / 20) * Math.PI * 2;
+                    const r = fnA(theta) * (1 - t) + fnB(theta) * t;
+                    pts.push({ x: 50 + r * Math.cos(theta + elapsed * 0.0014), y: 50 + r * Math.sin(theta + elapsed * 0.0014) });
+                }
+                versionLoaderPath.setAttribute('d', buildClosedPath(pts));
+                requestAnimationFrame(stepVersionLoader);
+            }
+            requestAnimationFrame(stepVersionLoader);
+
+            // --- 4. Fetch Latest Stable Release Version & APK ---
+            fetch('https://api.github.com/repos/cgens67/avidtune/releases')
+                .then(res => res.json())
+                .then(releases => {
+                    versionLoaderActive = false;
+                    if (versionLoaderSvg) versionLoaderSvg.classList.add('hidden');
+                    const versionText = document.getElementById('docs-version-text');
+
+                    if (Array.isArray(releases) && releases.length > 0) {
+                        const latestStable = releases.find(r => !r.prerelease) || releases[0];
+                        if (versionText && latestStable.tag_name) {
+                            const cleanVersion = latestStable.tag_name.replace(/^v/i, '');
+                            versionText.textContent = `Version ${cleanVersion}`;
+                        }
+
+                        let apkUrl = latestStable.html_url;
+                        if (latestStable.assets && latestStable.assets.length > 0) {
+                            const universal = latestStable.assets.find(a => a.name === 'app-universal-release.apk' || (a.name.includes('universal') && a.name.endsWith('.apk'))) || latestStable.assets.find(a => a.name.endsWith('.apk'));
+                            if (universal) apkUrl = universal.browser_download_url;
+                        }
+                        const dlBtn = document.getElementById('docs-dl-btn');
+                        if (dlBtn) dlBtn.href = apkUrl;
+                    } else if (versionText) {
+                        versionText.textContent = 'Latest Release';
+                    }
+                }).catch(() => {
+                    versionLoaderActive = false;
+                    if (versionLoaderSvg) versionLoaderSvg.classList.add('hidden');
+                    const versionText = document.getElementById('docs-version-text');
+                    if (versionText) versionText.textContent = 'Latest Release';
+                });
+
+            // --- 5. Search Functionality ---
             const searchTrigger = document.getElementById('search-trigger');
             const mobileSearchBtn = document.getElementById('mobile-search-btn');
             const searchModal = document.getElementById('search-modal');
@@ -760,21 +1220,19 @@
             const searchResults = document.getElementById('search-results');
             const closeSearchBtn = document.getElementById('close-search');
 
-            // Build index automatically from docs headings (h2, h3, h4)
-            let searchIndex = [];
+            const searchIndex = [];
             document.querySelectorAll('.prose h2, .prose h3, .prose h4').forEach(heading => {
                 if (heading.id) {
-                    // Extract clean text (removing material icons text)
-                    let text = heading.innerText.replace(/waving_hand|download_for_offline|tune|code|handyman/g, '').trim();
-                    searchIndex.push({ id: heading.id, title: text });
+                    const clone = heading.cloneNode(true);
+                    clone.querySelectorAll('.material-symbols-outlined').forEach(ic => ic.remove());
+                    const text = clone.textContent.trim();
+                    if (text) searchIndex.push({ id: heading.id, title: text });
                 }
             });
 
             function openSearch() {
                 searchBackdrop.classList.remove('hidden');
                 searchModal.classList.remove('hidden');
-                
-                // Slight delay to allow display block to apply before animating opacity
                 setTimeout(() => {
                     searchBackdrop.classList.remove('opacity-0');
                     searchModal.classList.remove('opacity-0', 'scale-95');
@@ -789,45 +1247,40 @@
                 setTimeout(() => {
                     searchBackdrop.classList.add('hidden');
                     searchModal.classList.add('hidden');
-                }, 300);
+                }, 200);
             }
 
             function renderSearchResults(query) {
                 searchResults.innerHTML = '';
                 const lowerQuery = query.toLowerCase().trim();
-                
-                let filtered = searchIndex;
-                if (lowerQuery !== '') {
-                    filtered = searchIndex.filter(item => item.title.toLowerCase().includes(lowerQuery));
-                }
+                const filtered = lowerQuery
+                    ? searchIndex.filter(item => item.title.toLowerCase().includes(lowerQuery))
+                    : searchIndex;
 
                 if (filtered.length === 0) {
-                    searchResults.innerHTML = `<div class="p-6 text-center text-sm text-slate-500">No results found for "${query}"</div>`;
+                    searchResults.innerHTML = `<div class="p-6 text-center text-sm text-md-on-surface-variant">No results found for "${query}"</div>`;
                     return;
                 }
 
                 filtered.forEach(item => {
                     const a = document.createElement('a');
                     a.href = `#${item.id}`;
-                    a.className = 'flex items-center gap-3 p-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-primary transition-colors text-sm font-medium';
-                    a.innerHTML = `<span class="material-symbols-outlined text-[18px] text-slate-400">subdirectory_arrow_right</span> ${item.title}`;
+                    a.className = 'flex items-center gap-3 p-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface transition-colors text-sm font-medium';
+                    a.innerHTML = `<span class="material-symbols-outlined text-[18px] text-md-primary">subdirectory_arrow_right</span> ${item.title}`;
                     a.addEventListener('click', closeSearch);
                     searchResults.appendChild(a);
                 });
             }
 
-            if(searchTrigger) searchTrigger.addEventListener('click', openSearch);
-            if(mobileSearchBtn) mobileSearchBtn.addEventListener('click', openSearch);
-            if(closeSearchBtn) closeSearchBtn.addEventListener('click', closeSearch);
-            if(searchBackdrop) searchBackdrop.addEventListener('click', closeSearch);
-            
-            searchInput.addEventListener('input', (e) => {
-                renderSearchResults(e.target.value);
-            });
+            if (searchTrigger) searchTrigger.addEventListener('click', openSearch);
+            if (mobileSearchBtn) mobileSearchBtn.addEventListener('click', openSearch);
+            if (closeSearchBtn) closeSearchBtn.addEventListener('click', closeSearch);
+            if (searchBackdrop) searchBackdrop.addEventListener('click', closeSearch);
 
-            // Keyboard Shortcuts (Ctrl+K or Cmd+K)
+            searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
+
             document.addEventListener('keydown', (e) => {
-                if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                     e.preventDefault();
                     openSearch();
                 }
@@ -836,14 +1289,14 @@
                 }
             });
 
-            // --- Collapsible Sidebar ---
+            // --- 6. Collapsible Sidebar Groups ---
             document.querySelectorAll('.sidebar-group h4').forEach(header => {
                 header.addEventListener('click', () => {
                     header.parentElement.classList.toggle('collapsed');
                 });
             });
 
-            // --- Mobile Drawer Menu ---
+            // --- 7. Mobile Drawer Menu ---
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
             const mobileDrawer = document.getElementById('mobile-drawer');
             const mobileBackdrop = document.getElementById('mobile-backdrop');
@@ -851,83 +1304,57 @@
 
             function toggleMobileMenu() {
                 const isOpen = mobileDrawer.classList.contains('open');
-                if (isOpen) {
-                    mobileDrawer.classList.remove('open');
-                    mobileBackdrop.classList.remove('open');
-                } else {
-                    mobileDrawer.classList.add('open');
-                    mobileBackdrop.classList.add('open');
-                }
+                mobileDrawer.classList.toggle('open', !isOpen);
+                mobileBackdrop.classList.toggle('open', !isOpen);
             }
 
             mobileMenuBtn.addEventListener('click', toggleMobileMenu);
             mobileCloseBtn.addEventListener('click', toggleMobileMenu);
             mobileBackdrop.addEventListener('click', toggleMobileMenu);
-
-            // Close mobile menu when clicking a link inside it
             document.querySelectorAll('.mobile-nav-link').forEach(link => {
                 link.addEventListener('click', toggleMobileMenu);
             });
 
-            // --- Navbar Background effect on scroll (Attached to the Main Scroll Slider) ---
+            // --- 8. Navbar Elevation & Scrollspy ---
             const navbar = document.getElementById('top-navbar');
             const mainScrollArea = document.getElementById('main-scroll-area');
 
             mainScrollArea.addEventListener('scroll', () => {
-                if (mainScrollArea.scrollTop > 20) {
-                    navbar.classList.add('shadow-md');
-                    navbar.classList.remove('shadow-sm');
-                } else {
-                    navbar.classList.remove('shadow-md');
-                    navbar.classList.add('shadow-sm');
-                }
+                navbar.classList.toggle('is-scrolled', mainScrollArea.scrollTop > 16);
             });
 
-            // --- Dynamic Scrollspy for Left & Right Sidebars ---
             const sections = document.querySelectorAll('.prose h2[id], .prose h3[id], .prose h4[id]');
             const tocLinks = document.querySelectorAll('.toc-link');
             const sidebarLinks = document.querySelectorAll('.nav-link-sidebar');
 
             if (sections.length > 0) {
-                const observerOptions = {
-                    root: mainScrollArea,
-                    rootMargin: '-2% 0px -85% 0px',
-                    threshold: 0
-                };
-
                 const observer = new IntersectionObserver((entries) => {
                     let intersectingId = null;
-
                     entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            intersectingId = entry.target.getAttribute('id');
-                        }
+                        if (entry.isIntersecting) intersectingId = entry.target.getAttribute('id');
                     });
 
                     if (intersectingId) {
-                        // 1. Highlight Right Sidebar (TOC)
                         tocLinks.forEach(link => link.classList.remove('nav-active'));
                         const activeToc = document.querySelector(`.toc-link[href="#${intersectingId}"]`);
-                        if(activeToc) {
-                            activeToc.classList.add('nav-active');
-                        }
+                        if (activeToc) activeToc.classList.add('nav-active');
 
-                        // 2. Highlight Left Sidebar & Auto-Expand Group
                         sidebarLinks.forEach(link => link.classList.remove('nav-active'));
-                        const activeSidebar = document.querySelector(`.nav-link-sidebar[href="#${intersectingId}"]`);
-                        
-                        if(activeSidebar) {
+                        const activeSidebars = document.querySelectorAll(`.nav-link-sidebar[href="#${intersectingId}"]`);
+                        activeSidebars.forEach(activeSidebar => {
                             activeSidebar.classList.add('nav-active');
-                            
                             const group = activeSidebar.closest('.sidebar-group');
                             if (group && group.classList.contains('collapsed')) {
                                 group.classList.remove('collapsed');
                             }
-                            
                             activeSidebar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                        }
+                        });
                     }
-                }, observerOptions);
+                }, {
+                    root: mainScrollArea,
+                    rootMargin: '-2% 0px -82% 0px',
+                    threshold: 0
+                });
 
                 sections.forEach(section => observer.observe(section));
             }
