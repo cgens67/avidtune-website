@@ -18,7 +18,6 @@
     <!-- Tailwind CSS v3 -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
-    <!-- Tailwind Configuration mapped cleanly to all Material 3 Tokens -->
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -57,7 +56,6 @@
         }
     </script>
 
-    <!-- Material Design 3 Expressive Tokens & Motion -->
     <style>
         :root {
             --md-sys-color-primary: #006A66;
@@ -128,7 +126,6 @@
             --md-accent-blob-3: rgba(0, 80, 77, 0.25);
         }
 
-        /* Dynamic Seed Variants (Auto-cycled every 2 minutes) */
         html[data-seed="cobalt"] {
             --md-sys-color-primary: #2B5BB5;
             --md-sys-color-on-primary: #FFFFFF;
@@ -252,7 +249,6 @@
             --md-accent-blob-3: rgba(123, 41, 73, 0.25);
         }
 
-        /* Slow palette morphing every 2 minutes */
         html.m3-palette-morphing,
         html.m3-palette-morphing body,
         html.m3-palette-morphing nav,
@@ -285,7 +281,6 @@
             font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
         }
 
-        /* Ambient Surface Blobs */
         #page-background {
             position: fixed;
             inset: 0;
@@ -333,7 +328,6 @@
             100% { transform: translate(-10vw, 10vh) scale(1.15); }
         }
 
-        /* Floating Pill Top Navigation */
         .m3-floating-nav {
             border: 1px solid transparent;
             transition: background-color 260ms var(--md-effects-ease),
@@ -364,7 +358,6 @@
             transform: scale(0.95);
         }
 
-        /* M3 Expressive Buttons (Clean pixel radii morphing) */
         .m3-btn {
             position: relative;
             border-radius: 28px;
@@ -400,7 +393,6 @@
             transform: scale(0.92);
         }
 
-        /* Ambient Artwork Glow */
         .ambient-artwork-glow {
             position: absolute;
             inset: -12px;
@@ -415,7 +407,6 @@
             opacity: 0.22;
         }
 
-        /* Entrance Spring Animation */
         @keyframes m3-card-enter {
             0% { opacity: 0; transform: translateY(24px) scale(0.97); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -490,9 +481,29 @@
 
             <div class="relative z-10 w-full rounded-[32px] border border-md-outline-variant/50 bg-md-surface-container-low p-6 md:p-8 shadow-xl">
 
-                <!-- Album Artwork (Clickable: Opens in AvidTune) -->
-                <a id="artwork-link" href="#" class="block relative w-full aspect-square rounded-[24px] overflow-hidden bg-neutral-950 border border-md-outline-variant/35 shadow-lg mb-6 group cursor-pointer active:scale-[0.985] transition-transform duration-200">
-                    <img id="track-artwork" src="/images/playerscreen.jpg" alt="Track Cover" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                <!-- Album Artwork Container (Uses M3 Expressive Morphing LoadingIndicator instead of playerscreen.jpg) -->
+                <a id="artwork-link" href="#" class="block relative w-full aspect-square rounded-[24px] overflow-hidden bg-md-surface-container-highest border border-md-outline-variant/40 shadow-lg mb-6 group cursor-pointer active:scale-[0.985] transition-transform duration-200">
+
+                    <!-- Real Album Art (hidden until verified loaded) -->
+                    <img id="track-artwork" alt="Track Cover" class="w-full h-full object-cover opacity-0 transition-all duration-500 group-hover:scale-[1.03]">
+
+                    <!-- Material Design 3 Expressive Morphing Shape LoadingIndicator -->
+                    <div id="artwork-loader" class="absolute inset-0 flex flex-col items-center justify-center gap-4 transition-opacity duration-300">
+                        <div class="w-24 h-24 rounded-full bg-md-primary-container/70 flex items-center justify-center shadow-sm">
+                            <svg id="m3-expressive-loader-svg" class="w-14 h-14 text-md-primary" viewBox="0 0 100 100" aria-label="Loading track artwork">
+                                <path id="m3-expressive-loader-path" fill="currentColor" d=""></path>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-semibold tracking-wide text-md-on-surface-variant">Fetching artwork…</span>
+                    </div>
+
+                    <!-- Clean Empty-State Icon (only shown if no songId in URL) -->
+                    <div id="artwork-empty" class="absolute inset-0 hidden flex-col items-center justify-center gap-3 text-md-on-surface-variant">
+                        <div class="w-20 h-20 rounded-[24px] bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[40px]">music_note</span>
+                        </div>
+                        <span class="text-xs font-semibold">No track selected</span>
+                    </div>
 
                     <!-- Floating Timestamp Badge -->
                     <div id="timestamp-container" class="absolute top-4 left-4 hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-md-primary-container/95 text-md-on-primary-container shadow-md z-10 backdrop-blur-md">
@@ -514,29 +525,29 @@
                         <span class="material-symbols-outlined text-[14px]">headphones</span>
                         <span>Shared on AvidTune</span>
                     </div>
-                    <h1 id="track-title" class="text-2xl md:text-3xl font-extrabold text-md-on-surface tracking-tight line-clamp-2 mb-1.5 leading-snug">
-                        Loading song details...
-                    </h1>
-                    <p id="track-artist" class="text-base text-md-on-surface-variant font-medium line-clamp-1">
-                        Please wait
-                    </p>
+
+                    <!-- Loading Skeletons while fetching metadata -->
+                    <div id="metadata-skeleton" class="flex flex-col items-center gap-2.5 my-1">
+                        <div class="h-7 w-3/4 rounded-full bg-md-surface-container-highest animate-pulse"></div>
+                        <div class="h-4 w-1/2 rounded-full bg-md-surface-container-highest animate-pulse"></div>
+                    </div>
+
+                    <h1 id="track-title" class="hidden text-2xl md:text-3xl font-extrabold text-md-on-surface tracking-tight line-clamp-2 mb-1.5 leading-snug"></h1>
+                    <p id="track-artist" class="hidden text-base text-md-on-surface-variant font-medium line-clamp-1"></p>
                 </div>
 
                 <!-- Expressive Action Cluster -->
                 <div class="flex flex-col gap-3">
-                    <!-- 1. Open in AvidTune (Primary Filled Pill) -->
                     <a id="btn-open-app" href="#" class="m3-btn w-full flex items-center justify-center gap-2.5 py-4 px-6 bg-md-primary text-md-on-primary font-bold text-base shadow-lg">
                         <span class="material-symbols-outlined text-[22px] icon-filled">play_arrow</span>
                         <span>Open in AvidTune</span>
                     </a>
 
-                    <!-- 2. Listen in YouTube Music (Recognizable Crimson Expressive Pill) -->
                     <a id="btn-ytm" href="#" target="_blank" class="m3-btn w-full flex items-center justify-center gap-2.5 py-3.5 px-6 bg-[#C62828] dark:bg-[#E53935] text-white font-bold text-sm md:text-base shadow-md">
                         <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
                         <span>Listen in YouTube Music</span>
                     </a>
 
-                    <!-- 3. Share / Copy Link (M3 Tonal Button) -->
                     <button id="btn-copy" class="m3-btn w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-md-secondary-container text-md-on-secondary-container font-bold text-sm cursor-pointer">
                         <span id="copy-btn-icon" class="material-symbols-outlined text-[18px]">share</span>
                         <span id="copy-btn-text">Share Track Link</span>
@@ -667,7 +678,96 @@
             window.addEventListener('scroll', updateNavbar, { passive: true });
             updateNavbar();
 
-            // --- 4. Fetch Latest APK Download Link from GitHub Releases ---
+            // --- 4. Material Design 3 Expressive Morphing Shape LoadingIndicator ---
+            const loaderSvg = document.getElementById('m3-expressive-loader-svg');
+            const loaderPath = document.getElementById('m3-expressive-loader-path');
+            let loaderActive = true;
+
+            // Polar radius functions matching AOSP M3 Expressive LoadingIndicator shapes
+            const shapeFns = [
+                (theta) => 38 + 7 * Math.cos(4 * theta),                // 4-sided Cookie
+                (theta) => 36 + 9 * Math.abs(Math.cos(4 * theta)),      // Clover / Soft Burst
+                (theta) => 39 + 5.5 * Math.cos(7 * theta),              // 7-sided Cookie
+                (theta) => 37 + 10 * Math.cos(2 * theta),               // Pill / Oval
+                (theta) => 41                                            // Circle
+            ];
+
+            function springOut(t) {
+                const c1 = 1.70158;
+                const c3 = c1 + 1;
+                return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+            }
+
+            function buildSmoothClosedPath(pts) {
+                const n = pts.length;
+                let d = '';
+                for (let i = 0; i < n; i++) {
+                    const p0 = pts[(i - 1 + n) % n];
+                    const p1 = pts[i];
+                    const p2 = pts[(i + 1) % n];
+                    const p3 = pts[(i + 2) % n];
+
+                    const cp1x = p1.x + (p2.x - p0.x) / 6;
+                    const cp1y = p1.y + (p2.y - p0.y) / 6;
+                    const cp2x = p2.x - (p3.x - p1.x) / 6;
+                    const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+                    if (i === 0) d += `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`;
+                    d += ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+                }
+                return d + ' Z';
+            }
+
+            let loaderStart = null;
+            function animateM3Loader(ts) {
+                if (!loaderActive) return;
+                if (!loaderStart) loaderStart = ts;
+                const elapsed = ts - loaderStart;
+                const stepDur = 650; // 650ms per morph step (AOSP spec)
+                const stepIdx = Math.floor(elapsed / stepDur);
+                const rawT = (elapsed % stepDur) / stepDur;
+                const morphT = Math.min(1.12, springOut(Math.min(1, rawT / 0.72)));
+                const clampedT = rawT < 0.72 ? morphT : 1;
+
+                const fnA = shapeFns[stepIdx % shapeFns.length];
+                const fnB = shapeFns[(stepIdx + 1) % shapeFns.length];
+
+                const numPts = 28;
+                const rot = (elapsed * 0.0014);
+                const pts = [];
+                for (let i = 0; i < numPts; i++) {
+                    const theta = (i / numPts) * Math.PI * 2;
+                    const r = fnA(theta) * (1 - clampedT) + fnB(theta) * clampedT;
+                    pts.push({
+                        x: 50 + r * Math.cos(theta + rot),
+                        y: 50 + r * Math.sin(theta + rot)
+                    });
+                }
+                loaderPath.setAttribute('d', buildSmoothClosedPath(pts));
+                requestAnimationFrame(animateM3Loader);
+            }
+            requestAnimationFrame(animateM3Loader);
+
+            function hideArtworkLoader() {
+                loaderActive = false;
+                const loaderEl = document.getElementById('artwork-loader');
+                if (loaderEl) {
+                    loaderEl.style.opacity = '0';
+                    setTimeout(() => loaderEl.classList.add('hidden'), 300);
+                }
+            }
+
+            function showMetadataText(title, artist) {
+                document.getElementById('metadata-skeleton').classList.add('hidden');
+                const titleEl = document.getElementById('track-title');
+                const artistEl = document.getElementById('track-artist');
+                titleEl.textContent = title;
+                artistEl.textContent = artist;
+                titleEl.classList.remove('hidden');
+                artistEl.classList.remove('hidden');
+            }
+
+            // --- 5. Fetch Latest APK Download Link from GitHub Releases ---
             fetch('https://api.github.com/repos/cgens67/avidtune/releases/latest')
                 .then(res => res.json())
                 .then(release => {
@@ -689,7 +789,7 @@
                 })
                 .catch(() => {});
 
-            // --- 5. Copy Link Button with Expressive Confirmation ---
+            // --- 6. Copy Link Button with Expressive Confirmation ---
             const copyBtn = document.getElementById('btn-copy');
             const copyBtnText = document.getElementById('copy-btn-text');
             const copyBtnIcon = document.getElementById('copy-btn-icon');
@@ -710,7 +810,7 @@
                 });
             });
 
-            // --- 6. Extract songId and timestamp from current URL ---
+            // --- 7. Extract songId and timestamp from current URL ---
             const pathSegments = window.location.pathname.split('/').filter(p => p.length > 0 && p !== 'listen' && p !== 'listen.html');
             const urlParams = new URLSearchParams(window.location.search);
 
@@ -739,20 +839,21 @@
             }
 
             if (!songId) {
-                document.getElementById('track-title').textContent = "No Track Specified";
-                document.getElementById('track-artist').textContent = "Open AvidTune or choose a valid link";
+                hideArtworkLoader();
+                const emptyEl = document.getElementById('artwork-empty');
+                emptyEl.classList.remove('hidden');
+                emptyEl.classList.add('flex');
+                showMetadataText("No Track Specified", "Open AvidTune or choose a valid track link");
                 return;
             }
 
-            // --- 7. Construct Deep-Links and URLs ---
+            // --- 8. Construct Deep-Links and URLs ---
             const androidIntent = `intent://avidtune.vercel.app/${songId}/${timestampSeconds}#Intent;scheme=https;package=com.cgens67.avidtune;end`;
             const ytmUrl = `https://music.youtube.com/watch?v=${songId}${timestampSeconds > 0 ? '&t=' + timestampSeconds : ''}`;
 
             document.getElementById('btn-open-app').href = androidIntent;
             const artworkLink = document.getElementById('artwork-link');
-            if (artworkLink) {
-                artworkLink.href = androidIntent;
-            }
+            if (artworkLink) artworkLink.href = androidIntent;
             document.getElementById('btn-ytm').href = ytmUrl;
 
             if (timestampSeconds > 0) {
@@ -763,7 +864,7 @@
                 container.classList.add('flex');
             }
 
-            // --- 8. Auto-Redirect if user is on Android ---
+            // --- 9. Auto-Redirect if user is on Android ---
             const isAndroid = /Android/i.test(navigator.userAgent);
             if (isAndroid) {
                 setTimeout(() => {
@@ -771,14 +872,39 @@
                 }, 200);
             }
 
-            // --- 9. Fetch High-Quality Metadata & Artwork from YouTube oEmbed ---
+            // --- 10. Fetch High-Quality Metadata & Artwork (Cascading Thumbnail Fallback) ---
             const oEmbedUrl = `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${songId}&format=json`;
-            const highResThumb = `https://i.ytimg.com/vi/${songId}/maxresdefault.jpg`;
-            const fallbackThumb = `https://i.ytimg.com/vi/${songId}/hqdefault.jpg`;
-
             const artworkImg = document.getElementById('track-artwork');
-            artworkImg.src = highResThumb;
-            artworkImg.onerror = () => { artworkImg.src = fallbackThumb; };
+            const thumbCandidates = [
+                `https://i.ytimg.com/vi/${songId}/maxresdefault.jpg`,
+                `https://i.ytimg.com/vi/${songId}/sddefault.jpg`,
+                `https://i.ytimg.com/vi/${songId}/hqdefault.jpg`
+            ];
+            let thumbIndex = 0;
+
+            function tryNextThumb() {
+                if (thumbIndex >= thumbCandidates.length) {
+                    hideArtworkLoader();
+                    const emptyEl = document.getElementById('artwork-empty');
+                    emptyEl.classList.remove('hidden');
+                    emptyEl.classList.add('flex');
+                    return;
+                }
+                artworkImg.src = thumbCandidates[thumbIndex++];
+            }
+
+            artworkImg.onload = () => {
+                // YouTube returns a 120x90 placeholder image when maxresdefault doesn't exist
+                if (artworkImg.naturalWidth <= 120 && thumbIndex < thumbCandidates.length) {
+                    tryNextThumb();
+                    return;
+                }
+                hideArtworkLoader();
+                artworkImg.classList.remove('opacity-0');
+                artworkImg.classList.add('opacity-100');
+            };
+            artworkImg.onerror = () => tryNextThumb();
+            tryNextThumb();
 
             fetch(oEmbedUrl)
                 .then(res => {
@@ -788,14 +914,14 @@
                 .then(data => {
                     const rawTitle = data.title || "Shared Track";
                     const author = data.author_name || "YouTube Music";
-
-                    document.getElementById('track-title').textContent = rawTitle;
-                    document.getElementById('track-artist').textContent = author;
+                    if (data.thumbnail_url && !thumbCandidates.includes(data.thumbnail_url)) {
+                        thumbCandidates.push(data.thumbnail_url);
+                    }
+                    showMetadataText(rawTitle, author);
                     document.getElementById('page-title').textContent = `${rawTitle} — AvidTune`;
                 })
                 .catch(() => {
-                    document.getElementById('track-title').textContent = `Track ID: ${songId}`;
-                    document.getElementById('track-artist').textContent = "Listen on AvidTune";
+                    showMetadataText(`Track ID: ${songId}`, "Listen on AvidTune");
                 });
         });
     </script>
