@@ -93,10 +93,7 @@
             --md-accent-blob-2: rgba(70, 97, 122, 0.11);
             --md-accent-blob-3: rgba(157, 241, 236, 0.35);
 
-            /* =========================================================
-               M3 Expressive Motion Curves
-               (Separate clean radius curve from bouncy scale/translate)
-               ========================================================= */
+            /* M3 Expressive Motion Curves */
             --md-spring-spatial: cubic-bezier(0.34, 1.38, 0.64, 1);
             --md-spring-gentle: cubic-bezier(0.38, 1.18, 0.24, 1);
             --md-shape-ease: cubic-bezier(0.2, 0, 0, 1);
@@ -135,7 +132,7 @@
             --md-accent-blob-3: rgba(0, 80, 77, 0.25);
         }
 
-        /* Dynamic Seed Variants (M3 Dynamic Color) */
+        /* Dynamic Seed Variants (Auto-cycled every 2 minutes) */
         html[data-seed="cobalt"] {
             --md-sys-color-primary: #2B5BB5;
             --md-sys-color-on-primary: #FFFFFF;
@@ -259,6 +256,28 @@
             --md-accent-blob-3: rgba(123, 41, 73, 0.25);
         }
 
+        /* Slow, smooth 2.8s palette morphing when dynamic color cycles */
+        html.m3-palette-morphing,
+        html.m3-palette-morphing body,
+        html.m3-palette-morphing nav,
+        html.m3-palette-morphing section,
+        html.m3-palette-morphing div,
+        html.m3-palette-morphing a,
+        html.m3-palette-morphing button,
+        html.m3-palette-morphing span,
+        html.m3-palette-morphing details,
+        html.m3-palette-morphing footer,
+        html.m3-palette-morphing svg,
+        html.m3-palette-morphing path,
+        html.m3-palette-morphing line,
+        html.m3-palette-morphing circle {
+            transition: background-color 2.8s ease,
+                        color 2.8s ease,
+                        border-color 2.8s ease,
+                        fill 2.8s ease,
+                        stroke 2.8s ease !important;
+        }
+
         html {
             scroll-padding-top: 108px;
         }
@@ -271,7 +290,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Material Symbols Variable Icons */
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
             transition: transform 280ms var(--md-spring-spatial);
@@ -294,7 +312,7 @@
             border-radius: 50%;
             filter: blur(90px);
             will-change: transform;
-            transition: background-color 0.6s ease;
+            transition: background-color 2.8s ease;
         }
 
         .blob-1 {
@@ -331,10 +349,8 @@
 
         /* =========================================================
            M3 Expressive Components — Clean Pixel Radii Morphing
-           (No 9999px clamping glitches!)
            ========================================================= */
 
-        /* Expressive Pill Button (28px pill -> 14px squircle on press) */
         .m3-btn {
             position: relative;
             border-radius: 28px;
@@ -388,13 +404,13 @@
         }
 
         .m3-split-menu {
-            transform-origin: top center;
+            transform-origin: top right;
             transition: opacity 180ms var(--md-effects-ease),
                         transform 340ms var(--md-spring-spatial);
         }
         .m3-split-menu[data-open="false"] {
             opacity: 0;
-            transform: translateY(-10px) scale(0.94);
+            transform: translateY(-10px) scale(0.95);
             pointer-events: none;
         }
         .m3-split-menu[data-open="true"] {
@@ -434,7 +450,7 @@
             transform: scale(0.95);
         }
 
-        /* M3 Expressive Icon Button (20px circle -> 12px squircle on press) */
+        /* M3 Expressive Icon Button */
         .m3-icon-btn {
             border-radius: 20px;
             transition: border-radius 200ms var(--md-shape-ease),
@@ -451,7 +467,7 @@
             transform: scale(0.92);
         }
 
-        /* M3 Expressive Connected Media Controls (Clean, zero-jitter morphing) */
+        /* M3 Expressive Connected Media Controls */
         .m3-media-btn {
             height: 48px;
             border-radius: 14px;
@@ -590,21 +606,6 @@
         }
         .m3-morph-loader {
             animation: m3-shape-spin-pulse 8s linear infinite;
-        }
-
-        /* M3 Expressive Wavy Line Phase + Amplitude Control */
-        @keyframes m3-wave-scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-24px); }
-        }
-        .m3-wavy-svg {
-            animation: m3-wave-scroll 1s linear infinite;
-            transform-origin: center center;
-            transition: transform 280ms var(--md-shape-ease);
-        }
-        .m3-wavy-svg.is-paused {
-            animation-play-state: paused;
-            transform: scaleY(0.1);
         }
 
         /* Scroll Reveal */
@@ -807,7 +808,7 @@
                 <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-md-on-surface-variant">Material Design 3 Expressive</span>
             </div>
 
-            <!-- Emphasized Hero Headline (Roboto Flex) -->
+            <!-- Emphasized Hero Headline -->
             <h1 class="text-4xl sm:text-6xl md:text-[68px] font-extrabold mb-6 tracking-[-0.03em] text-md-on-surface leading-[1.08] max-w-4xl mx-auto">
                 More Than Just
                 <span class="inline-block px-4 py-0.5 mx-1 rounded-[20px] bg-md-primary-container text-md-on-primary-container">
@@ -823,7 +824,7 @@
             <div class="flex flex-col items-center justify-center gap-4 mb-8">
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
 
-                    <!-- M3 Expressive Split Button with Solid Popover Menu -->
+                    <!-- M3 Expressive Split Button with Responsive Full-Width Popover on Mobile -->
                     <div class="relative w-full sm:w-auto flex justify-center z-40">
                         <div class="m3-split-group w-full sm:w-auto shadow-lg rounded-[28px]">
                             <button class="trigger-download-modal m3-split-main flex-1 sm:flex-initial flex items-center justify-center gap-2.5 bg-md-primary text-md-on-primary pl-7 pr-5 py-4 text-sm md:text-base font-bold cursor-pointer">
@@ -835,8 +836,8 @@
                             </button>
                         </div>
 
-                        <!-- Solid Opaque Expressive Split Menu Popover -->
-                        <div id="hero-split-menu" data-open="false" class="m3-split-menu absolute top-full left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 sm:translate-x-0 mt-2.5 w-72 p-2 rounded-[24px] bg-md-surface-container-highest border border-md-outline-variant shadow-2xl z-50 text-left">
+                        <!-- Fixed Mobile Positioning: spans button width cleanly on mobile, right-aligned on desktop -->
+                        <div id="hero-split-menu" data-open="false" class="m3-split-menu absolute top-full left-0 right-0 sm:left-auto sm:right-0 sm:w-72 mt-2.5 p-2 rounded-[24px] bg-md-surface-container-highest border border-md-outline-variant shadow-2xl z-50 text-left">
                             <a id="split-dl-latest" href="https://github.com/cgens67/avidtune/releases/latest" target="_blank" class="flex items-center gap-3 p-3 rounded-[18px] hover:bg-md-primary-container hover:text-md-on-primary-container transition-colors text-md-on-surface">
                                 <span class="w-10 h-10 rounded-[14px] bg-md-primary/15 text-md-primary flex items-center justify-center shrink-0">
                                     <span class="material-symbols-outlined text-[20px]">verified</span>
@@ -921,7 +922,7 @@
     </main>
 
     <!-- =========================================================
-         SHOWCASE / GALLERY (Even on Mobile, Staggered on Desktop)
+         SHOWCASE / GALLERY
          ========================================================= -->
     <section id="screenshots" class="w-full pt-16 pb-20">
         <div class="max-w-7xl mx-auto px-6 md:px-12 text-center mb-10 reveal-up">
@@ -945,15 +946,15 @@
     </section>
 
     <!-- =========================================================
-         INTERACTIVE FEATURES CAROUSEL (True M3 Wavy Progress)
+         INTERACTIVE FEATURES CAROUSEL (Authentic M3 LinearWavyProgressIndicator + Spring Height Resize)
          ========================================================= -->
     <section id="features-carousel" class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 reveal-up">
-        <div class="rounded-[36px] bg-md-surface-container-low border border-md-outline-variant/50 p-7 md:p-14 shadow-sm">
+        <div id="carousel-card" class="rounded-[36px] bg-md-surface-container-low border border-md-outline-variant/50 p-7 md:p-14 shadow-sm">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
 
                 <!-- Left: Expressive Copy & Connected Controls -->
                 <div class="flex flex-col justify-between order-2 lg:order-1">
-                    <div id="carousel-content" class="carousel-text-transition min-h-[210px] sm:min-h-[230px]">
+                    <div id="carousel-content" class="carousel-text-transition">
                         <div id="slide-tagline" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.14em] font-bold bg-md-primary-container text-md-on-primary-container mb-5">
                             PREMIUM EXPERIENCE
                         </div>
@@ -965,13 +966,13 @@
                         </p>
                     </div>
 
-                    <!-- Expressive Controls + True M3 LinearWavyProgressIndicator -->
+                    <!-- Expressive Controls + Authentic AOSP M3 LinearWavyProgressIndicator -->
                     <div class="flex flex-col gap-5 w-full mt-2">
                         <!-- Morphing Pill Dots -->
                         <div class="flex gap-2 items-center" id="pagination-dots"></div>
 
                         <div class="flex flex-wrap items-center gap-4">
-                            <!-- Connected Media Controls (Zero-glitch radii) -->
+                            <!-- Connected Media Controls -->
                             <div class="inline-flex items-center gap-1" role="group" aria-label="Carousel controls">
                                 <button id="btn-prev" class="m3-media-btn m3-media-btn--prev bg-md-surface-container-highest text-md-on-surface hover:bg-md-secondary-container hover:text-md-on-secondary-container flex items-center justify-center" aria-label="Previous slide">
                                     <span class="material-symbols-outlined">arrow_back</span>
@@ -984,18 +985,16 @@
                                 </button>
                             </div>
 
-                            <!-- True M3 LinearWavyProgressIndicator (No Overlapping Lines) -->
-                            <div class="flex-1 min-w-[140px] max-w-[220px] h-5 relative flex items-center" aria-hidden="true">
-                                <!-- Active Wavy Segment (0% -> P%) -->
-                                <div id="wavy-active-wrap" class="absolute left-0 top-0 bottom-0 overflow-hidden flex items-center" style="width: 0%;">
-                                    <svg id="wavy-wave-svg" class="h-4 w-[264px] shrink-0 text-md-primary m3-wavy-svg" viewBox="0 0 264 16" fill="none" preserveAspectRatio="none">
-                                        <path d="M0 8 Q 6 2, 12 8 T 24 8 T 36 8 T 48 8 T 60 8 T 72 8 T 84 8 T 96 8 T 108 8 T 120 8 T 132 8 T 144 8 T 156 8 T 168 8 T 180 8 T 192 8 T 204 8 T 216 8 T 228 8 T 240 8 T 252 8 T 264 8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-                                    </svg>
-                                </div>
-                                <!-- Inactive Straight Track (P% + gap -> 100%) -->
-                                <div id="wavy-inactive-wrap" class="absolute top-1/2 -translate-y-1/2 right-0 h-[3.2px] rounded-full bg-md-surface-container-highest" style="left: 0%;"></div>
-                                <!-- End Stop Dot -->
-                                <span class="absolute right-0 top-1/2 -translate-y-1/2 w-1 h-1 rounded-full bg-md-primary"></span>
+                            <!-- Authentic AOSP M3 Expressive LinearWavyProgressIndicator -->
+                            <div id="wavy-progress-container" class="flex-1 min-w-[150px] max-w-[230px] h-5 flex items-center" aria-hidden="true">
+                                <svg id="wavy-progress-svg" class="w-full h-3.5 overflow-visible">
+                                    <!-- Straight Inactive Track (gap-separated from active tip) -->
+                                    <line id="wavy-inactive-line" x1="2" y1="7" x2="198" y2="7" stroke="var(--md-sys-color-surface-container-highest)" stroke-width="4" stroke-linecap="round" />
+                                    <!-- Flowing Wavy Active Indicator (true round caps on both ends) -->
+                                    <path id="wavy-active-path" d="" fill="none" stroke="var(--md-sys-color-primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                                    <!-- 4dp Accessibility Stop Dot -->
+                                    <circle id="wavy-stop-dot" cx="198" cy="7" r="2" fill="var(--md-sys-color-primary)" />
+                                </svg>
                             </div>
                         </div>
                     </div>
@@ -1090,27 +1089,21 @@
                 </div>
             </div>
 
-            <!-- Card 05 (Live Dynamic Color Seed Switcher) -->
+            <!-- Card 05 (Reflects live auto-shifting Dynamic Color palette) -->
             <div class="m3-expressive-card bg-md-tertiary-container text-md-on-tertiary-container p-8 md:p-9 flex flex-col justify-between min-h-[240px] border border-md-outline-variant/25">
-                <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="flex items-start justify-between gap-4 mb-6">
                     <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest/90 text-md-on-surface text-xs font-bold tracking-widest uppercase">
-                        05 / Dynamic Color
+                        05 / Personalization
                     </span>
                     <div class="m3-card-shape-badge w-12 h-12 rounded-2xl bg-md-tertiary text-md-on-tertiary flex items-center justify-center">
                         <span class="material-symbols-outlined text-[24px]">palette</span>
                     </div>
                 </div>
                 <div>
-                    <h3 class="text-xl font-bold mb-2 tracking-tight">Material Design 3</h3>
-                    <p class="text-sm leading-relaxed opacity-90 mb-4">
-                        Test dynamic color palettes live across the page:
+                    <h3 class="text-xl font-bold mb-3 tracking-tight">Material Design 3</h3>
+                    <p class="text-sm leading-relaxed opacity-90">
+                        Built with expressive Material 3 color tokens, dynamic themes, adaptive shapes, and fluid spring motion that evolve around your music.
                     </p>
-                    <div class="flex items-center gap-2.5" role="group" aria-label="Dynamic Color Seed">
-                        <button data-seed-btn="teal" aria-pressed="true" title="AvidTune Teal" class="seed-pill m3-icon-btn w-8 h-8 rounded-full bg-[#006A66] border-2 border-white shadow-sm ring-2 ring-md-on-tertiary-container/60 scale-110"></button>
-                        <button data-seed-btn="cobalt" aria-pressed="false" title="Cobalt Blue" class="seed-pill m3-icon-btn w-8 h-8 rounded-full bg-[#2B5BB5] border-2 border-white/80 shadow-sm opacity-80 hover:opacity-100"></button>
-                        <button data-seed-btn="violet" aria-pressed="false" title="Expressive Violet" class="seed-pill m3-icon-btn w-8 h-8 rounded-full bg-[#6750A4] border-2 border-white/80 shadow-sm opacity-80 hover:opacity-100"></button>
-                        <button data-seed-btn="coral" aria-pressed="false" title="Rose Coral" class="seed-pill m3-icon-btn w-8 h-8 rounded-full bg-[#984061] border-2 border-white/80 shadow-sm opacity-80 hover:opacity-100"></button>
-                    </div>
                 </div>
             </div>
 
@@ -1123,7 +1116,6 @@
     <section id="community" class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 reveal-up">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-            <!-- Left: Vision Container -->
             <div class="lg:col-span-7 xl:col-span-8 rounded-[32px] bg-md-surface-container-low border border-md-outline-variant/50 p-8 md:p-12 flex flex-col justify-between">
                 <div>
                     <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-bold uppercase tracking-wider mb-6">
@@ -1152,7 +1144,6 @@
                 </div>
             </div>
 
-            <!-- Right: Lead Developer Card -->
             <div class="lg:col-span-5 xl:col-span-4 rounded-[32px] bg-md-surface-container-high border border-md-outline-variant/50 p-8 md:p-10 flex flex-col items-center justify-center text-center group">
                 <div class="relative w-32 h-32 mb-6 flex items-center justify-center">
                     <svg class="w-32 h-32 text-md-primary-container transition-transform duration-500 group-hover:rotate-12" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
@@ -1353,11 +1344,10 @@
     </section>
 
     <!-- =========================================================
-         FOOTER (M3 Surface Container Low Sheet)
+         FOOTER
          ========================================================= -->
     <footer class="rounded-t-[36px] bg-md-surface-container-low border-t border-md-outline-variant/50 pt-16 pb-10 px-6 md:px-12">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-14">
-            <!-- Brand -->
             <div class="col-span-1 flex flex-col gap-5">
                 <div class="flex items-center gap-3">
                     <img src="/images/logo.png" alt="AvidTune Logo" class="w-9 h-9 rounded-[12px] object-cover shadow-sm border border-md-outline-variant/60" />
@@ -1373,7 +1363,6 @@
                 </div>
             </div>
 
-            <!-- Product -->
             <div>
                 <h4 class="font-bold mb-5 text-base text-md-on-surface">Product</h4>
                 <ul class="space-y-3.5 text-sm text-md-on-surface-variant">
@@ -1384,7 +1373,6 @@
                 </ul>
             </div>
 
-            <!-- Community -->
             <div>
                 <h4 class="font-bold mb-5 text-base text-md-on-surface">Community</h4>
                 <ul class="space-y-3.5 text-sm text-md-on-surface-variant">
@@ -1394,7 +1382,6 @@
                 </ul>
             </div>
 
-            <!-- License -->
             <div>
                 <h4 class="font-bold mb-5 text-base text-md-on-surface">License</h4>
                 <p class="text-md-on-surface-variant text-sm leading-relaxed mb-5 max-w-[280px]">
@@ -1499,27 +1486,31 @@
                 }, 130);
             });
 
-            // --- 2. M3 Dynamic Color Seed Switcher ---
-            const seedBtns = document.querySelectorAll('.seed-pill');
-            function applySeed(seed) {
+            // --- 2. Automatic Dynamic Color Cycling Every 2 Minutes ---
+            const dynamicSeeds = ['teal', 'cobalt', 'violet', 'coral'];
+            let seedIndex = 0;
+
+            function setDynamicSeed(seed, smoothMorph = false) {
+                if (smoothMorph) {
+                    htmlElement.classList.add('m3-palette-morphing');
+                }
                 if (seed === 'teal') {
                     htmlElement.removeAttribute('data-seed');
                 } else {
                     htmlElement.setAttribute('data-seed', seed);
                 }
-                localStorage.setItem('m3-seed', seed);
-                seedBtns.forEach(btn => {
-                    const active = btn.dataset.seedBtn === seed;
-                    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-                    btn.classList.toggle('ring-2', active);
-                    btn.classList.toggle('ring-md-on-tertiary-container/60', active);
-                    btn.classList.toggle('scale-110', active);
-                    btn.classList.toggle('opacity-80', !active);
-                });
+                if (smoothMorph) {
+                    setTimeout(() => {
+                        htmlElement.classList.remove('m3-palette-morphing');
+                    }, 2900);
+                }
             }
-            const savedSeed = localStorage.getItem('m3-seed') || 'teal';
-            applySeed(savedSeed);
-            seedBtns.forEach(btn => btn.addEventListener('click', () => applySeed(btn.dataset.seedBtn)));
+
+            setDynamicSeed(dynamicSeeds[0], false);
+            setInterval(() => {
+                seedIndex = (seedIndex + 1) % dynamicSeeds.length;
+                setDynamicSeed(dynamicSeeds[seedIndex], true);
+            }, 120000); // Smoothly transitions every 2 minutes
 
             // --- 3. M3 Expressive Split Button Popover ---
             const splitToggle = document.getElementById('hero-split-toggle');
@@ -1813,7 +1804,7 @@
                     document.getElementById('dl-btn-beta-section').href = fallbackAll;
                 });
 
-            // --- 11. Expressive Carousel with Non-Overlapping LinearWavyProgressIndicator ---
+            // --- 11. Expressive Carousel + Authentic AOSP M3 LinearWavyProgressIndicator + Height Animation ---
             const slides = [
                 {
                     title: "Synced Lyrics",
@@ -1840,17 +1831,24 @@
             const SLIDE_DURATION = 7500;
             let elapsedMs = 0;
             let lastFrameTime = null;
+            let wavePhase = 0;
+            let pauseEnvelope = 1; // 1 = full wave, 0 = flattened straight line when paused
+            let cardHeightAnim = null;
 
+            const carouselCard = document.getElementById('carousel-card');
+            const contentWrapper = document.getElementById('carousel-content');
             const titleEl = document.getElementById('slide-title');
             const descEl = document.getElementById('slide-desc');
             const imgEl = document.getElementById('slide-img');
             const tagEl = document.getElementById('slide-tagline');
             const dotsContainer = document.getElementById('pagination-dots');
-            const wavyActiveWrap = document.getElementById('wavy-active-wrap');
-            const wavyInactiveWrap = document.getElementById('wavy-inactive-wrap');
-            const wavyWaveSvg = document.getElementById('wavy-wave-svg');
             const playPauseBtn = document.getElementById('btn-play-pause');
             const playPauseIcon = document.getElementById('play-pause-icon');
+
+            const wavySvg = document.getElementById('wavy-progress-svg');
+            const wavyActivePath = document.getElementById('wavy-active-path');
+            const wavyInactiveLine = document.getElementById('wavy-inactive-line');
+            const wavyStopDot = document.getElementById('wavy-stop-dot');
 
             slides.forEach((_, idx) => {
                 const dot = document.createElement('button');
@@ -1861,50 +1859,146 @@
                 dotsContainer.appendChild(dot);
             });
 
-            function renderWavyProgress(pct) {
-                const clamped = Math.max(0, Math.min(100, pct));
-                wavyActiveWrap.style.width = `${clamped}%`;
-                if (clamped <= 0.5) {
-                    wavyInactiveWrap.style.left = '0%';
-                    wavyInactiveWrap.style.opacity = '1';
-                } else if (clamped >= 96.5) {
-                    wavyInactiveWrap.style.left = '100%';
-                    wavyInactiveWrap.style.opacity = '0';
-                } else {
-                    wavyInactiveWrap.style.left = `calc(${clamped}% + 6px)`;
-                    wavyInactiveWrap.style.opacity = '1';
+            function smoothstep(edge0, edge1, x) {
+                const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+                return t * t * (3 - 2 * t);
+            }
+
+            // Draws authentic AOSP M3 LinearWavyProgressIndicator (40px wavelength, 4px rounded caps, 4px gap, 4px stop dot)
+            function drawM3WavyProgress(progress, dtSec) {
+                const w = Math.max(120, wavySvg.clientWidth || 200);
+                const h = 14;
+                const cy = h / 2;
+                const capR = 2; // half of 4px strokeWidth
+                const xStart = capR;
+                const xEnd = w - capR;
+                const span = xEnd - xStart;
+                const gapCenterDist = 8; // 4px visible gap + 2px cap + 2px cap
+
+                // Smoothly flatten wave to 0 when paused
+                const targetEnv = isPaused ? 0 : 1;
+                pauseEnvelope += (targetEnv - pauseEnvelope) * Math.min(1, dtSec * 10);
+
+                // Wave travels at 1 wavelength/sec (40px/s)
+                if (!isPaused) {
+                    wavePhase += dtSec * Math.PI * 2;
                 }
+
+                // AOSP amplitude envelope: flat near 0% and 100%, full wave in middle
+                const progressAmpEnv = smoothstep(0.04, 0.14, progress) * (1 - smoothstep(0.91, 0.98, progress));
+                const amp = 3.2 * progressAmpEnv * pauseEnvelope;
+
+                const activeEnd = xStart + progress * span;
+                const inactiveStart = progress <= 0.008 ? xStart : Math.min(xEnd, activeEnd + gapCenterDist);
+
+                // Inactive straight track (only occupies remaining right portion after gap)
+                if (inactiveStart < xEnd - 1) {
+                    wavyInactiveLine.setAttribute('x1', inactiveStart.toFixed(1));
+                    wavyInactiveLine.setAttribute('x2', xEnd.toFixed(1));
+                    wavyInactiveLine.setAttribute('y1', cy);
+                    wavyInactiveLine.setAttribute('y2', cy);
+                    wavyInactiveLine.style.opacity = '1';
+                } else {
+                    wavyInactiveLine.style.opacity = '0';
+                }
+
+                // End stop dot
+                wavyStopDot.setAttribute('cx', xEnd.toFixed(1));
+                wavyStopDot.setAttribute('cy', cy);
+                wavyStopDot.style.opacity = progress < 0.985 ? '1' : '0';
+
+                // Active wavy path with true rounded caps
+                if (progress <= 0.004) {
+                    wavyActivePath.setAttribute('d', '');
+                    return;
+                }
+
+                const k = (Math.PI * 2) / 40; // 40px wavelength
+                const step = 2;
+                let d = '';
+                for (let x = xStart; x <= activeEnd; x += step) {
+                    const y = cy + amp * Math.sin(k * (x - xStart) - wavePhase);
+                    d += (x === xStart ? `M ${x.toFixed(1)} ${y.toFixed(2)}` : ` L ${x.toFixed(1)} ${y.toFixed(2)}`);
+                }
+                const endY = cy + amp * Math.sin(k * (activeEnd - xStart) - wavePhase);
+                d += ` L ${activeEnd.toFixed(1)} ${endY.toFixed(2)}`;
+                wavyActivePath.setAttribute('d', d);
             }
 
             function progressLoop(timestamp) {
                 if (!lastFrameTime) lastFrameTime = timestamp;
-                const delta = timestamp - lastFrameTime;
+                const deltaMs = Math.min(50, timestamp - lastFrameTime);
                 lastFrameTime = timestamp;
 
                 if (!isPaused) {
-                    elapsedMs += delta;
+                    elapsedMs += deltaMs;
                     if (elapsedMs >= SLIDE_DURATION) {
                         elapsedMs = 0;
                         goToSlide((currentSlide + 1) % slides.length);
-                    } else {
-                        renderWavyProgress((elapsedMs / SLIDE_DURATION) * 100);
                     }
                 }
+                drawM3WavyProgress(elapsedMs / SLIDE_DURATION, deltaMs / 1000);
                 requestAnimationFrame(progressLoop);
             }
 
-            function updateSlide() {
-                const contentWrapper = document.getElementById('carousel-content');
+            function animateCardHeightChange(applyTextUpdate) {
+                if (cardHeightAnim) {
+                    cardHeightAnim.cancel();
+                    cardHeightAnim = null;
+                }
+                const startHeight = carouselCard.offsetHeight;
+                carouselCard.style.height = `${startHeight}px`;
+                carouselCard.style.overflow = 'hidden';
+
+                applyTextUpdate();
+
+                // Measure target natural height
+                carouselCard.style.height = 'auto';
+                const endHeight = carouselCard.offsetHeight;
+                carouselCard.style.height = `${startHeight}px`;
+
+                if (Math.abs(endHeight - startHeight) > 1) {
+                    cardHeightAnim = carouselCard.animate({
+                        height: [`${startHeight}px`, `${endHeight}px`]
+                    }, {
+                        duration: 420,
+                        easing: 'cubic-bezier(0.38, 1.18, 0.24, 1)'
+                    });
+                    cardHeightAnim.onfinish = () => {
+                        carouselCard.style.height = '';
+                        carouselCard.style.overflow = '';
+                        cardHeightAnim = null;
+                    };
+                    cardHeightAnim.oncancel = () => {
+                        carouselCard.style.height = '';
+                        carouselCard.style.overflow = '';
+                    };
+                } else {
+                    carouselCard.style.height = '';
+                    carouselCard.style.overflow = '';
+                }
+            }
+
+            function updateSlide(animateHeight = true) {
                 contentWrapper.style.opacity = '0';
-                contentWrapper.style.transform = 'translateY(8px)';
+                contentWrapper.style.transform = 'translateY(6px)';
 
                 setTimeout(() => {
-                    titleEl.textContent = slides[currentSlide].title;
-                    descEl.textContent = slides[currentSlide].desc;
-                    tagEl.textContent = slides[currentSlide].tag;
+                    const applyUpdate = () => {
+                        titleEl.textContent = slides[currentSlide].title;
+                        descEl.textContent = slides[currentSlide].desc;
+                        tagEl.textContent = slides[currentSlide].tag;
+                    };
+
+                    if (animateHeight) {
+                        animateCardHeightChange(applyUpdate);
+                    } else {
+                        applyUpdate();
+                    }
+
                     contentWrapper.style.opacity = '1';
                     contentWrapper.style.transform = 'translateY(0)';
-                }, 160);
+                }, animateHeight ? 140 : 0);
 
                 imgEl.style.opacity = '0';
                 imgEl.style.transform = 'scale(0.97)';
@@ -1912,7 +2006,7 @@
                     imgEl.src = slides[currentSlide].img;
                     imgEl.style.opacity = '1';
                     imgEl.style.transform = 'scale(1)';
-                }, 160);
+                }, animateHeight ? 140 : 0);
 
                 Array.from(dotsContainer.children).forEach((dot, idx) => {
                     if (idx === currentSlide) {
@@ -1925,12 +2019,11 @@
                 });
 
                 elapsedMs = 0;
-                renderWavyProgress(0);
             }
 
             function goToSlide(index) {
                 currentSlide = index;
-                updateSlide();
+                updateSlide(true);
             }
 
             document.getElementById('btn-prev').addEventListener('click', () => {
@@ -1944,10 +2037,9 @@
                 playPauseBtn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
                 playPauseBtn.setAttribute('aria-label', isPaused ? 'Resume autoplay' : 'Pause autoplay');
                 playPauseIcon.textContent = isPaused ? 'play_arrow' : 'pause';
-                wavyWaveSvg.classList.toggle('is-paused', isPaused);
             });
 
-            updateSlide();
+            updateSlide(false);
             requestAnimationFrame(progressLoop);
 
             // --- 12. Dynamic Phone Mockups ---
