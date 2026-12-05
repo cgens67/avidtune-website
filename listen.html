@@ -10,292 +10,584 @@
     <!-- Favicon -->
     <link rel="icon" href="/images/logo.png" sizes="any">
 
-    <!-- Google Fonts: Sora, Geist, Instrument Sans, Material Symbols -->
+    <!-- Google Fonts: Roboto Flex, Roboto & Material Symbols -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Geist:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..900&family=Roboto:wght@400;500;700;900&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS v3 -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
+    <!-- Tailwind Configuration mapped cleanly to all Material 3 Tokens -->
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
                     colors: {
-                        "primary": "var(--text-primary)",
-                        "surface": "var(--surface-bg)",
-                        "on-surface-variant": "var(--text-muted)",
-                        "accent": {
-                            blue: '#2563eb',
-                            purple: '#4f46e5',
-                            light: 'var(--accent-light)'
-                        }
+                        "md-primary": "var(--md-sys-color-primary)",
+                        "md-on-primary": "var(--md-sys-color-on-primary)",
+                        "md-primary-container": "var(--md-sys-color-primary-container)",
+                        "md-on-primary-container": "var(--md-sys-color-on-primary-container)",
+                        "md-secondary": "var(--md-sys-color-secondary)",
+                        "md-on-secondary": "var(--md-sys-color-on-secondary)",
+                        "md-secondary-container": "var(--md-sys-color-secondary-container)",
+                        "md-on-secondary-container": "var(--md-sys-color-on-secondary-container)",
+                        "md-tertiary": "var(--md-sys-color-tertiary)",
+                        "md-on-tertiary": "var(--md-sys-color-on-tertiary)",
+                        "md-tertiary-container": "var(--md-sys-color-tertiary-container)",
+                        "md-on-tertiary-container": "var(--md-sys-color-on-tertiary-container)",
+                        "md-surface": "var(--md-sys-color-surface)",
+                        "md-surface-container-lowest": "var(--md-sys-color-surface-container-lowest)",
+                        "md-surface-container-low": "var(--md-sys-color-surface-container-low)",
+                        "md-surface-container": "var(--md-sys-color-surface-container)",
+                        "md-surface-container-high": "var(--md-sys-color-surface-container-high)",
+                        "md-surface-container-highest": "var(--md-sys-color-surface-container-highest)",
+                        "md-on-surface": "var(--md-sys-color-on-surface)",
+                        "md-on-surface-variant": "var(--md-sys-color-on-surface-variant)",
+                        "md-outline": "var(--md-sys-color-outline)",
+                        "md-outline-variant": "var(--md-sys-color-outline-variant)",
                     },
                     fontFamily: {
-                        sora: ['Sora', 'sans-serif'],
-                        geist: ["Geist", "sans-serif"],
-                        instrument: ['"Instrument Sans"', 'sans-serif']
+                        sans: ['"Roboto Flex"', 'Roboto', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['"Roboto Flex"', 'Roboto', 'system-ui', '-apple-system', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
 
+    <!-- Material Design 3 Expressive Tokens & Motion -->
     <style>
         :root {
-            --bg-gradient: radial-gradient(circle at 50% 0%, #f1f5fd 0%, #fafcff 40%, #ffffff 100%);
-            --text-primary: #09090b;
-            --text-muted: #475569;
-            --surface-bg: rgba(255, 255, 255, 0.85);
-            --border-color: rgba(226, 232, 240, 0.85);
-            --accent-light: #dbeafe;
-            --dialog-bg: rgba(255, 255, 255, 0.95);
-            --nav-bg: rgba(255, 255, 255, 0.9);
-            --tag-bg: #f1f5f9;
-            --tag-text: #334155;
-            --tag-border: #cbd5e1;
-            --blob-color-1: rgba(37, 99, 235, 0.15);
-            --blob-color-2: rgba(79, 70, 229, 0.12);
-            --blob-color-3: rgba(14, 165, 233, 0.15);
+            --md-sys-color-primary: #006A66;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #9DF1EC;
+            --md-sys-color-on-primary-container: #00201F;
+
+            --md-sys-color-secondary: #4A6361;
+            --md-sys-color-on-secondary: #FFFFFF;
+            --md-sys-color-secondary-container: #CCE8E5;
+            --md-sys-color-on-secondary-container: #051F1E;
+
+            --md-sys-color-tertiary: #46617A;
+            --md-sys-color-on-tertiary: #FFFFFF;
+            --md-sys-color-tertiary-container: #CDE5FF;
+            --md-sys-color-on-tertiary-container: #001D33;
+
+            --md-sys-color-surface: #F4FBF9;
+            --md-sys-color-surface-container-lowest: #FFFFFF;
+            --md-sys-color-surface-container-low: #EDF5F3;
+            --md-sys-color-surface-container: #E7EFED;
+            --md-sys-color-surface-container-high: #E0E8E6;
+            --md-sys-color-surface-container-highest: #D9E2E0;
+            --md-sys-color-on-surface: #161D1C;
+            --md-sys-color-on-surface-variant: #3F4947;
+            --md-sys-color-outline: #6F7977;
+            --md-sys-color-outline-variant: #BEC9C7;
+
+            --md-accent-blob-1: rgba(0, 106, 102, 0.13);
+            --md-accent-blob-2: rgba(70, 97, 122, 0.11);
+            --md-accent-blob-3: rgba(157, 241, 236, 0.35);
+
+            --md-spring-spatial: cubic-bezier(0.34, 1.38, 0.64, 1);
+            --md-spring-gentle: cubic-bezier(0.38, 1.18, 0.24, 1);
+            --md-shape-ease: cubic-bezier(0.2, 0, 0, 1);
+            --md-effects-ease: cubic-bezier(0.31, 0.94, 0.34, 1);
         }
 
         html.dark {
-            --bg-gradient: radial-gradient(circle at 50% 0%, #18181b 0%, #09090b 50%, #000000 100%);
-            --text-primary: #f8fafc;
-            --text-muted: #a1a1aa;
-            --surface-bg: rgba(24, 24, 27, 0.7);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --accent-light: rgba(255, 255, 255, 0.1);
-            --dialog-bg: rgba(9, 9, 11, 0.95);
-            --nav-bg: rgba(9, 9, 11, 0.85);
-            --tag-bg: rgba(255, 255, 255, 0.1);
-            --tag-text: #f8fafc;
-            --tag-border: rgba(255, 255, 255, 0.2);
-            --blob-color-1: rgba(37, 99, 235, 0.1);
-            --blob-color-2: rgba(79, 70, 229, 0.08);
-            --blob-color-3: rgba(14, 165, 233, 0.09);
+            --md-sys-color-primary: #80D5D0;
+            --md-sys-color-on-primary: #003735;
+            --md-sys-color-primary-container: #00504D;
+            --md-sys-color-on-primary-container: #9DF1EC;
+
+            --md-sys-color-secondary: #B0CCC9;
+            --md-sys-color-on-secondary: #1B3533;
+            --md-sys-color-secondary-container: #324B49;
+            --md-sys-color-on-secondary-container: #CCE8E5;
+
+            --md-sys-color-tertiary: #AECAE6;
+            --md-sys-color-on-tertiary: #16334A;
+            --md-sys-color-tertiary-container: #2E4962;
+            --md-sys-color-on-tertiary-container: #CDE5FF;
+
+            --md-sys-color-surface: #0E1514;
+            --md-sys-color-surface-container-lowest: #090F0E;
+            --md-sys-color-surface-container-low: #161D1C;
+            --md-sys-color-surface-container: #1B2322;
+            --md-sys-color-surface-container-high: #252D2C;
+            --md-sys-color-surface-container-highest: #2F3836;
+            --md-sys-color-on-surface: #DDE4E2;
+            --md-sys-color-on-surface-variant: #BEC9C7;
+            --md-sys-color-outline: #889391;
+            --md-sys-color-outline-variant: #3F4947;
+
+            --md-accent-blob-1: rgba(128, 213, 208, 0.10);
+            --md-accent-blob-2: rgba(174, 202, 230, 0.08);
+            --md-accent-blob-3: rgba(0, 80, 77, 0.25);
+        }
+
+        /* Dynamic Seed Variants (Auto-cycled every 2 minutes) */
+        html[data-seed="cobalt"] {
+            --md-sys-color-primary: #2B5BB5;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #D8E2FF;
+            --md-sys-color-on-primary-container: #001A41;
+            --md-sys-color-secondary: #565E71;
+            --md-sys-color-secondary-container: #DAE2F9;
+            --md-sys-color-on-secondary-container: #131C2B;
+            --md-sys-color-tertiary: #705574;
+            --md-sys-color-tertiary-container: #FAD8FD;
+            --md-sys-color-on-tertiary-container: #29132E;
+            --md-sys-color-surface: #F9F9FF;
+            --md-sys-color-surface-container-low: #F1F3FA;
+            --md-sys-color-surface-container: #EBEEF6;
+            --md-sys-color-surface-container-high: #E5E8F0;
+            --md-sys-color-surface-container-highest: #DFE2EA;
+            --md-accent-blob-1: rgba(43, 91, 181, 0.14);
+            --md-accent-blob-2: rgba(112, 85, 116, 0.12);
+            --md-accent-blob-3: rgba(216, 226, 255, 0.45);
+        }
+        html.dark[data-seed="cobalt"] {
+            --md-sys-color-primary: #ADC6FF;
+            --md-sys-color-on-primary: #002E69;
+            --md-sys-color-primary-container: #06449B;
+            --md-sys-color-on-primary-container: #D8E2FF;
+            --md-sys-color-secondary: #BEC6DC;
+            --md-sys-color-secondary-container: #3E4759;
+            --md-sys-color-on-secondary-container: #DAE2F9;
+            --md-sys-color-tertiary: #DDBCE0;
+            --md-sys-color-tertiary-container: #573E5C;
+            --md-sys-color-on-tertiary-container: #FAD8FD;
+            --md-sys-color-surface: #111318;
+            --md-sys-color-surface-container-low: #191C22;
+            --md-sys-color-surface-container: #1E2128;
+            --md-sys-color-surface-container-high: #282B32;
+            --md-sys-color-surface-container-highest: #32363D;
+            --md-accent-blob-1: rgba(173, 198, 255, 0.10);
+            --md-accent-blob-2: rgba(221, 188, 224, 0.08);
+            --md-accent-blob-3: rgba(6, 68, 155, 0.24);
+        }
+
+        html[data-seed="violet"] {
+            --md-sys-color-primary: #6750A4;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #EADDFF;
+            --md-sys-color-on-primary-container: #21005D;
+            --md-sys-color-secondary: #625B71;
+            --md-sys-color-secondary-container: #E8DEF8;
+            --md-sys-color-on-secondary-container: #1D192B;
+            --md-sys-color-tertiary: #7D5260;
+            --md-sys-color-tertiary-container: #FFD8E4;
+            --md-sys-color-on-tertiary-container: #31111D;
+            --md-sys-color-surface: #FEF7FF;
+            --md-sys-color-surface-container-low: #F7F2FA;
+            --md-sys-color-surface-container: #F3EDF7;
+            --md-sys-color-surface-container-high: #ECE6F0;
+            --md-sys-color-surface-container-highest: #E6E0E9;
+            --md-accent-blob-1: rgba(103, 80, 164, 0.14);
+            --md-accent-blob-2: rgba(125, 82, 96, 0.12);
+            --md-accent-blob-3: rgba(234, 221, 255, 0.45);
+        }
+        html.dark[data-seed="violet"] {
+            --md-sys-color-primary: #D0BCFF;
+            --md-sys-color-on-primary: #381E72;
+            --md-sys-color-primary-container: #4F378B;
+            --md-sys-color-on-primary-container: #EADDFF;
+            --md-sys-color-secondary: #CCC2DC;
+            --md-sys-color-secondary-container: #4A4458;
+            --md-sys-color-on-secondary-container: #E8DEF8;
+            --md-sys-color-tertiary: #EFB8C8;
+            --md-sys-color-tertiary-container: #633B48;
+            --md-sys-color-on-tertiary-container: #FFD8E4;
+            --md-sys-color-surface: #141218;
+            --md-sys-color-surface-container-low: #1D1B20;
+            --md-sys-color-surface-container: #222027;
+            --md-sys-color-surface-container-high: #2C2A31;
+            --md-sys-color-surface-container-highest: #36343B;
+            --md-accent-blob-1: rgba(208, 188, 255, 0.11);
+            --md-accent-blob-2: rgba(239, 184, 200, 0.08);
+            --md-accent-blob-3: rgba(79, 55, 139, 0.25);
+        }
+
+        html[data-seed="coral"] {
+            --md-sys-color-primary: #984061;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #FFD9E2;
+            --md-sys-color-on-primary-container: #3E001D;
+            --md-sys-color-secondary: #74565F;
+            --md-sys-color-secondary-container: #FFD9E2;
+            --md-sys-color-on-secondary-container: #2B151C;
+            --md-sys-color-tertiary: #7C5635;
+            --md-sys-color-tertiary-container: #FFDCC1;
+            --md-sys-color-on-tertiary-container: #2E1500;
+            --md-sys-color-surface: #FFF8F8;
+            --md-sys-color-surface-container-low: #FDF0F2;
+            --md-sys-color-surface-container: #F7EAEC;
+            --md-sys-color-surface-container-high: #F1E4E6;
+            --md-sys-color-surface-container-highest: #EBDEE1;
+            --md-accent-blob-1: rgba(152, 64, 97, 0.14);
+            --md-accent-blob-2: rgba(124, 86, 53, 0.11);
+            --md-accent-blob-3: rgba(255, 217, 226, 0.5);
+        }
+        html.dark[data-seed="coral"] {
+            --md-sys-color-primary: #FFB0C8;
+            --md-sys-color-on-primary: #5E1133;
+            --md-sys-color-primary-container: #7B2949;
+            --md-sys-color-on-primary-container: #FFD9E2;
+            --md-sys-color-secondary: #E3BDC6;
+            --md-sys-color-secondary-container: #5A3F47;
+            --md-sys-color-on-secondary-container: #FFD9E2;
+            --md-sys-color-tertiary: #EFBD94;
+            --md-sys-color-tertiary-container: #613F20;
+            --md-sys-color-on-tertiary-container: #FFDCC1;
+            --md-sys-color-surface: #191113;
+            --md-sys-color-surface-container-low: #22191B;
+            --md-sys-color-surface-container: #271E21;
+            --md-sys-color-surface-container-high: #32282B;
+            --md-sys-color-surface-container-highest: #3C3235;
+            --md-accent-blob-1: rgba(255, 176, 200, 0.10);
+            --md-accent-blob-2: rgba(239, 189, 148, 0.08);
+            --md-accent-blob-3: rgba(123, 41, 73, 0.25);
+        }
+
+        /* Slow palette morphing every 2 minutes */
+        html.m3-palette-morphing,
+        html.m3-palette-morphing body,
+        html.m3-palette-morphing nav,
+        html.m3-palette-morphing div,
+        html.m3-palette-morphing a,
+        html.m3-palette-morphing button,
+        html.m3-palette-morphing span,
+        html.m3-palette-morphing footer {
+            transition: background-color 2.8s ease,
+                        color 2.8s ease,
+                        border-color 2.8s ease !important;
         }
 
         body {
-            background-color: transparent !important;
-            color: var(--text-primary);
-            transition: color 0.3s ease;
+            font-family: 'Roboto Flex', 'Roboto', system-ui, -apple-system, sans-serif;
+            background-color: var(--md-sys-color-surface);
+            color: var(--md-sys-color-on-surface);
+            transition: background-color 240ms var(--md-effects-ease), color 240ms var(--md-effects-ease);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            -webkit-tap-highlight-color: transparent;
         }
 
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+            transition: transform 280ms var(--md-spring-spatial);
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Ambient Surface Blobs */
         #page-background {
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            width: 100vw; height: 100vh;
+            inset: 0;
             z-index: -1;
-            background: var(--bg-gradient);
-            transition: background 0.4s ease;
             pointer-events: none;
             overflow: hidden;
         }
 
-        .bg-blob {
+        .m3-ambient-blob {
             position: absolute;
             border-radius: 50%;
-            filter: blur(80px);
+            filter: blur(90px);
             will-change: transform;
-            pointer-events: none;
+            transition: background-color 2.8s ease;
         }
-
         .blob-1 {
-            width: 450px; height: 450px;
-            background-color: var(--blob-color-1);
-            top: -10%; left: -10%;
-            animation: blob-float-1 25s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+            width: 460px; height: 460px;
+            background: var(--md-accent-blob-1);
+            top: -120px; left: -100px;
+            animation: m3-blob-drift-1 26s infinite alternate ease-in-out;
         }
-
         .blob-2 {
             width: 500px; height: 500px;
-            background-color: var(--blob-color-2);
-            bottom: -20%; right: -10%;
-            animation: blob-float-2 22s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
-            animation-delay: -5s;
+            background: var(--md-accent-blob-2);
+            bottom: -160px; right: -100px;
+            animation: m3-blob-drift-2 24s infinite alternate ease-in-out;
         }
-
         .blob-3 {
-            width: 350px; height: 350px;
-            background-color: var(--blob-color-3);
-            top: 40%; left: 35%;
-            animation: blob-float-3 28s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
-            animation-delay: -10s;
+            width: 340px; height: 340px;
+            background: var(--md-accent-blob-3);
+            top: 38%; left: 36%;
+            animation: m3-blob-drift-3 30s infinite alternate ease-in-out;
         }
 
-        @keyframes blob-float-1 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(15vw, 15vh) scale(1.1); } 100% { transform: translate(-5vw, 25vh) scale(0.95); } }
-        @keyframes blob-float-2 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-15vw, -20vh) scale(0.9); } 100% { transform: translate(-25vw, 5vh) scale(1.05); } }
-        @keyframes blob-float-3 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(10vw, -15vh) scale(1.15); } 100% { transform: translate(-10vw, -5vh) scale(0.9); } }
-
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        @keyframes m3-blob-drift-1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(12vw, 14vh) scale(1.12); }
+        }
+        @keyframes m3-blob-drift-2 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-14vw, -12vh) scale(0.92); }
+        }
+        @keyframes m3-blob-drift-3 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-10vw, 10vh) scale(1.15); }
         }
 
+        /* Floating Pill Top Navigation */
+        .m3-floating-nav {
+            border: 1px solid transparent;
+            transition: background-color 260ms var(--md-effects-ease),
+                        border-color 260ms var(--md-effects-ease),
+                        box-shadow 260ms var(--md-effects-ease);
+        }
+        .m3-floating-nav.is-scrolled {
+            background-color: var(--md-sys-color-surface-container-high);
+            border-color: var(--md-sys-color-outline-variant);
+            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.16);
+        }
+
+        .m3-nav-pill {
+            border-radius: 20px;
+            transition: background-color 180ms var(--md-effects-ease),
+                        color 180ms var(--md-effects-ease),
+                        border-radius 200ms var(--md-shape-ease),
+                        transform 260ms var(--md-spring-spatial);
+        }
+        @media (hover: hover) {
+            .m3-nav-pill:hover {
+                background-color: var(--md-sys-color-secondary-container);
+                color: var(--md-sys-color-on-secondary-container);
+            }
+        }
+        .m3-nav-pill:active {
+            border-radius: 10px;
+            transform: scale(0.95);
+        }
+
+        /* M3 Expressive Buttons (Clean pixel radii morphing) */
+        .m3-btn {
+            position: relative;
+            border-radius: 28px;
+            transition: border-radius 200ms var(--md-shape-ease),
+                        transform 260ms var(--md-spring-spatial),
+                        background-color 180ms var(--md-effects-ease),
+                        box-shadow 200ms var(--md-effects-ease);
+            user-select: none;
+        }
+        @media (hover: hover) {
+            .m3-btn:hover {
+                transform: translateY(-2px);
+            }
+        }
+        .m3-btn:active {
+            border-radius: 14px;
+            transform: scale(0.97);
+        }
+
+        .m3-icon-btn {
+            border-radius: 20px;
+            transition: border-radius 200ms var(--md-shape-ease),
+                        transform 260ms var(--md-spring-spatial),
+                        background-color 180ms var(--md-effects-ease);
+        }
+        @media (hover: hover) {
+            .m3-icon-btn:hover {
+                border-radius: 14px;
+            }
+        }
+        .m3-icon-btn:active {
+            border-radius: 10px;
+            transform: scale(0.92);
+        }
+
+        /* Ambient Artwork Glow */
         .ambient-artwork-glow {
             position: absolute;
-            inset: -15px;
-            border-radius: 36px;
-            filter: blur(40px);
-            opacity: 0.6;
+            inset: -12px;
+            border-radius: 40px;
+            background: var(--md-sys-color-primary);
+            filter: blur(44px);
+            opacity: 0.28;
             z-index: 0;
-            transition: all 0.5s ease;
+            transition: background-color 2.8s ease, opacity 0.4s ease;
+        }
+        html.dark .ambient-artwork-glow {
+            opacity: 0.22;
         }
 
-        .nav-link {
-            color: var(--text-muted) !important;
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.2s ease;
+        /* Entrance Spring Animation */
+        @keyframes m3-card-enter {
+            0% { opacity: 0; transform: translateY(24px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
-        .nav-link:hover {
-            color: var(--text-primary) !important;
-            background-color: var(--accent-light) !important;
+        .animate-m3-enter {
+            animation: m3-card-enter 560ms var(--md-spring-gentle) both;
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-180 { animation-delay: 180ms; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 
-<body class="bg-transparent text-primary font-geist selection:bg-accent-light selection:text-accent-blue">
+<body class="font-sans antialiased selection:bg-md-primary-container selection:text-md-on-primary-container">
 
-    <!-- Fixed Dynamic Background -->
-    <div id="page-background">
-        <div class="bg-blob blob-1"></div>
-        <div class="bg-blob blob-2"></div>
-        <div class="bg-blob blob-3"></div>
+    <!-- Ambient Surface Background -->
+    <div id="page-background" aria-hidden="true">
+        <div class="m3-ambient-blob blob-1"></div>
+        <div class="m3-ambient-blob blob-2"></div>
+        <div class="m3-ambient-blob blob-3"></div>
     </div>
 
-    <!-- Top Navigation Bar -->
-    <nav class="fixed top-0 w-full z-50 h-20 px-6 md:px-12 flex justify-between items-center bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--border-color)]">
-        <div class="flex items-center gap-6">
-            <a href="/" class="flex items-center gap-3">
-                <img src="/images/logo.png" alt="AvidTune Logo" class="w-8 h-8 rounded-lg object-cover shadow-sm border border-slate-200 dark:border-slate-800" onerror="this.src='/images/logo.png'">
-                <span class="text-xl font-bold tracking-tight text-primary font-sora">AvidTune</span>
-            </a>
-            <div class="hidden md:flex items-center gap-2 text-sm font-medium">
-                <a href="/" class="nav-link">Home</a>
-                <a href="/docs/" class="nav-link">Documentation</a>
-                <a href="https://github.com/cgens67/avidtune" target="_blank" class="nav-link">GitHub</a>
+    <!-- =========================================================
+         M3 Expressive Floating Top Navigation Bar
+         ========================================================= -->
+    <header class="fixed top-0 inset-x-0 z-50 px-4 md:px-8 pt-3.5 pointer-events-none">
+        <nav id="top-navbar" class="m3-floating-nav pointer-events-auto max-w-6xl mx-auto px-3 md:px-5 py-2.5 rounded-full flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <a href="/" class="flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-full hover:bg-md-surface-container-highest/60 transition-colors group">
+                    <div class="w-9 h-9 rounded-[12px] overflow-hidden bg-md-surface-container-lowest border border-md-outline-variant/60 shadow-sm flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                        <img src="/images/logo.png" alt="AvidTune Logo" class="w-full h-full object-cover" onerror="this.src='/images/logo.png'">
+                    </div>
+                    <span class="text-lg font-bold tracking-tight text-md-on-surface">AvidTune</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-1 bg-md-surface-container/90 p-1 rounded-full border border-md-outline-variant/50">
+                    <a href="/" class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant">Home</a>
+                    <a href="/docs/" class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant">Docs</a>
+                    <a href="https://github.com/cgens67/avidtune" target="_blank" class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant flex items-center gap-1">
+                        GitHub <span class="material-symbols-outlined text-[15px] opacity-70">arrow_outward</span>
+                    </a>
+                </div>
             </div>
-        </div>
 
-        <div class="flex items-center gap-3">
-            <button id="theme-toggle" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-primary transition-colors flex items-center justify-center" aria-label="Toggle Theme">
-                <span id="theme-icon" class="material-symbols-outlined text-[20px]">dark_mode</span>
-            </button>
-            <a id="nav-download-btn" href="https://github.com/cgens67/avidtune/releases/latest" target="_blank" class="flex items-center gap-1.5 bg-black dark:bg-white text-white dark:text-black px-5 py-2.5 rounded-full text-sm font-bold shadow-sm hover:scale-105 active:scale-95 transition-all">
-                <span class="material-symbols-outlined text-[18px]">download</span>
-                <span>Get App</span>
-            </a>
-        </div>
-    </nav>
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" class="m3-icon-btn w-10 h-10 flex items-center justify-center bg-md-surface-container-high text-md-on-surface hover:bg-md-secondary-container hover:text-md-on-secondary-container border border-md-outline-variant/40" aria-label="Toggle Light/Dark Theme">
+                    <span id="theme-icon" class="material-symbols-outlined text-[20px]">dark_mode</span>
+                </button>
+                <a id="nav-download-btn" href="https://github.com/cgens67/avidtune/releases/latest" target="_blank" class="m3-btn flex items-center gap-1.5 bg-md-primary text-md-on-primary px-5 py-2.5 text-sm font-bold shadow-md">
+                    <span class="material-symbols-outlined text-[18px]">download</span>
+                    <span>Get App</span>
+                </a>
+            </div>
+        </nav>
+    </header>
 
-    <!-- Main Content Container -->
-    <main class="flex-1 flex flex-col items-center justify-center px-6 pt-28 pb-16 relative z-10 max-w-xl mx-auto w-full">
+    <!-- =========================================================
+         MAIN TRACK SHARE CARD
+         ========================================================= -->
+    <main class="flex-1 flex flex-col items-center justify-center px-5 pt-28 pb-16 relative z-10 max-w-xl mx-auto w-full">
 
-        <!-- Song Preview Card (AvidTune Player Aesthetic) -->
-        <div class="w-full relative mb-8">
-            <div id="ambient-glow" class="ambient-artwork-glow bg-blue-600"></div>
+        <!-- Song Preview Card -->
+        <div class="w-full relative mb-6 animate-m3-enter">
+            <div id="ambient-glow" class="ambient-artwork-glow"></div>
 
-            <div class="relative z-10 w-full rounded-[28px] border border-[var(--border-color)] bg-[var(--surface-bg)] backdrop-blur-2xl p-6 md:p-8 shadow-2xl transition-all">
-                
-                <!-- Album Artwork Section (Clickable: Opens in AvidTune) -->
-                <a id="artwork-link" href="#" class="block relative w-full aspect-square rounded-[22px] overflow-hidden bg-slate-900 border border-black/10 dark:border-white/10 shadow-lg mb-6 group cursor-pointer active:scale-[0.98] transition-transform">
-                    <img id="track-artwork" src="/images/playerscreen.jpg" alt="Track Cover" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="relative z-10 w-full rounded-[32px] border border-md-outline-variant/50 bg-md-surface-container-low p-6 md:p-8 shadow-xl">
+
+                <!-- Album Artwork (Clickable: Opens in AvidTune) -->
+                <a id="artwork-link" href="#" class="block relative w-full aspect-square rounded-[24px] overflow-hidden bg-neutral-950 border border-md-outline-variant/35 shadow-lg mb-6 group cursor-pointer active:scale-[0.985] transition-transform duration-200">
+                    <img id="track-artwork" src="/images/playerscreen.jpg" alt="Track Cover" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
 
                     <!-- Floating Timestamp Badge -->
-                    <div id="timestamp-container" class="absolute top-4 left-4 hidden items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-md z-10">
-                        <span class="material-symbols-outlined text-[16px] text-blue-400">schedule</span>
-                        <span id="timestamp-text" class="text-xs font-bold font-mono tracking-wide">0:00</span>
+                    <div id="timestamp-container" class="absolute top-4 left-4 hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-md-primary-container/95 text-md-on-primary-container shadow-md z-10 backdrop-blur-md">
+                        <span class="material-symbols-outlined text-[16px]">schedule</span>
+                        <span id="timestamp-text" class="text-xs font-bold tracking-wide">0:00</span>
                     </div>
 
-                    <!-- Overlay Play Button that launches the App -->
-                    <div class="absolute inset-0 bg-black/25 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <div class="w-16 h-16 rounded-full bg-white/95 text-black flex items-center justify-center shadow-2xl transition-transform duration-300 group-hover:scale-110 active:scale-90">
-                            <span class="material-symbols-outlined text-[36px] ml-1">play_arrow</span>
+                    <!-- Expressive Squircle Play Overlay -->
+                    <div class="absolute inset-0 bg-black/25 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                        <div class="w-16 h-16 rounded-[22px] bg-md-primary-container text-md-on-primary-container flex items-center justify-center shadow-2xl transition-transform duration-300 group-hover:scale-105">
+                            <span class="material-symbols-outlined text-[36px] icon-filled">play_arrow</span>
                         </div>
                     </div>
                 </a>
 
                 <!-- Track Metadata -->
-                <div class="text-center mb-6">
-                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-accent-blue text-[11px] font-bold uppercase tracking-wider mb-2">
+                <div class="text-center mb-7">
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-md-primary-container text-md-on-primary-container text-[11px] font-bold uppercase tracking-wider mb-3">
                         <span class="material-symbols-outlined text-[14px]">headphones</span>
                         <span>Shared on AvidTune</span>
                     </div>
-                    <h1 id="track-title" class="text-2xl md:text-3xl font-bold font-sora text-primary tracking-tight line-clamp-2 mb-1.5">
+                    <h1 id="track-title" class="text-2xl md:text-3xl font-extrabold text-md-on-surface tracking-tight line-clamp-2 mb-1.5 leading-snug">
                         Loading song details...
                     </h1>
-                    <p id="track-artist" class="text-base text-on-surface-variant font-medium line-clamp-1">
+                    <p id="track-artist" class="text-base text-md-on-surface-variant font-medium line-clamp-1">
                         Please wait
                     </p>
                 </div>
 
-                <!-- Action Buttons: Open App, Download, and YouTube Music -->
+                <!-- Expressive Action Cluster -->
                 <div class="flex flex-col gap-3">
-                    
-                    <!-- 1. Open in AvidTune (Deep-Link) -->
-                    <a id="btn-open-app" href="#" class="w-full flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-lg shadow-blue-500/25 active:scale-[0.98] transition-all">
-                        <span class="material-symbols-outlined text-[22px]">play_arrow</span>
+                    <!-- 1. Open in AvidTune (Primary Filled Pill) -->
+                    <a id="btn-open-app" href="#" class="m3-btn w-full flex items-center justify-center gap-2.5 py-4 px-6 bg-md-primary text-md-on-primary font-bold text-base shadow-lg">
+                        <span class="material-symbols-outlined text-[22px] icon-filled">play_arrow</span>
                         <span>Open in AvidTune</span>
                     </a>
 
-                    <!-- 2. Listen on YouTube Music (Web Fallback) -->
-                    <a id="btn-ytm" href="#" target="_blank" class="w-full flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-base shadow-md active:scale-[0.98] transition-all">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                    <!-- 2. Listen in YouTube Music (Recognizable Crimson Expressive Pill) -->
+                    <a id="btn-ytm" href="#" target="_blank" class="m3-btn w-full flex items-center justify-center gap-2.5 py-3.5 px-6 bg-[#C62828] dark:bg-[#E53935] text-white font-bold text-sm md:text-base shadow-md">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
                         <span>Listen in YouTube Music</span>
                     </a>
 
-                    <!-- 3. Share / Copy Link -->
-                    <button id="btn-copy" class="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-2xl border border-[var(--border-color)] bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-primary font-semibold text-sm transition-all active:scale-[0.98]">
-                        <span class="material-symbols-outlined text-[18px]">share</span>
+                    <!-- 3. Share / Copy Link (M3 Tonal Button) -->
+                    <button id="btn-copy" class="m3-btn w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-md-secondary-container text-md-on-secondary-container font-bold text-sm cursor-pointer">
+                        <span id="copy-btn-icon" class="material-symbols-outlined text-[18px]">share</span>
                         <span id="copy-btn-text">Share Track Link</span>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Banner Prompt: Don't have AvidTune? -->
-        <div class="w-full rounded-[24px] border border-[var(--border-color)] bg-[var(--surface-bg)] backdrop-blur-xl p-6 shadow-md flex flex-col md:flex-row items-center gap-5">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-600 flex items-center justify-center text-white shrink-0 shadow-md">
-                <img src="/images/logo.png" alt="AvidTune App" class="w-9 h-9 rounded-md object-cover border border-white/20">
+        <!-- Prompt Card: Don't have AvidTune? -->
+        <div class="w-full rounded-[28px] border border-md-outline-variant/50 bg-md-surface-container-high p-6 shadow-sm flex flex-col sm:flex-row items-center gap-5 animate-m3-enter delay-100">
+            <div class="w-14 h-14 rounded-[18px] bg-md-primary-container p-2 flex items-center justify-center shrink-0 shadow-sm border border-md-outline-variant/30">
+                <img src="/images/logo.png" alt="AvidTune App" class="w-full h-full rounded-[10px] object-cover">
             </div>
 
-            <div class="flex-1 text-center md:text-left">
-                <h2 class="text-base font-bold text-primary mb-1">Don't have AvidTune yet?</h2>
-                <p class="text-xs text-on-surface-variant leading-relaxed">
-                    Install AvidTune for Android to experience ad-free music, synchronized live lyrics, and offline playback.
+            <div class="flex-1 text-center sm:text-left">
+                <h2 class="text-base font-bold text-md-on-surface mb-1">Don't have AvidTune yet?</h2>
+                <p class="text-xs text-md-on-surface-variant leading-relaxed">
+                    Install AvidTune for Android to enjoy ad-free music, synchronized live lyrics, and offline playback.
                 </p>
             </div>
 
-            <a id="btn-download-apk" href="https://github.com/cgens67/avidtune/releases/latest" target="_blank" class="shrink-0 flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-5 py-2.5 rounded-xl text-xs font-bold hover:scale-105 active:scale-95 transition-all shadow-md">
+            <a id="btn-download-apk" href="https://github.com/cgens67/avidtune/releases/latest" target="_blank" class="m3-btn shrink-0 flex items-center justify-center gap-2 bg-md-primary text-md-on-primary px-5 py-3 text-xs font-bold shadow-md w-full sm:w-auto">
                 <span class="material-symbols-outlined text-[18px]">download</span>
                 <span id="btn-download-text">Download APK</span>
             </a>
         </div>
 
-        <!-- Feature Pills Row -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 w-full mt-6">
-            <div class="flex items-center gap-2.5 p-3 rounded-2xl border border-[var(--border-color)] bg-black/[0.02] dark:bg-white/[0.02] text-xs font-medium text-on-surface-variant">
-                <span class="material-symbols-outlined text-[18px] text-blue-500">block</span>
-                <span>100% Ad-Free</span>
+        <!-- Feature Pills Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full mt-4 animate-m3-enter delay-180">
+            <div class="flex items-center gap-2 p-3 rounded-[20px] border border-md-outline-variant/40 bg-md-surface-container text-xs font-semibold text-md-on-surface-variant">
+                <span class="w-7 h-7 rounded-[10px] bg-md-primary-container text-md-on-primary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[16px]">block</span>
+                </span>
+                <span>Ad-Free</span>
             </div>
-            <div class="flex items-center gap-2.5 p-3 rounded-2xl border border-[var(--border-color)] bg-black/[0.02] dark:bg-white/[0.02] text-xs font-medium text-on-surface-variant">
-                <span class="material-symbols-outlined text-[18px] text-indigo-500">lyrics</span>
+            <div class="flex items-center gap-2 p-3 rounded-[20px] border border-md-outline-variant/40 bg-md-surface-container text-xs font-semibold text-md-on-surface-variant">
+                <span class="w-7 h-7 rounded-[10px] bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[16px]">lyrics</span>
+                </span>
                 <span>Synced Lyrics</span>
             </div>
-            <div class="flex items-center gap-2.5 p-3 rounded-2xl border border-[var(--border-color)] bg-black/[0.02] dark:bg-white/[0.02] text-xs font-medium text-on-surface-variant">
-                <span class="material-symbols-outlined text-[18px] text-sky-500">cloud_download</span>
+            <div class="flex items-center gap-2 p-3 rounded-[20px] border border-md-outline-variant/40 bg-md-surface-container text-xs font-semibold text-md-on-surface-variant">
+                <span class="w-7 h-7 rounded-[10px] bg-md-tertiary-container text-md-on-tertiary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[16px]">cloud_download</span>
+                </span>
                 <span>Offline Cache</span>
             </div>
-            <div class="flex items-center gap-2.5 p-3 rounded-2xl border border-[var(--border-color)] bg-black/[0.02] dark:bg-white/[0.02] text-xs font-medium text-on-surface-variant">
-                <span class="material-symbols-outlined text-[18px] text-emerald-500">verified_user</span>
+            <div class="flex items-center gap-2 p-3 rounded-[20px] border border-md-outline-variant/40 bg-md-surface-container text-xs font-semibold text-md-on-surface-variant">
+                <span class="w-7 h-7 rounded-[10px] bg-md-primary-container text-md-on-primary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[16px]">verified_user</span>
+                </span>
                 <span>Open Source</span>
             </div>
         </div>
@@ -303,8 +595,8 @@
     </main>
 
     <!-- Footer -->
-    <footer class="mt-auto border-t border-[var(--border-color)] bg-black/[0.02] dark:bg-white/[0.02] py-6 px-6 text-center text-xs text-on-surface-variant">
-        <p>© 2026 AvidTune • Free & Open Source on <a href="https://github.com/cgens67/avidtune" target="_blank" class="text-accent-blue font-semibold hover:underline">GitHub</a></p>
+    <footer class="mt-auto rounded-t-[32px] border-t border-md-outline-variant/50 bg-md-surface-container-low py-6 px-6 text-center text-xs text-md-on-surface-variant">
+        <p>© 2026 AvidTune • Free &amp; Open Source on <a href="https://github.com/cgens67/avidtune" target="_blank" class="text-md-primary font-bold hover:underline">GitHub</a></p>
     </footer>
 
     <!-- Interactive Script -->
@@ -334,11 +626,91 @@
 
             themeToggleBtn.addEventListener('click', () => {
                 const isCurrentlyDark = htmlElement.classList.contains('dark');
-                applyTheme(!isCurrentlyDark);
+                themeIcon.style.transform = 'rotate(180deg) scale(0.8)';
+                setTimeout(() => {
+                    applyTheme(!isCurrentlyDark);
+                    themeIcon.style.transform = 'rotate(0deg) scale(1)';
+                }, 130);
             });
 
-            // --- 2. Extract songId and timestamp from current URL ---
-            // Format: /<songId>/<optionalTimestamp> or ?v=<songId>&t=<optionalTimestamp>
+            // --- 2. Automatic Dynamic Color Cycling Every 2 Minutes ---
+            const dynamicSeeds = ['teal', 'cobalt', 'violet', 'coral'];
+            let seedIndex = 0;
+
+            function setDynamicSeed(seed, smoothMorph = false) {
+                if (smoothMorph) htmlElement.classList.add('m3-palette-morphing');
+                if (seed === 'teal') {
+                    htmlElement.removeAttribute('data-seed');
+                } else {
+                    htmlElement.setAttribute('data-seed', seed);
+                }
+                if (smoothMorph) {
+                    setTimeout(() => htmlElement.classList.remove('m3-palette-morphing'), 2900);
+                }
+            }
+
+            setDynamicSeed(dynamicSeeds[0], false);
+            setInterval(() => {
+                seedIndex = (seedIndex + 1) % dynamicSeeds.length;
+                setDynamicSeed(dynamicSeeds[seedIndex], true);
+            }, 120000);
+
+            // --- 3. Floating Navbar Scroll State ---
+            const navbar = document.getElementById('top-navbar');
+            const updateNavbar = () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('is-scrolled');
+                } else {
+                    navbar.classList.remove('is-scrolled');
+                }
+            };
+            window.addEventListener('scroll', updateNavbar, { passive: true });
+            updateNavbar();
+
+            // --- 4. Fetch Latest APK Download Link from GitHub Releases ---
+            fetch('https://api.github.com/repos/cgens67/avidtune/releases/latest')
+                .then(res => res.json())
+                .then(release => {
+                    if (release.assets && release.assets.length > 0) {
+                        const universalApk = release.assets.find(a =>
+                            a.name === 'app-universal-release.apk' ||
+                            (a.name.includes('universal') && a.name.endsWith('.apk'))
+                        ) || release.assets.find(a => a.name.endsWith('.apk'));
+
+                        if (universalApk) {
+                            const apkUrl = universalApk.browser_download_url;
+                            document.getElementById('btn-download-apk').href = apkUrl;
+                            document.getElementById('nav-download-btn').href = apkUrl;
+                            if (release.tag_name) {
+                                document.getElementById('btn-download-text').textContent = `Download APK (${release.tag_name})`;
+                            }
+                        }
+                    }
+                })
+                .catch(() => {});
+
+            // --- 5. Copy Link Button with Expressive Confirmation ---
+            const copyBtn = document.getElementById('btn-copy');
+            const copyBtnText = document.getElementById('copy-btn-text');
+            const copyBtnIcon = document.getElementById('copy-btn-icon');
+
+            copyBtn.addEventListener('click', () => {
+                const shareUrl = window.location.href;
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    copyBtnText.textContent = "Link Copied to Clipboard!";
+                    copyBtnIcon.textContent = "check";
+                    copyBtn.classList.remove('bg-md-secondary-container', 'text-md-on-secondary-container');
+                    copyBtn.classList.add('bg-md-primary-container', 'text-md-on-primary-container');
+                    setTimeout(() => {
+                        copyBtnText.textContent = "Share Track Link";
+                        copyBtnIcon.textContent = "share";
+                        copyBtn.classList.remove('bg-md-primary-container', 'text-md-on-primary-container');
+                        copyBtn.classList.add('bg-md-secondary-container', 'text-md-on-secondary-container');
+                    }, 2500);
+                });
+            });
+
+            // --- 6. Extract songId and timestamp from current URL ---
             const pathSegments = window.location.pathname.split('/').filter(p => p.length > 0 && p !== 'listen' && p !== 'listen.html');
             const urlParams = new URLSearchParams(window.location.search);
 
@@ -349,7 +721,7 @@
                 if (!val) return 0;
                 val = val.toString().trim().toLowerCase();
                 if (/^\d+$/.test(val)) return parseInt(val, 10);
-                
+
                 let total = 0;
                 const m = val.match(/(\d+)m/);
                 const s = val.match(/(\d+)s/);
@@ -366,22 +738,16 @@
                 return `${m}:${s < 10 ? '0' : ''}${s}`;
             }
 
-            // Default fallback if no song ID is provided
             if (!songId) {
                 document.getElementById('track-title').textContent = "No Track Specified";
                 document.getElementById('track-artist').textContent = "Open AvidTune or choose a valid link";
                 return;
             }
 
-            // --- 3. Construct Deep-Links and URLs ---
-            // Direct app intent for Android
+            // --- 7. Construct Deep-Links and URLs ---
             const androidIntent = `intent://avidtune.vercel.app/${songId}/${timestampSeconds}#Intent;scheme=https;package=com.cgens67.avidtune;end`;
-            const customSchemeUrl = `avidtune://play?v=${songId}&t=${timestampSeconds}`;
-            
-            // YouTube Music Web Fallback
             const ytmUrl = `https://music.youtube.com/watch?v=${songId}${timestampSeconds > 0 ? '&t=' + timestampSeconds : ''}`;
 
-            // Wire up both the button and the artwork container to open in AvidTune
             document.getElementById('btn-open-app').href = androidIntent;
             const artworkLink = document.getElementById('artwork-link');
             if (artworkLink) {
@@ -389,7 +755,6 @@
             }
             document.getElementById('btn-ytm').href = ytmUrl;
 
-            // Timestamp visual badge
             if (timestampSeconds > 0) {
                 const container = document.getElementById('timestamp-container');
                 const text = document.getElementById('timestamp-text');
@@ -398,16 +763,15 @@
                 container.classList.add('flex');
             }
 
-            // --- 4. Auto-Redirect if user is on Android ---
+            // --- 8. Auto-Redirect if user is on Android ---
             const isAndroid = /Android/i.test(navigator.userAgent);
             if (isAndroid) {
-                // Try to trigger the intent seamlessly
                 setTimeout(() => {
                     window.location.href = androidIntent;
                 }, 200);
             }
 
-            // --- 5. Fetch High-Quality Metadata & Artwork from YouTube oEmbed ---
+            // --- 9. Fetch High-Quality Metadata & Artwork from YouTube oEmbed ---
             const oEmbedUrl = `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${songId}&format=json`;
             const highResThumb = `https://i.ytimg.com/vi/${songId}/maxresdefault.jpg`;
             const fallbackThumb = `https://i.ytimg.com/vi/${songId}/hqdefault.jpg`;
@@ -425,7 +789,6 @@
                     const rawTitle = data.title || "Shared Track";
                     const author = data.author_name || "YouTube Music";
 
-                    // Update UI text
                     document.getElementById('track-title').textContent = rawTitle;
                     document.getElementById('track-artist').textContent = author;
                     document.getElementById('page-title').textContent = `${rawTitle} — AvidTune`;
@@ -434,44 +797,6 @@
                     document.getElementById('track-title').textContent = `Track ID: ${songId}`;
                     document.getElementById('track-artist').textContent = "Listen on AvidTune";
                 });
-
-            // --- 6. Fetch Latest APK Download Link from GitHub Releases ---
-            fetch('https://api.github.com/repos/cgens67/avidtune/releases/latest')
-                .then(res => res.json())
-                .then(release => {
-                    if (release.assets && release.assets.length > 0) {
-                        const universalApk = release.assets.find(a => 
-                            a.name === 'app-universal-release.apk' || 
-                            (a.name.includes('universal') && a.name.endsWith('.apk'))
-                        ) || release.assets.find(a => a.name.endsWith('.apk'));
-
-                        if (universalApk) {
-                            const apkUrl = universalApk.browser_download_url;
-                            document.getElementById('btn-download-apk').href = apkUrl;
-                            document.getElementById('nav-download-btn').href = apkUrl;
-                            if (release.tag_name) {
-                                document.getElementById('btn-download-text').textContent = `Download APK (${release.tag_name})`;
-                            }
-                        }
-                    }
-                })
-                .catch(() => {});
-
-            // --- 7. Copy Link Button with Toast Feedback ---
-            const copyBtn = document.getElementById('btn-copy');
-            const copyBtnText = document.getElementById('copy-btn-text');
-
-            copyBtn.addEventListener('click', () => {
-                const shareUrl = window.location.href;
-                navigator.clipboard.writeText(shareUrl).then(() => {
-                    copyBtnText.textContent = "Link Copied to Clipboard!";
-                    copyBtn.classList.add('text-accent-blue', 'border-accent-blue');
-                    setTimeout(() => {
-                        copyBtnText.textContent = "Share Track Link";
-                        copyBtn.classList.remove('text-accent-blue', 'border-accent-blue');
-                    }, 2500);
-                });
-            });
         });
     </script>
 </body>
