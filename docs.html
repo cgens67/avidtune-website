@@ -283,7 +283,6 @@
                         border-color 2.8s ease !important;
         }
 
-        /* 3-Column Scroll Shell */
         html, body {
             height: 100vh;
             overflow: hidden;
@@ -318,7 +317,6 @@
         h2[id], h3[id], h4[id] { scroll-margin-top: 24px; }
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24; }
 
-        /* Floating Pill Navbar */
         .m3-floating-nav {
             background-color: var(--md-sys-color-surface-container-high);
             border: 1px solid var(--md-sys-color-outline-variant);
@@ -375,7 +373,6 @@
             transform: scale(0.92);
         }
 
-        /* Custom Scrollbars */
         .custom-scroll {
             overflow-y: auto;
             scroll-behavior: smooth;
@@ -385,7 +382,6 @@
         .custom-scroll::-webkit-scrollbar-thumb { background: var(--md-sys-color-outline-variant); border-radius: 10px; }
         .custom-scroll::-webkit-scrollbar-thumb:hover { background: var(--md-sys-color-outline); }
 
-        /* Collapsible Sidebar Groups */
         .sidebar-group.collapsed ul {
             max-height: 0 !important;
             opacity: 0;
@@ -403,7 +399,6 @@
         }
         .chevron { transition: transform 280ms var(--md-spring-gentle); }
 
-        /* Active Sidebar & TOC Pill */
         .nav-link-sidebar, .toc-link {
             border-radius: 16px;
             transition: background-color 180ms var(--md-effects-ease), color 180ms var(--md-effects-ease);
@@ -414,7 +409,6 @@
             font-weight: 700;
         }
 
-        /* Mobile Expressive Drawer */
         .mobile-drawer-backdrop {
             position: fixed;
             inset: 0;
@@ -446,7 +440,6 @@
         }
         .mobile-drawer.open { transform: translateX(0); }
 
-        /* Animations */
         @keyframes m3-enter-up {
             0% { opacity: 0; transform: translateY(18px); }
             100% { opacity: 1; transform: translateY(0); }
@@ -494,7 +487,6 @@
             </div>
 
             <div class="flex items-center gap-2">
-                <!-- Search Trigger Pill -->
                 <button id="search-trigger" class="hidden lg:flex items-center bg-md-surface-container border border-md-outline-variant/60 rounded-full pl-3.5 pr-2.5 py-1.5 w-60 hover:bg-md-secondary-container/60 transition-colors text-left">
                     <span class="material-symbols-outlined text-[18px] text-md-on-surface-variant mr-2">search</span>
                     <span class="text-xs text-md-on-surface-variant flex-1 flex justify-between items-center font-medium">
@@ -511,7 +503,7 @@
                     <span id="theme-icon" class="material-symbols-outlined text-[20px]">dark_mode</span>
                 </button>
 
-                <a href="https://github.com/cgens67/AvidTune" target="_blank" class="m3-btn hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-md-primary text-md-on-primary text-xs font-bold shadow-sm">
+                <a href="https://github.com/cgens67/AvidTune" target="_blank" rel="noopener noreferrer" class="m3-btn hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-md-primary text-md-on-primary text-xs font-bold shadow-sm">
                     <span class="material-symbols-outlined text-[17px]">code</span>
                     <span>GitHub</span>
                 </a>
@@ -559,7 +551,7 @@
             <a href="/" class="flex items-center gap-3 text-md-on-surface-variant hover:bg-md-secondary-container hover:text-md-on-secondary-container py-2.5 px-3 rounded-2xl transition-colors">
                 <span class="material-symbols-outlined text-[18px]">home</span> Back to Home
             </a>
-            <a href="https://github.com/cgens67/AvidTune" target="_blank" class="flex items-center gap-3 text-md-on-surface-variant hover:bg-md-secondary-container hover:text-md-on-secondary-container py-2.5 px-3 rounded-2xl transition-colors">
+            <a href="https://github.com/cgens67/AvidTune" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-md-on-surface-variant hover:bg-md-secondary-container hover:text-md-on-secondary-container py-2.5 px-3 rounded-2xl transition-colors">
                 <span class="material-symbols-outlined text-[18px]">code</span> GitHub Repo
             </a>
         </div>
@@ -739,10 +731,10 @@
                         <a href="/" class="m3-btn inline-flex items-center gap-2 bg-md-primary text-md-on-primary px-5 py-3 text-sm font-bold shadow-md">
                             <span class="material-symbols-outlined text-[19px]">public</span> Main Website
                         </a>
-                        <a href="https://github.com/cgens67/AvidTune" target="_blank" class="m3-btn inline-flex items-center gap-2 bg-md-secondary-container text-md-on-secondary-container px-5 py-3 text-sm font-bold">
+                        <a href="https://github.com/cgens67/AvidTune" target="_blank" rel="noopener noreferrer" class="m3-btn inline-flex items-center gap-2 bg-md-secondary-container text-md-on-secondary-container px-5 py-3 text-sm font-bold">
                             <span class="material-symbols-outlined text-[19px]">code</span> GitHub Repo
                         </a>
-                        <a href="https://t.me/avidtuneupdates" target="_blank" class="m3-btn inline-flex items-center gap-2 bg-md-surface-container-highest text-md-on-surface px-5 py-3 text-sm font-bold">
+                        <a href="https://t.me/avidtuneupdates" target="_blank" rel="noopener noreferrer" class="m3-btn inline-flex items-center gap-2 bg-md-surface-container-highest text-md-on-surface px-5 py-3 text-sm font-bold">
                             <span class="material-symbols-outlined text-[19px]">campaign</span> Telegram Updates
                         </a>
                     </div>
@@ -772,7 +764,6 @@
                     <h3 id="features">Features Overview</h3>
                     <p>AvidTune brings desktop-grade control and expressive Android aesthetics together across four core pillars:</p>
 
-                    <!-- M3 Expressive Bento Grid inside Docs -->
                     <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
                         <div class="rounded-[24px] bg-md-surface-container-low border border-md-outline-variant/50 p-6">
                             <div class="flex items-center gap-2.5 mb-3">
@@ -859,14 +850,14 @@
                     <p>Because AvidTune is an independent third-party YouTube Music client, it is distributed via signed APKs on GitHub rather than the Google Play Store.</p>
 
                     <div class="not-prose my-5">
-                        <a id="docs-dl-btn" href="https://github.com/cgens67/AvidTune/releases/latest" target="_blank" class="m3-btn inline-flex items-center gap-2 bg-md-primary text-md-on-primary px-6 py-3.5 text-sm font-bold shadow-md">
+                        <a id="docs-dl-btn" href="https://github.com/cgens67/AvidTune/releases/latest" target="_blank" rel="noopener noreferrer" class="m3-btn inline-flex items-center gap-2 bg-md-primary text-md-on-primary px-6 py-3.5 text-sm font-bold shadow-md">
                             <span class="material-symbols-outlined text-[20px]">download</span>
                             <span>Download Latest APK</span>
                         </a>
                     </div>
 
                     <ol>
-                        <li>Grab the latest signed <code>.apk</code> from the <a href="https://github.com/cgens67/AvidTune/releases" target="_blank">Releases</a> page or the <a href="https://avidtune.vercel.app/">official website</a> (usually <code>app-universal-release.apk</code>).</li>
+                        <li>Grab the latest signed <code>.apk</code> from the <a href="https://github.com/cgens67/AvidTune/releases" target="_blank" rel="noopener noreferrer">Releases</a> page or the <a href="https://avidtune.vercel.app/">official website</a> (usually <code>app-universal-release.apk</code>).</li>
                         <li>Open the downloaded APK on your device. Sideloading requires enabling <strong>"Install unknown apps"</strong> for whichever browser or file manager app you download it with.</li>
                         <li>Tap <strong>Install</strong> and launch AvidTune once complete.</li>
                     </ol>
@@ -876,7 +867,7 @@
                         <div>
                             <strong class="text-md-on-surface block mb-1 text-base font-bold">Download Verification</strong>
                             <p class="text-md-on-surface-variant m-0 leading-relaxed text-sm">
-                                Always download AvidTune exclusively from the official website (<a href="https://avidtune.vercel.app" class="text-md-primary underline font-semibold">avidtune.vercel.app</a>) or the official <a href="https://github.com/cgens67/AvidTune/releases" target="_blank" class="text-md-primary underline font-semibold">GitHub Releases</a> repository.
+                                Always download AvidTune exclusively from the official website (<a href="https://avidtune.vercel.app" class="text-md-primary underline font-semibold">avidtune.vercel.app</a>) or the official <a href="https://github.com/cgens67/AvidTune/releases" target="_blank" rel="noopener noreferrer" class="text-md-primary underline font-semibold">GitHub Releases</a> repository.
                             </p>
                         </div>
                     </div>
@@ -890,7 +881,7 @@
                     </ul>
 
                     <h3 id="updating">Updating AvidTune</h3>
-                    <p>AvidTune includes an in-app update prompt inside <strong>Settings</strong> whenever a newer release is published. You can also follow <a href="https://t.me/avidtuneupdates" target="_blank">Telegram Updates</a> or <a href="https://github.com/cgens67/AvidTune/releases" target="_blank">GitHub Releases</a> for stable and pre-release builds.</p>
+                    <p>AvidTune includes an in-app update prompt inside <strong>Settings</strong> whenever a newer release is published. You can also follow <a href="https://t.me/avidtuneupdates" target="_blank" rel="noopener noreferrer">Telegram Updates</a> or <a href="https://github.com/cgens67/AvidTune/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> for stable and pre-release builds.</p>
 
                     <hr class="my-10 border-md-outline-variant/60">
 
@@ -968,9 +959,9 @@
                     </ul>
 
                     <h3 id="contributing">How to Contribute</h3>
-                    <p>We welcome contributions to AvidTune. Please review our <a href="https://github.com/cgens67/AvidTune/blob/main/CONTRIBUTING.md" target="_blank">Contributing Guide</a> and <a href="https://github.com/cgens67/AvidTune/blob/main/CODE_OF_CONDUCT.md" target="_blank">Code of Conduct</a> before submitting a Pull Request:</p>
+                    <p>We welcome contributions to AvidTune. Please review our <a href="https://github.com/cgens67/AvidTune/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing Guide</a> and <a href="https://github.com/cgens67/AvidTune/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a> before submitting a Pull Request:</p>
                     <ol>
-                        <li><strong>Fork the Repository:</strong> Fork <a href="https://github.com/cgens67/AvidTune" target="_blank">cgens67/AvidTune</a> to your GitHub account.</li>
+                        <li><strong>Fork the Repository:</strong> Fork <a href="https://github.com/cgens67/AvidTune" target="_blank" rel="noopener noreferrer">cgens67/AvidTune</a> to your GitHub account.</li>
                         <li><strong>Create a Branch:</strong> Use a clear branch name (e.g., <code>feature/new-player-layout</code> or <code>fix/export-metadata</code>).</li>
                         <li><strong>Develop &amp; Test:</strong> Verify your changes on an Android 8.0+ emulator or physical device.</li>
                         <li><strong>Submit a Pull Request:</strong> Open a PR describing what changed, why it's needed, and how it was tested.</li>
@@ -979,10 +970,10 @@
                     <h3 id="community-links">Community &amp; Updates</h3>
                     <p>AvidTune includes full translations for English, Chinese (Simplified &amp; Traditional), Spanish, French, German, Japanese, Korean, Malay, Indonesian, and more. Connect with the community:</p>
                     <ul>
-                        <li><strong>Contributing Guide:</strong> <a href="https://github.com/cgens67/AvidTune/blob/main/CONTRIBUTING.md" target="_blank">CONTRIBUTING.md</a></li>
-                        <li><strong>Code of Conduct:</strong> <a href="https://github.com/cgens67/AvidTune/blob/main/CODE_OF_CONDUCT.md" target="_blank">CODE_OF_CONDUCT.md</a></li>
-                        <li><strong>Telegram Updates:</strong> <a href="https://t.me/avidtuneupdates" target="_blank">t.me/avidtuneupdates</a></li>
-                        <li><strong>Contributors:</strong> <a href="https://github.com/cgens67/AvidTune/graphs/contributors" target="_blank">Thanks to all contributors on GitHub</a></li>
+                        <li><strong>Contributing Guide:</strong> <a href="https://github.com/cgens67/AvidTune/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a></li>
+                        <li><strong>Code of Conduct:</strong> <a href="https://github.com/cgens67/AvidTune/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">CODE_OF_CONDUCT.md</a></li>
+                        <li><strong>Telegram Updates:</strong> <a href="https://t.me/avidtuneupdates" target="_blank" rel="noopener noreferrer">t.me/avidtuneupdates</a></li>
+                        <li><strong>Contributors:</strong> <a href="https://github.com/cgens67/AvidTune/graphs/contributors" target="_blank" rel="noopener noreferrer">Thanks to all contributors on GitHub</a></li>
                     </ul>
 
                     <hr class="my-10 border-md-outline-variant/60">
@@ -1014,7 +1005,7 @@
                         <li><strong>No Media Hosting:</strong> AvidTune does not host, upload, or store copyrighted music files. It operates strictly as an interface to scan local device storage or stream media directly from public or user-authenticated APIs.</li>
                         <li><strong>Fair Use &amp; API Usage:</strong> This software is created for personal research, educational, and fair-use purposes. The user is responsible for ensuring their usage aligns with local copyright laws and applicable Terms of Service.</li>
                         <li><strong>No Ad-Blocking Guarantee:</strong> While AvidTune focuses on providing a clean listening environment, it does not guarantee permanent bypasses or modifications to commercial third-party platform conditions.</li>
-                        <li><strong>Copyleft &amp; GNU GPLv3 License:</strong> AvidTune is free software under the <a href="https://github.com/cgens67/AvidTune/blob/main/LICENSE" target="_blank">GNU General Public License v3.0 (GPLv3)</a>. The license does not let anyone forbid others from selling or redistributing copies, but any distribution must come with the Corresponding Source under the same license.</li>
+                        <li><strong>Copyleft &amp; GNU GPLv3 License:</strong> AvidTune is free software under the <a href="https://github.com/cgens67/AvidTune/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU General Public License v3.0 (GPLv3)</a>. The license does not let anyone forbid others from selling or redistributing copies, but any distribution must come with the Corresponding Source under the same license.</li>
                     </ul>
 
                     <div class="not-prose mt-10 rounded-[28px] bg-md-secondary-container text-md-on-secondary-container p-6 md:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-md-outline-variant/30">
@@ -1024,7 +1015,7 @@
                                 Open an issue on GitHub with your Android version, app version, and debug/error logs if available.
                             </p>
                         </div>
-                        <a href="https://github.com/cgens67/AvidTune/issues" target="_blank" class="m3-btn shrink-0 inline-flex items-center gap-2 bg-md-primary text-md-on-primary px-5 py-3 text-sm font-bold shadow-md">
+                        <a href="https://github.com/cgens67/AvidTune/issues" target="_blank" rel="noopener noreferrer" class="m3-btn shrink-0 inline-flex items-center gap-2 bg-md-primary text-md-on-primary px-5 py-3 text-sm font-bold shadow-md">
                             <span class="material-symbols-outlined text-[18px]">bug_report</span>
                             <span>GitHub Issues</span>
                         </a>
@@ -1048,23 +1039,22 @@
                     <li><a href="#chapter-4" class="toc-link block px-3 py-1.5 hover:bg-md-surface-container-high hover:text-md-on-surface truncate">4. Troubleshooting &amp; Legal</a></li>
                 </ul>
 
-                <!-- Helpful Links Card -->
                 <div class="mt-8 rounded-[22px] bg-md-surface-container border border-md-outline-variant/50 p-4">
                     <div class="font-bold text-md-on-surface mb-3 text-[11px] uppercase tracking-widest">Helpful Links</div>
                     <div class="flex flex-col gap-2.5 text-sm font-semibold">
-                        <a href="https://github.com/cgens67/AvidTune/releases" target="_blank" class="flex items-center gap-2 text-md-primary hover:underline">
+                        <a href="https://github.com/cgens67/AvidTune/releases" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-md-primary hover:underline">
                             <span class="material-symbols-outlined text-[16px]">system_update</span> Releases
                         </a>
-                        <a href="https://github.com/cgens67/AvidTune/issues" target="_blank" class="flex items-center gap-2 text-md-primary hover:underline">
+                        <a href="https://github.com/cgens67/AvidTune/issues" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-md-primary hover:underline">
                             <span class="material-symbols-outlined text-[16px]">bug_report</span> Report an Issue
                         </a>
-                        <a href="https://t.me/avidtuneupdates" target="_blank" class="flex items-center gap-2 text-md-primary hover:underline">
+                        <a href="https://t.me/avidtuneupdates" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-md-primary hover:underline">
                             <span class="material-symbols-outlined text-[16px]">campaign</span> Telegram Updates
                         </a>
-                        <a href="https://github.com/cgens67/AvidTune/blob/main/CONTRIBUTING.md" target="_blank" class="flex items-center gap-2 text-md-primary hover:underline">
+                        <a href="https://github.com/cgens67/AvidTune/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-md-primary hover:underline">
                             <span class="material-symbols-outlined text-[16px]">call_split</span> Contributing Guide
                         </a>
-                        <a href="https://github.com/sponsors/cgens67" target="_blank" class="flex items-center gap-2 text-pink-500 hover:underline">
+                        <a href="https://github.com/sponsors/cgens67" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-pink-500 hover:underline">
                             <span class="material-symbols-outlined text-[16px]">favorite</span> Sponsor
                         </a>
                     </div>
@@ -1079,6 +1069,8 @@
          ========================================================= -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+
+            const RELEASES_LATEST_URL = 'https://github.com/cgens67/AvidTune/releases/latest';
 
             // --- 1. Theme Management ---
             const themeToggleBtn = document.getElementById('theme-toggle');
@@ -1179,37 +1171,55 @@
             }
             requestAnimationFrame(stepVersionLoader);
 
-            // --- 4. Fetch Latest Stable Release Version & APK ---
-            fetch('https://api.github.com/repos/cgens67/avidtune/releases')
-                .then(res => res.json())
-                .then(releases => {
-                    versionLoaderActive = false;
-                    if (versionLoaderSvg) versionLoaderSvg.classList.add('hidden');
-                    const versionText = document.getElementById('docs-version-text');
-
-                    if (Array.isArray(releases) && releases.length > 0) {
-                        const latestStable = releases.find(r => !r.prerelease) || releases[0];
-                        if (versionText && latestStable.tag_name) {
-                            const cleanVersion = latestStable.tag_name.replace(/^v/i, '');
-                            versionText.textContent = `Version ${cleanVersion}`;
+            // --- 4. Reliable Release Fetch (/api/github -> direct API fallback -> 403 safe link) ---
+            async function loadReleasesReliable() {
+                try {
+                    const proxyRes = await fetch('/api/github');
+                    if (proxyRes.ok) {
+                        const data = await proxyRes.json();
+                        if (data && Array.isArray(data.releases) && data.releases.length > 0) {
+                            return data.releases;
                         }
+                    }
+                } catch (_) {}
 
-                        let apkUrl = latestStable.html_url;
-                        if (latestStable.assets && latestStable.assets.length > 0) {
-                            const universal = latestStable.assets.find(a => a.name === 'app-universal-release.apk' || (a.name.includes('universal') && a.name.endsWith('.apk'))) || latestStable.assets.find(a => a.name.endsWith('.apk'));
-                            if (universal) apkUrl = universal.browser_download_url;
-                        }
-                        const dlBtn = document.getElementById('docs-dl-btn');
-                        if (dlBtn) dlBtn.href = apkUrl;
+                try {
+                    const directRes = await fetch('https://api.github.com/repos/cgens67/avidtune/releases?per_page=10');
+                    if (directRes.ok) {
+                        const list = await directRes.json();
+                        if (Array.isArray(list)) return list;
+                    }
+                } catch (_) {}
+
+                return [];
+            }
+
+            loadReleasesReliable().then(releases => {
+                versionLoaderActive = false;
+                if (versionLoaderSvg) versionLoaderSvg.classList.add('hidden');
+                const versionText = document.getElementById('docs-version-text');
+                const dlBtn = document.getElementById('docs-dl-btn');
+
+                if (Array.isArray(releases) && releases.length > 0) {
+                    const latestStable = releases.find(r => !r.prerelease) || releases[0];
+                    if (versionText && latestStable.tag_name) {
+                        const cleanVersion = latestStable.tag_name.replace(/^v/i, '');
+                        versionText.textContent = `Version ${cleanVersion}`;
                     } else if (versionText) {
                         versionText.textContent = 'Latest Release';
                     }
-                }).catch(() => {
-                    versionLoaderActive = false;
-                    if (versionLoaderSvg) versionLoaderSvg.classList.add('hidden');
-                    const versionText = document.getElementById('docs-version-text');
+
+                    let apkUrl = latestStable.html_url || RELEASES_LATEST_URL;
+                    if (Array.isArray(latestStable.assets) && latestStable.assets.length > 0) {
+                        const universal = latestStable.assets.find(a => a.name === 'app-universal-release.apk' || (a.name.includes('universal') && a.name.endsWith('.apk'))) || latestStable.assets.find(a => a.name.endsWith('.apk'));
+                        if (universal) apkUrl = universal.browser_download_url;
+                    }
+                    if (dlBtn) dlBtn.href = apkUrl;
+                } else {
                     if (versionText) versionText.textContent = 'Latest Release';
-                });
+                    if (dlBtn) dlBtn.href = RELEASES_LATEST_URL;
+                }
+            });
 
             // --- 5. Search Functionality ---
             const searchTrigger = document.getElementById('search-trigger');

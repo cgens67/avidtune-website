@@ -452,7 +452,7 @@
                 <div class="hidden md:flex items-center gap-1 bg-md-surface-container/90 p-1 rounded-full border border-md-outline-variant/50">
                     <a href="/" class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant">Home</a>
                     <a href="/docs/" class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant">Docs</a>
-                    <a href="https://github.com/cgens67/avidtune" target="_blank" class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant flex items-center gap-1">
+                    <a href="https://github.com/cgens67/AvidTune" target="_blank" rel="noopener noreferrer" class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant flex items-center gap-1">
                         GitHub <span class="material-symbols-outlined text-[15px] opacity-70">arrow_outward</span>
                     </a>
                 </div>
@@ -462,7 +462,7 @@
                 <button id="theme-toggle" class="m3-icon-btn w-10 h-10 flex items-center justify-center bg-md-surface-container-high text-md-on-surface hover:bg-md-secondary-container hover:text-md-on-secondary-container border border-md-outline-variant/40" aria-label="Toggle Light/Dark Theme">
                     <span id="theme-icon" class="material-symbols-outlined text-[20px]">dark_mode</span>
                 </button>
-                <a id="nav-download-btn" href="https://github.com/cgens67/avidtune/releases/latest" target="_blank" class="m3-btn flex items-center gap-1.5 bg-md-primary text-md-on-primary px-5 py-2.5 text-sm font-bold shadow-md">
+                <a id="nav-download-btn" href="https://github.com/cgens67/AvidTune/releases/latest" target="_blank" rel="noopener noreferrer" class="m3-btn flex items-center gap-1.5 bg-md-primary text-md-on-primary px-5 py-2.5 text-sm font-bold shadow-md">
                     <span class="material-symbols-outlined text-[18px]">download</span>
                     <span>Get App</span>
                 </a>
@@ -481,11 +481,10 @@
 
             <div class="relative z-10 w-full rounded-[32px] border border-md-outline-variant/50 bg-md-surface-container-low p-6 md:p-8 shadow-xl">
 
-                <!-- Album Artwork Container (Uses M3 Expressive Morphing LoadingIndicator instead of playerscreen.jpg) -->
+                <!-- Album Artwork Container -->
                 <a id="artwork-link" href="#" class="block relative w-full aspect-square rounded-[24px] overflow-hidden bg-md-surface-container-highest border border-md-outline-variant/40 shadow-lg mb-6 group cursor-pointer active:scale-[0.985] transition-transform duration-200">
 
-                    <!-- Real Album Art (hidden until verified loaded) -->
-                    <img id="track-artwork" alt="Track Cover" class="w-full h-full object-cover opacity-0 transition-all duration-500 group-hover:scale-[1.03]">
+                    <img id="track-artwork" alt="Track Cover" class="w-full h-full object-cover opacity-0 scale-[0.97] transition-all duration-500 group-hover:scale-[1.03]">
 
                     <!-- Material Design 3 Expressive Morphing Shape LoadingIndicator -->
                     <div id="artwork-loader" class="absolute inset-0 flex flex-col items-center justify-center gap-4 transition-opacity duration-300">
@@ -497,7 +496,7 @@
                         <span class="text-xs font-semibold tracking-wide text-md-on-surface-variant">Fetching artwork…</span>
                     </div>
 
-                    <!-- Clean Empty-State Icon (only shown if no songId in URL) -->
+                    <!-- Clean Empty-State Icon -->
                     <div id="artwork-empty" class="absolute inset-0 hidden flex-col items-center justify-center gap-3 text-md-on-surface-variant">
                         <div class="w-20 h-20 rounded-[24px] bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center">
                             <span class="material-symbols-outlined text-[40px]">music_note</span>
@@ -526,7 +525,6 @@
                         <span>Shared on AvidTune</span>
                     </div>
 
-                    <!-- Loading Skeletons while fetching metadata -->
                     <div id="metadata-skeleton" class="flex flex-col items-center gap-2.5 my-1">
                         <div class="h-7 w-3/4 rounded-full bg-md-surface-container-highest animate-pulse"></div>
                         <div class="h-4 w-1/2 rounded-full bg-md-surface-container-highest animate-pulse"></div>
@@ -543,7 +541,7 @@
                         <span>Open in AvidTune</span>
                     </a>
 
-                    <a id="btn-ytm" href="#" target="_blank" class="m3-btn w-full flex items-center justify-center gap-2.5 py-3.5 px-6 bg-[#C62828] dark:bg-[#E53935] text-white font-bold text-sm md:text-base shadow-md">
+                    <a id="btn-ytm" href="#" target="_blank" rel="noopener noreferrer" class="m3-btn w-full flex items-center justify-center gap-2.5 py-3.5 px-6 bg-[#C62828] dark:bg-[#E53935] text-white font-bold text-sm md:text-base shadow-md">
                         <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
                         <span>Listen in YouTube Music</span>
                     </a>
@@ -565,11 +563,11 @@
             <div class="flex-1 text-center sm:text-left">
                 <h2 class="text-base font-bold text-md-on-surface mb-1">Don't have AvidTune yet?</h2>
                 <p class="text-xs text-md-on-surface-variant leading-relaxed">
-                    Install AvidTune for Android to enjoy ad-free music, synchronized live lyrics, and offline playback.
+                    Install AvidTune for Android 8.0+ to enjoy ad-free music, synchronized live lyrics, and offline playback.
                 </p>
             </div>
 
-            <a id="btn-download-apk" href="https://github.com/cgens67/avidtune/releases/latest" target="_blank" class="m3-btn shrink-0 flex items-center justify-center gap-2 bg-md-primary text-md-on-primary px-5 py-3 text-xs font-bold shadow-md w-full sm:w-auto">
+            <a id="btn-download-apk" href="https://github.com/cgens67/AvidTune/releases/latest" target="_blank" rel="noopener noreferrer" class="m3-btn shrink-0 flex items-center justify-center gap-2 bg-md-primary text-md-on-primary px-5 py-3 text-xs font-bold shadow-md w-full sm:w-auto">
                 <span class="material-symbols-outlined text-[18px]">download</span>
                 <span id="btn-download-text">Download APK</span>
             </a>
@@ -607,12 +605,14 @@
 
     <!-- Footer -->
     <footer class="mt-auto rounded-t-[32px] border-t border-md-outline-variant/50 bg-md-surface-container-low py-6 px-6 text-center text-xs text-md-on-surface-variant">
-        <p>© 2026 AvidTune • Free &amp; Open Source on <a href="https://github.com/cgens67/avidtune" target="_blank" class="text-md-primary font-bold hover:underline">GitHub</a></p>
+        <p>© 2026 AvidTune • Free &amp; Open Source on <a href="https://github.com/cgens67/AvidTune" target="_blank" rel="noopener noreferrer" class="text-md-primary font-bold hover:underline">GitHub</a></p>
     </footer>
 
     <!-- Interactive Script -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+
+            const RELEASES_LATEST_URL = 'https://github.com/cgens67/AvidTune/releases/latest';
 
             // --- 1. Theme Management ---
             const themeToggleBtn = document.getElementById('theme-toggle');
@@ -669,27 +669,21 @@
             // --- 3. Floating Navbar Scroll State ---
             const navbar = document.getElementById('top-navbar');
             const updateNavbar = () => {
-                if (window.scrollY > 20) {
-                    navbar.classList.add('is-scrolled');
-                } else {
-                    navbar.classList.remove('is-scrolled');
-                }
+                navbar.classList.toggle('is-scrolled', window.scrollY > 20);
             };
             window.addEventListener('scroll', updateNavbar, { passive: true });
             updateNavbar();
 
             // --- 4. Material Design 3 Expressive Morphing Shape LoadingIndicator ---
-            const loaderSvg = document.getElementById('m3-expressive-loader-svg');
             const loaderPath = document.getElementById('m3-expressive-loader-path');
             let loaderActive = true;
 
-            // Polar radius functions matching AOSP M3 Expressive LoadingIndicator shapes
             const shapeFns = [
-                (theta) => 38 + 7 * Math.cos(4 * theta),                // 4-sided Cookie
-                (theta) => 36 + 9 * Math.abs(Math.cos(4 * theta)),      // Clover / Soft Burst
-                (theta) => 39 + 5.5 * Math.cos(7 * theta),              // 7-sided Cookie
-                (theta) => 37 + 10 * Math.cos(2 * theta),               // Pill / Oval
-                (theta) => 41                                            // Circle
+                (theta) => 38 + 7 * Math.cos(4 * theta),
+                (theta) => 36 + 9 * Math.abs(Math.cos(4 * theta)),
+                (theta) => 39 + 5.5 * Math.cos(7 * theta),
+                (theta) => 37 + 10 * Math.cos(2 * theta),
+                (theta) => 41
             ];
 
             function springOut(t) {
@@ -720,20 +714,19 @@
 
             let loaderStart = null;
             function animateM3Loader(ts) {
-                if (!loaderActive) return;
+                if (!loaderActive || !loaderPath) return;
                 if (!loaderStart) loaderStart = ts;
                 const elapsed = ts - loaderStart;
-                const stepDur = 650; // 650ms per morph step (AOSP spec)
+                const stepDur = 650;
                 const stepIdx = Math.floor(elapsed / stepDur);
                 const rawT = (elapsed % stepDur) / stepDur;
-                const morphT = Math.min(1.12, springOut(Math.min(1, rawT / 0.72)));
-                const clampedT = rawT < 0.72 ? morphT : 1;
+                const clampedT = rawT < 0.72 ? Math.min(1.12, springOut(Math.min(1, rawT / 0.72))) : 1;
 
                 const fnA = shapeFns[stepIdx % shapeFns.length];
                 const fnB = shapeFns[(stepIdx + 1) % shapeFns.length];
 
                 const numPts = 28;
-                const rot = (elapsed * 0.0014);
+                const rot = elapsed * 0.0014;
                 const pts = [];
                 for (let i = 0; i < numPts; i++) {
                     const theta = (i / numPts) * Math.PI * 2;
@@ -767,27 +760,46 @@
                 artistEl.classList.remove('hidden');
             }
 
-            // --- 5. Fetch Latest APK Download Link from GitHub Releases ---
-            fetch('https://api.github.com/repos/cgens67/avidtune/releases/latest')
-                .then(res => res.json())
-                .then(release => {
-                    if (release.assets && release.assets.length > 0) {
-                        const universalApk = release.assets.find(a =>
-                            a.name === 'app-universal-release.apk' ||
-                            (a.name.includes('universal') && a.name.endsWith('.apk'))
-                        ) || release.assets.find(a => a.name.endsWith('.apk'));
+            // --- 5. Reliable Latest APK Link Fetch (/api/github -> direct API fallback -> 403 safe link) ---
+            function resolveUniversalApk(rel) {
+                if (!rel || !Array.isArray(rel.assets) || rel.assets.length === 0) {
+                    return rel?.html_url || RELEASES_LATEST_URL;
+                }
+                const universal = rel.assets.find(a =>
+                    a.name === 'app-universal-release.apk' ||
+                    (a.name.includes('universal') && a.name.endsWith('.apk'))
+                ) || rel.assets.find(a => a.name.endsWith('.apk'));
+                return universal ? universal.browser_download_url : (rel.html_url || RELEASES_LATEST_URL);
+            }
 
-                        if (universalApk) {
-                            const apkUrl = universalApk.browser_download_url;
-                            document.getElementById('btn-download-apk').href = apkUrl;
-                            document.getElementById('nav-download-btn').href = apkUrl;
-                            if (release.tag_name) {
-                                document.getElementById('btn-download-text').textContent = `Download APK (${release.tag_name})`;
-                            }
+            async function loadLatestApk() {
+                try {
+                    const proxyRes = await fetch('/api/github');
+                    if (proxyRes.ok) {
+                        const data = await proxyRes.json();
+                        if (data && Array.isArray(data.releases) && data.releases.length > 0) {
+                            return data.releases.find(r => !r.prerelease) || data.releases[0];
                         }
                     }
-                })
-                .catch(() => {});
+                } catch (_) {}
+
+                try {
+                    const directRes = await fetch('https://api.github.com/repos/cgens67/avidtune/releases/latest');
+                    if (directRes.ok) {
+                        return await directRes.json();
+                    }
+                } catch (_) {}
+                return null;
+            }
+
+            loadLatestApk().then(release => {
+                const url = resolveUniversalApk(release);
+                document.getElementById('btn-download-apk').href = url;
+                document.getElementById('nav-download-btn').href = url;
+                if (release && release.tag_name) {
+                    document.getElementById('btn-download-text').textContent = `Download APK (${release.tag_name})`;
+                }
+            });
 
             // --- 6. Copy Link Button with Expressive Confirmation ---
             const copyBtn = document.getElementById('btn-copy');
@@ -894,14 +906,13 @@
             }
 
             artworkImg.onload = () => {
-                // YouTube returns a 120x90 placeholder image when maxresdefault doesn't exist
                 if (artworkImg.naturalWidth <= 120 && thumbIndex < thumbCandidates.length) {
                     tryNextThumb();
                     return;
                 }
                 hideArtworkLoader();
-                artworkImg.classList.remove('opacity-0');
-                artworkImg.classList.add('opacity-100');
+                artworkImg.classList.remove('opacity-0', 'scale-[0.97]');
+                artworkImg.classList.add('opacity-100', 'scale-100');
             };
             artworkImg.onerror = () => tryNextThumb();
             tryNextThumb();
