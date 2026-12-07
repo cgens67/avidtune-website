@@ -350,12 +350,26 @@
             transition: background-color 2.8s ease;
         }
         .hero-stage-blob--left {
+            background-color: var(--md-sys-color-primary-container);
+            opacity: 0.92;
             border-radius: 44% 56% 62% 38% / 46% 40% 60% 54%;
             animation: hero-blob-morph-a 14s ease-in-out infinite alternate;
         }
         .hero-stage-blob--right {
+            background-color: var(--md-sys-color-tertiary-container);
+            opacity: 0.92;
             border-radius: 58% 42% 39% 61% / 48% 58% 42% 52%;
             animation: hero-blob-morph-b 16s ease-in-out infinite alternate;
+        }
+        .hero-stage-blob--center {
+            background-color: var(--md-sys-color-primary);
+            opacity: 0.18;
+            border-radius: 50% 50% 45% 55% / 55% 45% 55% 45%;
+            animation: hero-blob-morph-a 18s ease-in-out infinite alternate-reverse;
+        }
+        html.dark .hero-stage-blob--left,
+        html.dark .hero-stage-blob--right {
+            opacity: 0.58;
         }
         @keyframes hero-blob-morph-a {
             0% {
@@ -970,10 +984,10 @@
         <section class="relative max-w-4xl mx-auto mt-10 px-4 sm:px-6 flex flex-col items-center justify-center reveal-up" style="animation-delay: 120ms;">
             <div class="relative isolate w-full max-w-[780px] flex items-center justify-center py-6">
                 <!-- Subtle Desktop-Only Morphing & Gently Moving Blobs Behind Cutout -->
-                <div class="hidden md:block hero-stage-blob hero-stage-blob--left absolute -left-14 top-4 w-72 h-72 bg-md-primary-container/90 dark:bg-md-primary/25 z-0" aria-hidden="true"></div>
-                <div class="hidden md:block hero-stage-blob hero-stage-blob--right absolute -right-12 bottom-4 w-64 h-64 bg-md-tertiary-container/90 dark:bg-md-tertiary/25 z-0" aria-hidden="true"></div>
+                <div class="hidden md:block hero-stage-blob hero-stage-blob--left absolute -left-16 -top-2 w-72 h-72 z-0" aria-hidden="true"></div>
+                <div class="hidden md:block hero-stage-blob hero-stage-blob--right absolute -right-14 -bottom-2 w-64 h-64 z-0" aria-hidden="true"></div>
                 <div class="hidden md:flex absolute inset-0 items-center justify-center pointer-events-none z-0" aria-hidden="true">
-                    <div class="hero-stage-blob hero-stage-blob--left w-80 h-80 bg-md-primary/15 blur-2xl"></div>
+                    <div class="hero-stage-blob hero-stage-blob--center w-96 h-96 blur-3xl"></div>
                 </div>
 
                 <img
