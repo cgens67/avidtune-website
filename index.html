@@ -563,6 +563,16 @@
             border-radius: 12px;
         }
 
+        /* Hero Banner Hover Lift */
+        .hero-banner-img {
+            transition: transform 480ms var(--md-spring-gentle);
+        }
+        @media (hover: hover) {
+            .hero-banner-img:hover {
+                transform: translateY(-6px);
+            }
+        }
+
         /* Phone Mockup Showcase */
         .mockup-container {
             perspective: 1200px;
@@ -824,7 +834,7 @@
             <div class="flex flex-col items-center justify-center gap-4 mb-8">
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
 
-                    <!-- M3 Expressive Split Button with Responsive Full-Width Popover on Mobile -->
+                    <!-- M3 Expressive Split Button with Responsive Popover -->
                     <div class="relative w-full sm:w-auto flex justify-center z-40">
                         <div class="m3-split-group w-full sm:w-auto shadow-lg rounded-[28px]">
                             <button class="trigger-download-modal m3-split-main flex-1 sm:flex-initial flex items-center justify-center gap-2.5 bg-md-primary text-md-on-primary pl-7 pr-5 py-4 text-sm md:text-base font-bold cursor-pointer">
@@ -836,7 +846,6 @@
                             </button>
                         </div>
 
-                        <!-- Fixed Mobile Positioning: spans button width cleanly on mobile, right-aligned on desktop -->
                         <div id="hero-split-menu" data-open="false" class="m3-split-menu absolute top-full left-0 right-0 sm:left-auto sm:right-0 sm:w-72 mt-2.5 p-2 rounded-[24px] bg-md-surface-container-highest border border-md-outline-variant shadow-2xl z-50 text-left">
                             <a id="split-dl-latest" href="https://github.com/cgens67/avidtune/releases/latest" target="_blank" class="flex items-center gap-3 p-3 rounded-[18px] hover:bg-md-primary-container hover:text-md-on-primary-container transition-colors text-md-on-surface">
                                 <span class="w-10 h-10 rounded-[14px] bg-md-primary/15 text-md-primary flex items-center justify-center shrink-0">
@@ -844,7 +853,7 @@
                                 </span>
                                 <div class="min-w-0">
                                     <div class="text-sm font-bold leading-tight">Latest Stable</div>
-                                    <div id="split-latest-tag" class="text-xs opacity-75 truncate">Android 7.0+ APK</div>
+                                    <div id="split-latest-tag" class="text-xs opacity-75 truncate">Android 8.0+ APK</div>
                                 </div>
                             </a>
                             <a id="split-dl-beta" href="https://github.com/cgens67/avidtune/releases" target="_blank" class="flex items-center gap-3 p-3 rounded-[18px] hover:bg-md-tertiary-container hover:text-md-on-tertiary-container transition-colors text-md-on-surface">
@@ -879,7 +888,7 @@
                 <div class="flex flex-wrap items-center justify-center gap-2.5 mt-2 text-xs">
                     <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-md-primary-container/80 text-md-on-primary-container font-semibold">
                         <span class="w-2 h-2 rounded-full bg-md-primary"></span>
-                        Stable • Android 7.0+
+                        Stable • Android 8.0+
                     </span>
                     <a href="#beta-channel" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-md-tertiary-container/80 text-md-on-tertiary-container font-semibold hover:opacity-90 transition-opacity">
                         <span class="material-symbols-outlined text-[14px]">science</span>
@@ -901,22 +910,22 @@
             </div>
         </section>
 
-        <!-- Hero Expressive Showcase Stage -->
-        <section class="relative max-w-4xl mx-auto mt-10 px-6 flex flex-col items-center justify-center reveal-up" style="animation-delay: 120ms;">
-            <div class="relative flex items-center justify-center">
-                <svg class="hidden md:block absolute -left-24 top-12 w-28 h-28 text-md-primary-container/85 -z-10 transform -rotate-12" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+        <!-- Hero Expressive Showcase Stage (3-Phone Transparent Banner) -->
+        <section class="relative max-w-4xl mx-auto mt-10 px-4 sm:px-6 flex flex-col items-center justify-center reveal-up" style="animation-delay: 120ms;">
+            <div class="relative w-full max-w-[760px] flex items-center justify-center py-4">
+                <svg class="hidden sm:block absolute -left-6 md:-left-10 top-8 w-32 h-32 md:w-44 md:h-44 text-md-primary-container/70 -z-10 transform -rotate-12 transition-transform duration-700" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
                     <path d="M50 4C60.2 4 65.5 13.8 74.9 17.6C84.3 21.4 94.6 17.5 96 27.6C97.4 37.7 88.2 44.3 88.2 54.5C88.2 64.7 97.4 71.3 94.3 81C91.2 90.7 80.1 88.2 71.6 93.6C63.1 99 57.5 96 50 96C42.5 96 36.9 99 28.4 93.6C19.9 88.2 8.8 90.7 5.7 81C2.6 71.3 11.8 64.7 11.8 54.5C11.8 44.3 2.6 37.7 4 27.6C5.4 17.5 15.7 21.4 25.1 17.6C34.5 13.8 39.8 4 50 4Z"/>
                 </svg>
-                <svg class="hidden md:block absolute -right-24 bottom-16 w-24 h-24 text-md-tertiary-container/90 -z-10 transform rotate-12" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                <svg class="hidden sm:block absolute -right-4 md:-right-8 bottom-8 w-28 h-28 md:w-40 md:h-40 text-md-tertiary-container/75 -z-10 transform rotate-12" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
                     <rect x="14" y="14" width="72" height="72" rx="26" transform="rotate(22 50 50)"/>
                 </svg>
 
-                <div class="relative z-20 w-64 md:w-[300px] aspect-[9/19] bg-neutral-950 rounded-[3rem] p-3 border-[6px] border-md-outline-variant/75 shadow-2xl">
-                    <div class="absolute top-3 left-1/2 -translate-x-1/2 w-24 h-5 bg-neutral-950 rounded-b-2xl z-30"></div>
-                    <div class="w-full h-full rounded-[2.25rem] overflow-hidden bg-neutral-950">
-                        <img alt="AvidTune Lyrics &amp; Player Preview" class="w-full h-full object-cover" src="/images/lyricsscreen.jpg">
-                    </div>
-                </div>
+                <img
+                    src="https://raw.githubusercontent.com/cgens67/avidtune-assets/main/Banner_1_transparent.png"
+                    alt="AvidTune Settings, Immersive Artwork Player, and Album View"
+                    class="hero-banner-img relative z-20 w-full h-auto object-contain select-none drop-shadow-[0_24px_40px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_28px_52px_rgba(0,0,0,0.65)]"
+                    decoding="async"
+                />
             </div>
         </section>
     </main>
@@ -946,7 +955,7 @@
     </section>
 
     <!-- =========================================================
-         INTERACTIVE FEATURES CAROUSEL (Authentic M3 LinearWavyProgressIndicator + Spring Height Resize)
+         INTERACTIVE FEATURES CAROUSEL (True AOSP M3 LinearWavyProgressIndicator + Spring Height Resize)
          ========================================================= -->
     <section id="features-carousel" class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 reveal-up">
         <div id="carousel-card" class="rounded-[36px] bg-md-surface-container-low border border-md-outline-variant/50 p-7 md:p-14 shadow-sm">
@@ -988,11 +997,8 @@
                             <!-- Authentic AOSP M3 Expressive LinearWavyProgressIndicator -->
                             <div id="wavy-progress-container" class="flex-1 min-w-[150px] max-w-[230px] h-5 flex items-center" aria-hidden="true">
                                 <svg id="wavy-progress-svg" class="w-full h-3.5 overflow-visible">
-                                    <!-- Straight Inactive Track (gap-separated from active tip) -->
                                     <line id="wavy-inactive-line" x1="2" y1="7" x2="198" y2="7" stroke="var(--md-sys-color-surface-container-highest)" stroke-width="4" stroke-linecap="round" />
-                                    <!-- Flowing Wavy Active Indicator (true round caps on both ends) -->
                                     <path id="wavy-active-path" d="" fill="none" stroke="var(--md-sys-color-primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-                                    <!-- 4dp Accessibility Stop Dot -->
                                     <circle id="wavy-stop-dot" cx="198" cy="7" r="2" fill="var(--md-sys-color-primary)" />
                                 </svg>
                             </div>
@@ -1089,7 +1095,7 @@
                 </div>
             </div>
 
-            <!-- Card 05 (Reflects live auto-shifting Dynamic Color palette) -->
+            <!-- Card 05 -->
             <div class="m3-expressive-card bg-md-tertiary-container text-md-on-tertiary-container p-8 md:p-9 flex flex-col justify-between min-h-[240px] border border-md-outline-variant/25">
                 <div class="flex items-start justify-between gap-4 mb-6">
                     <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest/90 text-md-on-surface text-xs font-bold tracking-widest uppercase">
@@ -1213,7 +1219,7 @@
                 </button>
                 <div class="inline-flex items-center gap-2 text-xs text-md-on-surface-variant select-none">
                     <span class="px-2.5 py-0.5 rounded-full bg-md-primary-container text-md-on-primary-container text-[10px] font-bold tracking-wider uppercase">Stable</span>
-                    <span>for Android 7.0+</span>
+                    <span>for Android 8.0+</span>
                 </div>
             </div>
         </div>
@@ -1336,7 +1342,7 @@
                 </summary>
                 <div class="faq-content">
                     <div class="px-6 pb-6 pt-0 text-md-on-surface-variant text-sm md:text-base leading-relaxed">
-                        You can download the APK directly using the download buttons on this site or from our GitHub Releases page. Simply install the APK file on your Android device (Android 7.0+).
+                        You can download the APK directly using the download buttons on this site or from our GitHub Releases page. Simply install the APK file on your Android device (Android 8.0+).
                     </div>
                 </div>
             </details>
@@ -1510,7 +1516,7 @@
             setInterval(() => {
                 seedIndex = (seedIndex + 1) % dynamicSeeds.length;
                 setDynamicSeed(dynamicSeeds[seedIndex], true);
-            }, 120000); // Smoothly transitions every 2 minutes
+            }, 120000);
 
             // --- 3. M3 Expressive Split Button Popover ---
             const splitToggle = document.getElementById('hero-split-toggle');
@@ -1788,7 +1794,7 @@
                         document.getElementById('dl-latest').href = latestUrl;
                         document.getElementById('dl-latest-label').textContent = latestStable.tag_name || 'Stable Build';
                         document.getElementById('split-dl-latest').href = latestUrl;
-                        document.getElementById('split-latest-tag').textContent = latestStable.tag_name ? `${latestStable.tag_name} • Android 7.0+` : 'Android 7.0+ APK';
+                        document.getElementById('split-latest-tag').textContent = latestStable.tag_name ? `${latestStable.tag_name} • Android 8.0+` : 'Android 8.0+ APK';
 
                         document.getElementById('dl-beta').href = betaUrl;
                         document.getElementById('dl-beta-label').textContent = betaRelease.tag_name || 'Beta Pre-release';
@@ -1832,7 +1838,7 @@
             let elapsedMs = 0;
             let lastFrameTime = null;
             let wavePhase = 0;
-            let pauseEnvelope = 1; // 1 = full wave, 0 = flattened straight line when paused
+            let pauseEnvelope = 1;
             let cardHeightAnim = null;
 
             const carouselCard = document.getElementById('carousel-card');
@@ -1864,34 +1870,29 @@
                 return t * t * (3 - 2 * t);
             }
 
-            // Draws authentic AOSP M3 LinearWavyProgressIndicator (40px wavelength, 4px rounded caps, 4px gap, 4px stop dot)
             function drawM3WavyProgress(progress, dtSec) {
                 const w = Math.max(120, wavySvg.clientWidth || 200);
                 const h = 14;
                 const cy = h / 2;
-                const capR = 2; // half of 4px strokeWidth
+                const capR = 2;
                 const xStart = capR;
                 const xEnd = w - capR;
                 const span = xEnd - xStart;
-                const gapCenterDist = 8; // 4px visible gap + 2px cap + 2px cap
+                const gapCenterDist = 8;
 
-                // Smoothly flatten wave to 0 when paused
                 const targetEnv = isPaused ? 0 : 1;
                 pauseEnvelope += (targetEnv - pauseEnvelope) * Math.min(1, dtSec * 10);
 
-                // Wave travels at 1 wavelength/sec (40px/s)
                 if (!isPaused) {
                     wavePhase += dtSec * Math.PI * 2;
                 }
 
-                // AOSP amplitude envelope: flat near 0% and 100%, full wave in middle
                 const progressAmpEnv = smoothstep(0.04, 0.14, progress) * (1 - smoothstep(0.91, 0.98, progress));
                 const amp = 3.2 * progressAmpEnv * pauseEnvelope;
 
                 const activeEnd = xStart + progress * span;
                 const inactiveStart = progress <= 0.008 ? xStart : Math.min(xEnd, activeEnd + gapCenterDist);
 
-                // Inactive straight track (only occupies remaining right portion after gap)
                 if (inactiveStart < xEnd - 1) {
                     wavyInactiveLine.setAttribute('x1', inactiveStart.toFixed(1));
                     wavyInactiveLine.setAttribute('x2', xEnd.toFixed(1));
@@ -1902,18 +1903,16 @@
                     wavyInactiveLine.style.opacity = '0';
                 }
 
-                // End stop dot
                 wavyStopDot.setAttribute('cx', xEnd.toFixed(1));
                 wavyStopDot.setAttribute('cy', cy);
                 wavyStopDot.style.opacity = progress < 0.985 ? '1' : '0';
 
-                // Active wavy path with true rounded caps
                 if (progress <= 0.004) {
                     wavyActivePath.setAttribute('d', '');
                     return;
                 }
 
-                const k = (Math.PI * 2) / 40; // 40px wavelength
+                const k = (Math.PI * 2) / 40;
                 const step = 2;
                 let d = '';
                 for (let x = xStart; x <= activeEnd; x += step) {
@@ -1952,7 +1951,6 @@
 
                 applyTextUpdate();
 
-                // Measure target natural height
                 carouselCard.style.height = 'auto';
                 const endHeight = carouselCard.offsetHeight;
                 carouselCard.style.height = `${startHeight}px`;
