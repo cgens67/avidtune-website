@@ -1195,7 +1195,6 @@
         <!-- Selected Version Card -->
         <div id="changelog-card" class="rounded-[36px] bg-md-surface-container-low border border-md-outline-variant/50 p-6 md:p-10 shadow-sm">
             <div id="changelog-body" class="transition-opacity duration-200">
-                <!-- Populated dynamically via JS -->
                 <div class="space-y-4 animate-pulse">
                     <div class="h-7 w-40 rounded-full bg-md-surface-container-highest"></div>
                     <div class="h-4 w-full rounded-full bg-md-surface-container-highest"></div>
@@ -1883,7 +1882,6 @@
                     return { data, fromCache: false, stale: false };
                 } catch (err) {
                     clearTimeout(timer);
-                    // On 403 rate limit or network error, fall back to stale cache if available
                     if (cachedEntry && cachedEntry.data) {
                         return { data: cachedEntry.data, fromCache: true, stale: true, error: err };
                     }
@@ -1914,7 +1912,7 @@
                 return anyApk ? anyApk.browser_download_url : (rel.html_url || RELEASES_LATEST_URL);
             }
 
-            // --- 11. GitHub Stats & Releases Fetch + Multi-Version Changelog Loader ---
+            // --- 11. GitHub Stats & Releases Fetch ---
             fetchJsonResilient('https://api.github.com/repos/cgens67/avidtune', 'avidtune_repo_v1')
                 .then(({ data }) => {
                     if (data && typeof data.stargazers_count === 'number') {
@@ -1963,7 +1961,7 @@
                     return [];
                 });
 
-            // --- 12. Dynamic Changelog Engine (Fetches every version's changelog.json) ---
+            // --- 12. Dynamic Changelog Engine (Fetches only each version's changelog.json) ---
             function escapeHtml(str) {
                 return String(str)
                     .replace(/&/g, '&amp;')
@@ -1989,45 +1987,8 @@
                 return b.pre.localeCompare(a.pre);
             }
 
-            function parseReleaseMarkdownFallback(release) {
-                const body = (release.body || '').trim();
-                const lines = body.split(/\r?\n/);
-                const groups = [];
-                let currentGroup = { title: 'Release Notes', items: [] };
-                const introLines = [];
-
-                for (const rawLine of lines) {
-                    const line = rawLine.trim();
-                    if (!line) continue;
-                    const headingMatch = line.match(/^#{1,4}\s+(.+)$/);
-                    if (headingMatch) {
-                        if (currentGroup.items.length > 0) groups.push(currentGroup);
-                        currentGroup = { title: headingMatch[1].replace(/[*_`]/g, '').trim(), items: [] };
-                        continue;
-                    }
-                    const bulletMatch = line.match(/^[-*•]\s+(.+)$/);
-                    if (bulletMatch) {
-                        currentGroup.items.push(bulletMatch[1].replace(/\*\*(.*?)\*\*/g, '$1').replace(/`(.*?)`/g, '$1').trim());
-                    } else if (groups.length === 0 && currentGroup.items.length === 0) {
-                        introLines.push(line.replace(/\*\*(.*?)\*\*/g, '$1'));
-                    }
-                }
-                if (currentGroup.items.length > 0) groups.push(currentGroup);
-
-                return {
-                    version: (release.tag_name || release.name || '').replace(/^v/i, ''),
-                    description: introLines.join(' ') || `Release ${release.tag_name || ''} for Android.`,
-                    image: null,
-                    changelog: groups,
-                    htmlUrl: release.html_url || RELEASES_LATEST_URL,
-                    downloadUrl: resolveApk(release),
-                    prerelease: !!release.prerelease,
-                    publishedAt: release.published_at || null
-                };
-            }
-
-            function normalizeChangelogEntry(json, releaseMeta = null) {
-                const ver = String(json.version || releaseMeta?.tag_name || '').replace(/^v/i, '');
+            function normalizeChangelogEntry(json, releaseMeta = null, fallbackVer = '') {
+                const ver = String(json.version || releaseMeta?.tag_name || fallbackVer || '').replace(/^v/i, '');
                 return {
                     version: ver,
                     description: json.description || '',
@@ -2041,9 +2002,9 @@
             }
 
             async function loadAllChangelogs(releases) {
-                // Check fresh cached merged changelogs first (15 min TTL)
+                const MERGED_CACHE_KEY = 'avidtune_changelogs_merged_v2';
                 try {
-                    const cachedRaw = localStorage.getItem('avidtune_changelogs_merged_v1');
+                    const cachedRaw = localStorage.getItem(MERGED_CACHE_KEY);
                     if (cachedRaw) {
                         const parsed = JSON.parse(cachedRaw);
                         if (parsed && (Date.now() - parsed.ts) < 15 * 60 * 1000 && Array.isArray(parsed.entries) && parsed.entries.length > 0) {
@@ -2059,74 +2020,92 @@
                     if (clean) releaseByCleanVer.set(clean, r);
                 });
 
-                // 1. Discover any changelog*.json files in cgens67/avidtune-assets (1 cached API call, then raw CDN)
-                try {
-                    const { data: treeData } = await fetchJsonResilient(
-                        'https://api.github.com/repos/cgens67/avidtune-assets/git/trees/main?recursive=1',
-                        'avidtune_assets_tree_v1',
-                        20 * 60 * 1000
-                    );
-                    if (treeData && Array.isArray(treeData.tree)) {
-                        const jsonPaths = treeData.tree
-                            .filter(node => node.type === 'blob' && /(^|\/)(changelog|changelogs\/.*)\.json$/i.test(node.path))
-                            .map(node => node.path);
-
-                        await Promise.all(jsonPaths.map(async (path) => {
-                            try {
-                                const rawUrl = `https://raw.githubusercontent.com/cgens67/avidtune-assets/main/${path}`;
-                                const { data } = await fetchJsonResilient(rawUrl, null, 0, false);
-                                if (data && data.version) {
-                                    const clean = String(data.version).replace(/^v/i, '');
-                                    entriesByVersion.set(clean, normalizeChangelogEntry(data, releaseByCleanVer.get(clean)));
-                                } else if (Array.isArray(data)) {
-                                    data.forEach(item => {
-                                        if (item && item.version) {
-                                            const clean = String(item.version).replace(/^v/i, '');
-                                            entriesByVersion.set(clean, normalizeChangelogEntry(item, releaseByCleanVer.get(clean)));
-                                        }
-                                    });
-                                }
-                            } catch (_) {}
-                        }));
+                const addJsonData = (data, pathHint = '', releaseMeta = null) => {
+                    const verFromPath = (pathHint.match(/(\d+\.\d+\.\d+(?:-[\w.]+)?)/) || [])[1] || '';
+                    if (Array.isArray(data)) {
+                        data.forEach(item => {
+                            if (item && (item.version || Array.isArray(item.changelog))) {
+                                const entry = normalizeChangelogEntry(item, releaseByCleanVer.get(String(item.version || '').replace(/^v/i, '')) || releaseMeta, verFromPath);
+                                if (entry.version) entriesByVersion.set(entry.version, entry);
+                            }
+                        });
+                    } else if (data && (data.version || Array.isArray(data.changelog))) {
+                        const clean = String(data.version || releaseMeta?.tag_name || verFromPath).replace(/^v/i, '');
+                        const entry = normalizeChangelogEntry(data, releaseByCleanVer.get(clean) || releaseMeta, verFromPath);
+                        if (entry.version) entriesByVersion.set(entry.version, entry);
                     }
-                } catch (_) {}
+                };
 
-                // 2. Fetch per-tag changelog.json from cgens67/AvidTune on raw.githubusercontent.com (no API rate limit!)
+                // 1. Scan all JSON files in cgens67/avidtune-assets (e.g. 1.7.0.json, 1.7.0/changelog.json, changelogs/1.7.0.json, changelog.json)
+                for (const branch of ['main', 'master']) {
+                    try {
+                        const { data: treeData } = await fetchJsonResilient(
+                            `https://api.github.com/repos/cgens67/avidtune-assets/git/trees/${branch}?recursive=1`,
+                            `avidtune_assets_tree_${branch}_v2`,
+                            20 * 60 * 1000
+                        );
+                        if (treeData && Array.isArray(treeData.tree)) {
+                            const jsonPaths = treeData.tree
+                                .filter(node => node.type === 'blob' && /\.json$/i.test(node.path) && !/(^|\/)(package(-lock)?|tsconfig)\.json$/i.test(node.path))
+                                .map(node => node.path);
+
+                            await Promise.all(jsonPaths.map(async (path) => {
+                                try {
+                                    const rawUrl = `https://raw.githubusercontent.com/cgens67/avidtune-assets/${branch}/${path}`;
+                                    const { data } = await fetchJsonResilient(rawUrl, null, 0, false);
+                                    addJsonData(data, path);
+                                } catch (_) {}
+                            }));
+                            break;
+                        }
+                    } catch (_) {}
+                }
+
+                // 2. Fetch each release tag's changelog.json directly from cgens67/AvidTune via raw.githubusercontent.com
                 if (releases.length > 0) {
-                    const toFetch = releases.slice(0, 12);
-                    await Promise.all(toFetch.map(async (rel) => {
+                    let changelogPaths = ['changelog.json'];
+                    try {
+                        const probeTag = releases[0].tag_name;
+                        const { data: repoTree } = await fetchJsonResilient(
+                            `https://api.github.com/repos/cgens67/AvidTune/git/trees/${encodeURIComponent(probeTag)}?recursive=1`,
+                            'avidtune_repo_tree_v2',
+                            20 * 60 * 1000
+                        );
+                        if (repoTree && Array.isArray(repoTree.tree)) {
+                            const found = repoTree.tree
+                                .filter(n => n.type === 'blob' && /(^|\/)changelog\.json$/i.test(n.path))
+                                .map(n => n.path);
+                            if (found.length > 0) changelogPaths = found;
+                        }
+                    } catch (_) {}
+
+                    await Promise.all(releases.slice(0, 15).map(async (rel) => {
                         const tag = rel.tag_name;
                         const clean = (tag || '').replace(/^v/i, '');
                         if (!tag || entriesByVersion.has(clean)) return;
-                        try {
-                            const rawTagUrl = `https://raw.githubusercontent.com/cgens67/AvidTune/${encodeURIComponent(tag)}/changelog.json`;
-                            const { data } = await fetchJsonResilient(rawTagUrl, null, 0, false);
-                            if (data && (data.version || data.changelog)) {
-                                entriesByVersion.set(clean, normalizeChangelogEntry(data, rel));
-                                return;
-                            }
-                        } catch (_) {}
 
-                        // Fallback to release body markdown if no changelog.json exists for that tag
-                        if (rel.body && rel.body.trim().length > 0) {
-                            entriesByVersion.set(clean, parseReleaseMarkdownFallback(rel));
+                        for (const path of changelogPaths) {
+                            try {
+                                const rawTagUrl = `https://raw.githubusercontent.com/cgens67/AvidTune/${encodeURIComponent(tag)}/${path}`;
+                                const { data } = await fetchJsonResilient(rawTagUrl, null, 0, false);
+                                addJsonData(data, path, rel);
+                                if (entriesByVersion.has(clean)) break;
+                            } catch (_) {}
                         }
                     }));
                 }
 
-                // 3. Direct raw CDN probe if GitHub API was completely 403-blocked and uncached
+                // 3. Direct raw CDN probe if GitHub API was 403-blocked and uncached
                 if (entriesByVersion.size === 0) {
                     const directUrls = [
                         'https://raw.githubusercontent.com/cgens67/AvidTune/main/changelog.json',
+                        'https://raw.githubusercontent.com/cgens67/AvidTune/master/changelog.json',
                         'https://raw.githubusercontent.com/cgens67/avidtune-assets/main/changelog.json'
                     ];
                     for (const u of directUrls) {
                         try {
                             const { data } = await fetchJsonResilient(u, null, 0, false);
-                            if (data && data.version) {
-                                const clean = String(data.version).replace(/^v/i, '');
-                                entriesByVersion.set(clean, normalizeChangelogEntry(data, null));
-                            }
+                            addJsonData(data, u);
                         } catch (_) {}
                     }
                 }
@@ -2134,7 +2113,7 @@
                 const sorted = Array.from(entriesByVersion.values()).sort((a, b) => compareVersionsDesc(a.version, b.version));
                 if (sorted.length > 0) {
                     try {
-                        localStorage.setItem('avidtune_changelogs_merged_v1', JSON.stringify({ ts: Date.now(), entries: sorted }));
+                        localStorage.setItem(MERGED_CACHE_KEY, JSON.stringify({ ts: Date.now(), entries: sorted }));
                     } catch (_) {}
                 }
                 return sorted;
@@ -2212,7 +2191,7 @@
                                     ${dateStr ? `<span class="text-xs text-md-on-surface-variant font-medium">${escapeHtml(dateStr)}</span>` : ''}
                                 </div>
                                 <p class="text-md-on-surface-variant text-sm md:text-base leading-relaxed max-w-3xl">
-                                    ${escapeHtml(entry.description || 'Release notes for this version.')}
+                                    ${escapeHtml(entry.description || '')}
                                 </p>
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
@@ -2290,7 +2269,7 @@
                             <div>
                                 <h3 class="text-xl font-bold text-md-on-surface mb-1">View Full Changelog on GitHub</h3>
                                 <p class="text-sm text-md-on-surface-variant max-w-md">
-                                    GitHub API limits were temporarily reached. Open the Releases page directly to read all release notes and download APKs.
+                                    Open the Releases page directly to inspect every version's changelog and download APKs.
                                 </p>
                             </div>
                             <a href="${RELEASES_LATEST_URL}" target="_blank" rel="noopener noreferrer" class="m3-btn inline-flex items-center gap-2 bg-md-primary text-md-on-primary px-6 py-3 text-sm font-bold shadow-md">
