@@ -60,9 +60,6 @@
     <!-- Material Design 3 Expressive Tokens, Shapes & Non-Glitchy Motion -->
     <style>
         :root {
-            /* =========================================================
-               M3 Expressive Color Tokens — Default: AvidTune Teal
-               ========================================================= */
             --md-sys-color-primary: #006A66;
             --md-sys-color-on-primary: #FFFFFF;
             --md-sys-color-primary-container: #9DF1EC;
@@ -93,7 +90,6 @@
             --md-accent-blob-2: rgba(70, 97, 122, 0.11);
             --md-accent-blob-3: rgba(157, 241, 236, 0.35);
 
-            /* M3 Expressive Motion Curves */
             --md-spring-spatial: cubic-bezier(0.34, 1.38, 0.64, 1);
             --md-spring-gentle: cubic-bezier(0.38, 1.18, 0.24, 1);
             --md-shape-ease: cubic-bezier(0.2, 0, 0, 1);
@@ -132,7 +128,6 @@
             --md-accent-blob-3: rgba(0, 80, 77, 0.25);
         }
 
-        /* Dynamic Seed Variants (Auto-cycled every 2 minutes) */
         html[data-seed="cobalt"] {
             --md-sys-color-primary: #2B5BB5;
             --md-sys-color-on-primary: #FFFFFF;
@@ -256,7 +251,6 @@
             --md-accent-blob-3: rgba(123, 41, 73, 0.25);
         }
 
-        /* Slow, smooth 2.8s palette morphing when dynamic color cycles */
         html.m3-palette-morphing,
         html.m3-palette-morphing body,
         html.m3-palette-morphing nav,
@@ -345,6 +339,51 @@
         @keyframes m3-blob-drift-3 {
             0% { transform: translate(0, 0) scale(1); }
             100% { transform: translate(-10vw, 10vh) scale(1.15); }
+        }
+
+        /* =========================================================
+           Desktop Morphing & Gently Moving Blobs Behind Banner_1_transparent.png
+           ========================================================= */
+        .hero-stage-blob {
+            will-change: transform, border-radius;
+            pointer-events: none;
+            transition: background-color 2.8s ease;
+        }
+        .hero-stage-blob--left {
+            border-radius: 44% 56% 62% 38% / 46% 40% 60% 54%;
+            animation: hero-blob-morph-a 14s ease-in-out infinite alternate;
+        }
+        .hero-stage-blob--right {
+            border-radius: 58% 42% 39% 61% / 48% 58% 42% 52%;
+            animation: hero-blob-morph-b 16s ease-in-out infinite alternate;
+        }
+        @keyframes hero-blob-morph-a {
+            0% {
+                border-radius: 44% 56% 62% 38% / 46% 40% 60% 54%;
+                transform: translate3d(0, 0, 0) rotate(-6deg) scale(1);
+            }
+            50% {
+                border-radius: 54% 46% 43% 57% / 58% 44% 56% 42%;
+                transform: translate3d(10px, -12px, 0) rotate(2deg) scale(1.04);
+            }
+            100% {
+                border-radius: 40% 60% 54% 46% / 42% 58% 42% 58%;
+                transform: translate3d(-6px, 8px, 0) rotate(7deg) scale(0.97);
+            }
+        }
+        @keyframes hero-blob-morph-b {
+            0% {
+                border-radius: 58% 42% 39% 61% / 48% 58% 42% 52%;
+                transform: translate3d(0, 0, 0) rotate(8deg) scale(1);
+            }
+            50% {
+                border-radius: 45% 55% 60% 40% / 56% 42% 58% 44%;
+                transform: translate3d(-12px, 10px, 0) rotate(-2deg) scale(1.04);
+            }
+            100% {
+                border-radius: 52% 48% 44% 56% / 40% 54% 46% 60%;
+                transform: translate3d(8px, -10px, 0) rotate(-7deg) scale(0.97);
+            }
         }
 
         /* =========================================================
@@ -523,7 +562,7 @@
             transition: transform 320ms var(--md-spring-spatial);
         }
 
-        /* M3 Expressive Segmented List (FAQ Accordion) */
+        /* M3 Expressive Segmented List (FAQ & Changelog Accordions) */
         .m3-segmented-list {
             display: flex;
             flex-direction: column;
@@ -561,6 +600,24 @@
             background-color: var(--md-sys-color-primary-container);
             color: var(--md-sys-color-on-primary-container);
             border-radius: 12px;
+        }
+
+        /* Changelog Version Filter Chip */
+        .changelog-chip {
+            border-radius: 20px;
+            transition: border-radius 200ms var(--md-shape-ease),
+                        transform 240ms var(--md-spring-spatial),
+                        background-color 180ms var(--md-effects-ease),
+                        color 180ms var(--md-effects-ease);
+            user-select: none;
+        }
+        .changelog-chip[aria-selected="true"] {
+            border-radius: 14px;
+            background-color: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+        }
+        .changelog-chip:active {
+            transform: scale(0.95);
         }
 
         /* Hero Banner Hover Lift */
@@ -750,9 +807,10 @@
             <div class="hidden md:flex items-center gap-1 bg-md-surface-container/90 p-1 rounded-full border border-md-outline-variant/50">
                 <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant" href="#features">Features</a>
                 <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant" href="#screenshots">Gallery</a>
+                <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant" href="#changelog">Changelog</a>
                 <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant" href="#faq">FAQ</a>
                 <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant" href="/docs/">Docs</a>
-                <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant flex items-center gap-1" href="https://github.com/cgens67/avidtune" target="_blank">
+                <a class="m3-nav-pill px-4 py-2 text-sm font-medium text-md-on-surface-variant flex items-center gap-1" href="https://github.com/cgens67/AvidTune" target="_blank" rel="noopener noreferrer">
                     GitHub <span class="material-symbols-outlined text-[15px] opacity-70">arrow_outward</span>
                 </a>
             </div>
@@ -783,13 +841,16 @@
             <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-medium flex items-center justify-between transition-colors" href="#screenshots">
                 <span>Gallery</span><span class="material-symbols-outlined text-[18px] opacity-60">devices</span>
             </a>
+            <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-medium flex items-center justify-between transition-colors" href="#changelog">
+                <span>Changelog</span><span class="material-symbols-outlined text-[18px] opacity-60">new_releases</span>
+            </a>
             <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-medium flex items-center justify-between transition-colors" href="#faq">
                 <span>FAQ</span><span class="material-symbols-outlined text-[18px] opacity-60">help</span>
             </a>
             <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-medium flex items-center justify-between transition-colors" href="/docs/">
                 <span>Documentation</span><span class="material-symbols-outlined text-[18px] opacity-60">menu_book</span>
             </a>
-            <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-medium flex items-center justify-between transition-colors" href="https://github.com/cgens67/avidtune" target="_blank">
+            <a class="mobile-menu-link px-4 py-3 rounded-2xl hover:bg-md-secondary-container hover:text-md-on-secondary-container text-md-on-surface font-medium flex items-center justify-between transition-colors" href="https://github.com/cgens67/AvidTune" target="_blank" rel="noopener noreferrer">
                 <span>GitHub</span><span class="material-symbols-outlined text-[18px] opacity-60">open_in_new</span>
             </a>
             <div class="pt-1">
@@ -847,7 +908,7 @@
                         </div>
 
                         <div id="hero-split-menu" data-open="false" class="m3-split-menu absolute top-full left-0 right-0 sm:left-auto sm:right-0 sm:w-72 mt-2.5 p-2 rounded-[24px] bg-md-surface-container-highest border border-md-outline-variant shadow-2xl z-50 text-left">
-                            <a id="split-dl-latest" href="https://github.com/cgens67/avidtune/releases/latest" target="_blank" class="flex items-center gap-3 p-3 rounded-[18px] hover:bg-md-primary-container hover:text-md-on-primary-container transition-colors text-md-on-surface">
+                            <a id="split-dl-latest" href="https://github.com/cgens67/AvidTune/releases/latest" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-[18px] hover:bg-md-primary-container hover:text-md-on-primary-container transition-colors text-md-on-surface">
                                 <span class="w-10 h-10 rounded-[14px] bg-md-primary/15 text-md-primary flex items-center justify-center shrink-0">
                                     <span class="material-symbols-outlined text-[20px]">verified</span>
                                 </span>
@@ -856,7 +917,7 @@
                                     <div id="split-latest-tag" class="text-xs opacity-75 truncate">Android 8.0+ APK</div>
                                 </div>
                             </a>
-                            <a id="split-dl-beta" href="https://github.com/cgens67/avidtune/releases" target="_blank" class="flex items-center gap-3 p-3 rounded-[18px] hover:bg-md-tertiary-container hover:text-md-on-tertiary-container transition-colors text-md-on-surface">
+                            <a id="split-dl-beta" href="https://github.com/cgens67/AvidTune/releases" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-[18px] hover:bg-md-tertiary-container hover:text-md-on-tertiary-container transition-colors text-md-on-surface">
                                 <span class="w-10 h-10 rounded-[14px] bg-md-tertiary/15 text-md-tertiary flex items-center justify-center shrink-0">
                                     <span class="material-symbols-outlined text-[20px]">science</span>
                                 </span>
@@ -865,7 +926,7 @@
                                     <div id="split-beta-tag" class="text-xs opacity-75 truncate">Experimental build</div>
                                 </div>
                             </a>
-                            <a href="https://github.com/cgens67/avidtune/releases" target="_blank" class="flex items-center gap-3 p-3 rounded-[18px] hover:bg-md-secondary-container hover:text-md-on-secondary-container transition-colors text-md-on-surface">
+                            <a href="https://github.com/cgens67/AvidTune/releases" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-[18px] hover:bg-md-secondary-container hover:text-md-on-secondary-container transition-colors text-md-on-surface">
                                 <span class="w-10 h-10 rounded-[14px] bg-md-surface-container-low flex items-center justify-center shrink-0">
                                     <span class="material-symbols-outlined text-[20px]">history</span>
                                 </span>
@@ -910,15 +971,12 @@
             </div>
         </section>
 
-        <!-- Hero Expressive Showcase Stage (3-Phone Transparent Banner) -->
+        <!-- Hero Expressive Showcase Stage (3-Phone Transparent Banner + Desktop Subtle Morphing Blobs) -->
         <section class="relative max-w-4xl mx-auto mt-10 px-4 sm:px-6 flex flex-col items-center justify-center reveal-up" style="animation-delay: 120ms;">
-            <div class="relative w-full max-w-[760px] flex items-center justify-center py-4">
-                <svg class="hidden sm:block absolute -left-6 md:-left-10 top-8 w-32 h-32 md:w-44 md:h-44 text-md-primary-container/70 -z-10 transform -rotate-12 transition-transform duration-700" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
-                    <path d="M50 4C60.2 4 65.5 13.8 74.9 17.6C84.3 21.4 94.6 17.5 96 27.6C97.4 37.7 88.2 44.3 88.2 54.5C88.2 64.7 97.4 71.3 94.3 81C91.2 90.7 80.1 88.2 71.6 93.6C63.1 99 57.5 96 50 96C42.5 96 36.9 99 28.4 93.6C19.9 88.2 8.8 90.7 5.7 81C2.6 71.3 11.8 64.7 11.8 54.5C11.8 44.3 2.6 37.7 4 27.6C5.4 17.5 15.7 21.4 25.1 17.6C34.5 13.8 39.8 4 50 4Z"/>
-                </svg>
-                <svg class="hidden sm:block absolute -right-4 md:-right-8 bottom-8 w-28 h-28 md:w-40 md:h-40 text-md-tertiary-container/75 -z-10 transform rotate-12" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
-                    <rect x="14" y="14" width="72" height="72" rx="26" transform="rotate(22 50 50)"/>
-                </svg>
+            <div class="relative w-full max-w-[780px] flex items-center justify-center py-4">
+                <!-- Subtle Desktop-Only Morphing & Gently Moving Blobs Behind Cutout -->
+                <div class="hidden md:block hero-stage-blob hero-stage-blob--left absolute -left-8 top-6 w-64 h-64 bg-md-primary-container/70 -z-10 blur-[2px]" aria-hidden="true"></div>
+                <div class="hidden md:block hero-stage-blob hero-stage-blob--right absolute -right-6 bottom-6 w-56 h-56 bg-md-tertiary-container/75 -z-10 blur-[2px]" aria-hidden="true"></div>
 
                 <img
                     src="https://raw.githubusercontent.com/cgens67/avidtune-assets/main/Banner_1_transparent.png"
@@ -955,13 +1013,12 @@
     </section>
 
     <!-- =========================================================
-         INTERACTIVE FEATURES CAROUSEL (True AOSP M3 LinearWavyProgressIndicator + Spring Height Resize)
+         INTERACTIVE FEATURES CAROUSEL
          ========================================================= -->
     <section id="features-carousel" class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 reveal-up">
         <div id="carousel-card" class="rounded-[36px] bg-md-surface-container-low border border-md-outline-variant/50 p-7 md:p-14 shadow-sm">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
 
-                <!-- Left: Expressive Copy & Connected Controls -->
                 <div class="flex flex-col justify-between order-2 lg:order-1">
                     <div id="carousel-content" class="carousel-text-transition">
                         <div id="slide-tagline" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.14em] font-bold bg-md-primary-container text-md-on-primary-container mb-5">
@@ -975,13 +1032,10 @@
                         </p>
                     </div>
 
-                    <!-- Expressive Controls + Authentic AOSP M3 LinearWavyProgressIndicator -->
                     <div class="flex flex-col gap-5 w-full mt-2">
-                        <!-- Morphing Pill Dots -->
                         <div class="flex gap-2 items-center" id="pagination-dots"></div>
 
                         <div class="flex flex-wrap items-center gap-4">
-                            <!-- Connected Media Controls -->
                             <div class="inline-flex items-center gap-1" role="group" aria-label="Carousel controls">
                                 <button id="btn-prev" class="m3-media-btn m3-media-btn--prev bg-md-surface-container-highest text-md-on-surface hover:bg-md-secondary-container hover:text-md-on-secondary-container flex items-center justify-center" aria-label="Previous slide">
                                     <span class="material-symbols-outlined">arrow_back</span>
@@ -994,7 +1048,6 @@
                                 </button>
                             </div>
 
-                            <!-- Authentic AOSP M3 Expressive LinearWavyProgressIndicator -->
                             <div id="wavy-progress-container" class="flex-1 min-w-[150px] max-w-[230px] h-5 flex items-center" aria-hidden="true">
                                 <svg id="wavy-progress-svg" class="w-full h-3.5 overflow-visible">
                                     <line id="wavy-inactive-line" x1="2" y1="7" x2="198" y2="7" stroke="var(--md-sys-color-surface-container-highest)" stroke-width="4" stroke-linecap="round" />
@@ -1006,7 +1059,6 @@
                     </div>
                 </div>
 
-                <!-- Right: Device Mockup -->
                 <div class="flex justify-center items-center order-1 lg:order-2 w-full">
                     <div class="relative w-[235px] md:w-[290px] aspect-[9/19.5] rounded-[2.6rem] border-[6px] border-md-outline-variant/75 bg-neutral-950 overflow-hidden shadow-2xl">
                         <img id="slide-img" class="w-full h-full object-cover transition-all duration-300" src="/images/lyricsscreen.jpg" alt="Feature Slide">
@@ -1018,12 +1070,11 @@
     </section>
 
     <!-- =========================================================
-         BENTO FEATURES GRID (M3 Surface Container Containment)
+         BENTO FEATURES GRID
          ========================================================= -->
     <section id="features" class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 reveal-up">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
 
-            <!-- Card 01 -->
             <div class="m3-expressive-card lg:col-span-2 bg-md-primary-container text-md-on-primary-container p-8 md:p-10 flex flex-col justify-between min-h-[250px] border border-md-outline-variant/25">
                 <div class="flex items-start justify-between gap-4 mb-6">
                     <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest/90 text-md-on-surface text-xs font-bold tracking-widest uppercase">
@@ -1041,7 +1092,6 @@
                 </div>
             </div>
 
-            <!-- Card 02 -->
             <div class="m3-expressive-card bg-md-surface-container-high text-md-on-surface p-8 md:p-9 flex flex-col justify-between min-h-[250px] border border-md-outline-variant/45">
                 <div class="flex items-start justify-between gap-4 mb-6">
                     <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest text-md-on-surface-variant text-xs font-bold tracking-widest uppercase">
@@ -1059,7 +1109,6 @@
                 </div>
             </div>
 
-            <!-- Card 03 -->
             <div class="m3-expressive-card bg-md-surface-container text-md-on-surface p-8 md:p-9 flex flex-col justify-between min-h-[240px] border border-md-outline-variant/45">
                 <div class="flex items-start justify-between gap-4 mb-6">
                     <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest text-md-on-surface-variant text-xs font-bold tracking-widest uppercase">
@@ -1077,7 +1126,6 @@
                 </div>
             </div>
 
-            <!-- Card 04 -->
             <div class="m3-expressive-card bg-md-surface-container text-md-on-surface p-8 md:p-9 flex flex-col justify-between min-h-[240px] border border-md-outline-variant/45">
                 <div class="flex items-start justify-between gap-4 mb-6">
                     <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest text-md-on-surface-variant text-xs font-bold tracking-widest uppercase">
@@ -1095,7 +1143,6 @@
                 </div>
             </div>
 
-            <!-- Card 05 -->
             <div class="m3-expressive-card bg-md-tertiary-container text-md-on-tertiary-container p-8 md:p-9 flex flex-col justify-between min-h-[240px] border border-md-outline-variant/25">
                 <div class="flex items-start justify-between gap-4 mb-6">
                     <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-md-surface-container-lowest/90 text-md-on-surface text-xs font-bold tracking-widest uppercase">
@@ -1113,6 +1160,49 @@
                 </div>
             </div>
 
+        </div>
+    </section>
+
+    <!-- =========================================================
+         DYNAMIC CHANGELOG SECTION (Fetches every version's changelog.json)
+         ========================================================= -->
+    <section id="changelog" class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 reveal-up">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-md-primary-container text-md-on-primary-container text-xs font-bold uppercase tracking-wider mb-4">
+                    <span class="material-symbols-outlined text-[15px]">new_releases</span>
+                    Release Notes
+                </span>
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-md-on-surface leading-[1.08]">
+                    What's New in AvidTune
+                </h2>
+            </div>
+
+            <a href="https://github.com/cgens67/AvidTune/releases" target="_blank" rel="noopener noreferrer" class="m3-btn inline-flex items-center justify-center gap-2 bg-md-surface-container-high text-md-on-surface px-5 py-2.5 text-sm font-bold border border-md-outline-variant/50 w-fit">
+                <span class="material-symbols-outlined text-[18px]">history</span>
+                <span>All GitHub Releases</span>
+            </a>
+        </div>
+
+        <!-- Version Filter Chips -->
+        <div id="changelog-versions" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4" role="tablist" aria-label="Release versions">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-md-surface-container text-xs font-semibold text-md-on-surface-variant animate-pulse">
+                <span class="material-symbols-outlined text-[16px]">sync</span>
+                <span>Loading release changelogs…</span>
+            </div>
+        </div>
+
+        <!-- Selected Version Card -->
+        <div id="changelog-card" class="rounded-[36px] bg-md-surface-container-low border border-md-outline-variant/50 p-6 md:p-10 shadow-sm">
+            <div id="changelog-body" class="transition-opacity duration-200">
+                <!-- Populated dynamically via JS -->
+                <div class="space-y-4 animate-pulse">
+                    <div class="h-7 w-40 rounded-full bg-md-surface-container-highest"></div>
+                    <div class="h-4 w-full rounded-full bg-md-surface-container-highest"></div>
+                    <div class="h-4 w-5/6 rounded-full bg-md-surface-container-highest"></div>
+                    <div class="h-32 w-full rounded-[24px] bg-md-surface-container-highest mt-4"></div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -1143,7 +1233,7 @@
                 </div>
 
                 <div>
-                    <a href="https://github.com/cgens67/avidtune" target="_blank" class="m3-btn inline-flex items-center justify-center gap-2.5 bg-md-primary text-md-on-primary px-7 py-3.5 text-sm font-bold shadow-md w-full sm:w-auto">
+                    <a href="https://github.com/cgens67/AvidTune" target="_blank" rel="noopener noreferrer" class="m3-btn inline-flex items-center justify-center gap-2.5 bg-md-primary text-md-on-primary px-7 py-3.5 text-sm font-bold shadow-md w-full sm:w-auto">
                         <span class="material-symbols-outlined text-[20px]">call_split</span>
                         <span>Contribute on GitHub</span>
                     </a>
@@ -1167,7 +1257,7 @@
                     Creator and lead developer. Passionate about building expressive, open-source Android experiences.
                 </p>
 
-                <a href="https://github.com/cgens67" target="_blank" class="m3-btn flex items-center justify-center gap-2 bg-md-surface-container-lowest border border-md-outline-variant text-md-on-surface px-7 py-3 text-sm font-bold shadow-sm w-full hover:bg-md-secondary-container hover:text-md-on-secondary-container">
+                <a href="https://github.com/cgens67" target="_blank" rel="noopener noreferrer" class="m3-btn flex items-center justify-center gap-2 bg-md-surface-container-lowest border border-md-outline-variant text-md-on-surface px-7 py-3 text-sm font-bold shadow-sm w-full hover:bg-md-secondary-container hover:text-md-on-secondary-container">
                     <span class="material-symbols-outlined text-[18px]">account_circle</span>
                     <span>View Profile</span>
                 </a>
@@ -1189,7 +1279,7 @@
                     AvidTune is built with passion and shared completely for free. Support the project by starring our repository on GitHub!
                 </p>
             </div>
-            <a href="https://github.com/cgens67/avidtune" target="_blank" class="m3-btn shrink-0 inline-flex items-center justify-center gap-2.5 bg-md-primary text-md-on-primary px-7 py-4 text-sm font-bold shadow-md w-full md:w-auto">
+            <a href="https://github.com/cgens67/AvidTune" target="_blank" rel="noopener noreferrer" class="m3-btn shrink-0 inline-flex items-center justify-center gap-2.5 bg-md-primary text-md-on-primary px-7 py-4 text-sm font-bold shadow-md w-full md:w-auto">
                 <span class="material-symbols-outlined text-[20px] text-amber-300 icon-filled">star</span>
                 <span>Star on GitHub</span>
             </a>
@@ -1250,7 +1340,7 @@
             </div>
 
             <div class="md:col-span-4 flex flex-col items-stretch md:items-end justify-center w-full select-none">
-                <a id="dl-btn-beta-section" href="#" class="m3-btn flex items-center justify-center gap-2.5 bg-md-tertiary text-md-on-tertiary px-7 py-4 text-sm font-bold shadow-md w-full">
+                <a id="dl-btn-beta-section" href="https://github.com/cgens67/AvidTune/releases" target="_blank" rel="noopener noreferrer" class="m3-btn flex items-center justify-center gap-2.5 bg-md-tertiary text-md-on-tertiary px-7 py-4 text-sm font-bold shadow-md w-full">
                     <span class="material-symbols-outlined text-[20px]">science</span>
                     <span>Download Beta</span>
                 </a>
@@ -1263,7 +1353,7 @@
     </section>
 
     <!-- =========================================================
-         FAQ SECTION (M3 Expressive Segmented List)
+         FAQ SECTION
          ========================================================= -->
     <section id="faq" class="w-full max-w-4xl mx-auto px-6 md:px-12 pb-28 reveal-up">
         <div class="text-center mb-10">
@@ -1314,7 +1404,7 @@
                 </summary>
                 <div class="faq-content">
                     <div class="px-6 pb-6 pt-0 text-md-on-surface-variant text-sm md:text-base leading-relaxed">
-                        Yes! You can download and cache your favorite tracks to listen offline. The storage system organizes files neatly on your internal storage.
+                        Yes! You can download and cache your favorite tracks to listen offline, or export M4A, Opus, and MP3 audio files directly to your device storage with embedded tags, artwork, and lyrics.
                     </div>
                 </div>
             </details>
@@ -1363,7 +1453,7 @@
                     Crafting a clean, expressive, and open-source YouTube Music experience for Android.
                 </p>
                 <div class="flex gap-3">
-                    <a href="https://github.com/cgens67/avidtune" target="_blank" class="m3-icon-btn w-10 h-10 bg-md-surface-container-highest flex items-center justify-center text-md-on-surface hover:bg-md-primary-container hover:text-md-on-primary-container" aria-label="GitHub Repository">
+                    <a href="https://github.com/cgens67/AvidTune" target="_blank" rel="noopener noreferrer" class="m3-icon-btn w-10 h-10 bg-md-surface-container-highest flex items-center justify-center text-md-on-surface hover:bg-md-primary-container hover:text-md-on-primary-container" aria-label="GitHub Repository">
                         <span class="material-symbols-outlined text-[20px]">code</span>
                     </a>
                 </div>
@@ -1374,6 +1464,7 @@
                 <ul class="space-y-3.5 text-sm text-md-on-surface-variant">
                     <li><a class="hover:text-md-primary transition-colors" href="#features">Features</a></li>
                     <li><a class="trigger-download-modal hover:text-md-primary transition-colors cursor-pointer">Download</a></li>
+                    <li><a class="hover:text-md-primary transition-colors" href="#changelog">Changelog</a></li>
                     <li><a class="hover:text-md-primary transition-colors" href="/docs/">Documentation</a></li>
                     <li><a class="hover:text-md-primary transition-colors" href="#screenshots">Gallery</a></li>
                 </ul>
@@ -1382,9 +1473,9 @@
             <div>
                 <h4 class="font-bold mb-5 text-base text-md-on-surface">Community</h4>
                 <ul class="space-y-3.5 text-sm text-md-on-surface-variant">
-                    <li><a class="hover:text-md-primary transition-colors" href="https://github.com/cgens67/avidtune" target="_blank">GitHub Repository</a></li>
-                    <li><a class="hover:text-md-primary transition-colors" href="https://github.com/cgens67/avidtune/issues" target="_blank">Bug Reports</a></li>
-                    <li><a class="hover:text-md-primary transition-colors" href="https://github.com/cgens67/avidtune/releases" target="_blank">Releases</a></li>
+                    <li><a class="hover:text-md-primary transition-colors" href="https://github.com/cgens67/AvidTune" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+                    <li><a class="hover:text-md-primary transition-colors" href="https://github.com/cgens67/AvidTune/issues" target="_blank" rel="noopener noreferrer">Bug Reports</a></li>
+                    <li><a class="hover:text-md-primary transition-colors" href="https://github.com/cgens67/AvidTune/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
                 </ul>
             </div>
 
@@ -1404,7 +1495,7 @@
             <p>© 2026 AvidTune. All rights reserved.</p>
             <p class="flex items-center gap-1">
                 <span>Created by</span>
-                <a href="https://github.com/cgens67" target="_blank" class="text-md-primary hover:underline font-bold">cgens67</a>
+                <a href="https://github.com/cgens67" target="_blank" rel="noopener noreferrer" class="text-md-primary hover:underline font-bold">cgens67</a>
             </p>
         </div>
     </footer>
@@ -1423,25 +1514,25 @@
             <div>
                 <h3 class="text-2xl font-bold text-md-on-surface tracking-tight mb-1.5">Get AvidTune</h3>
                 <p class="text-md-on-surface-variant text-sm leading-relaxed px-2">
-                    Choose between the latest stable release or the experimental beta for Android.
+                    Choose between the latest stable release or the experimental beta for Android 8.0+.
                 </p>
             </div>
 
             <div class="grid grid-cols-2 gap-3 w-full mt-1">
-                <a id="dl-latest" href="#" target="_blank" class="m3-expressive-card bg-md-primary-container text-md-on-primary-container p-4 flex flex-col items-center justify-center gap-1.5 border border-md-outline-variant/25 group">
+                <a id="dl-latest" href="https://github.com/cgens67/AvidTune/releases/latest" target="_blank" rel="noopener noreferrer" class="m3-expressive-card bg-md-primary-container text-md-on-primary-container p-4 flex flex-col items-center justify-center gap-1.5 border border-md-outline-variant/25 group">
                     <span class="material-symbols-outlined text-3xl text-md-primary">download</span>
                     <span class="text-base font-bold">Latest</span>
                     <span id="dl-latest-label" class="text-xs opacity-80 truncate max-w-full">Stable Build</span>
                 </a>
 
-                <a id="dl-beta" href="#" target="_blank" class="m3-expressive-card bg-md-tertiary-container text-md-on-tertiary-container p-4 flex flex-col items-center justify-center gap-1.5 border border-md-outline-variant/25 group">
+                <a id="dl-beta" href="https://github.com/cgens67/AvidTune/releases" target="_blank" rel="noopener noreferrer" class="m3-expressive-card bg-md-tertiary-container text-md-on-tertiary-container p-4 flex flex-col items-center justify-center gap-1.5 border border-md-outline-variant/25 group">
                     <span class="material-symbols-outlined text-3xl text-md-tertiary">science</span>
                     <span class="text-base font-bold">Beta</span>
                     <span id="dl-beta-label" class="text-xs opacity-80 truncate max-w-full">Pre-release</span>
                 </a>
             </div>
 
-            <a href="https://github.com/cgens67/avidtune/releases" target="_blank" class="w-full flex items-center gap-3.5 p-4 rounded-[20px] bg-md-surface-container-low hover:bg-md-secondary-container hover:text-md-on-secondary-container border border-md-outline-variant/45 transition-colors text-left">
+            <a href="https://github.com/cgens67/AvidTune/releases" target="_blank" rel="noopener noreferrer" class="w-full flex items-center gap-3.5 p-4 rounded-[20px] bg-md-surface-container-low hover:bg-md-secondary-container hover:text-md-on-secondary-container border border-md-outline-variant/45 transition-colors text-left">
                 <span class="material-symbols-outlined text-2xl text-md-on-surface-variant shrink-0">history</span>
                 <div class="flex-1 min-w-0">
                     <span class="text-sm font-bold block leading-none mb-1 text-md-on-surface">All GitHub Releases</span>
@@ -1461,6 +1552,9 @@
          ========================================================= -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+
+            const RELEASES_LATEST_URL = 'https://github.com/cgens67/AvidTune/releases/latest';
+            const RELEASES_ALL_URL = 'https://github.com/cgens67/AvidTune/releases';
 
             // --- 1. Theme Management (Light / Dark Mode) ---
             const themeToggleBtn = document.getElementById('theme-toggle');
@@ -1545,7 +1639,9 @@
                     this.animation = null;
                     this.isClosing = false;
                     this.isExpanding = false;
-                    this.summary.addEventListener('click', (e) => this.onClick(e));
+                    if (this.summary && this.content) {
+                        this.summary.addEventListener('click', (e) => this.onClick(e));
+                    }
                 }
 
                 onClick(e) {
@@ -1562,7 +1658,6 @@
                     this.isClosing = true;
                     const startHeight = `${this.el.offsetHeight}px`;
                     const endHeight = `${this.summary.offsetHeight}px`;
-
                     if (this.animation) this.animation.cancel();
 
                     this.animation = this.el.animate({
@@ -1586,7 +1681,6 @@
                     this.isExpanding = true;
                     const startHeight = `${this.el.offsetHeight}px`;
                     const endHeight = `${this.summary.offsetHeight + this.content.offsetHeight}px`;
-
                     if (this.animation) this.animation.cancel();
 
                     this.animation = this.el.animate({
@@ -1610,7 +1704,7 @@
                 }
             }
 
-            document.querySelectorAll('details.m3-segmented-item').forEach(el => new SmoothAccordion(el));
+            document.querySelectorAll('#faq details.m3-segmented-item').forEach(el => new SmoothAccordion(el));
 
             // --- 5. Reveal on Scroll ---
             const observer = new IntersectionObserver((entries) => {
@@ -1626,11 +1720,7 @@
             // --- 6. Floating Pill Navbar Scroll State ---
             const navbar = document.getElementById('top-navbar');
             const updateNavbar = () => {
-                if (window.scrollY > 24) {
-                    navbar.classList.add('is-scrolled');
-                } else {
-                    navbar.classList.remove('is-scrolled');
-                }
+                navbar.classList.toggle('is-scrolled', window.scrollY > 24);
             };
             window.addEventListener('scroll', updateNavbar, { passive: true });
             updateNavbar();
@@ -1756,61 +1846,486 @@
                 }
             }
 
-            // --- 10. GitHub API Stats & Release Fetcher ---
-            fetch('https://api.github.com/repos/cgens67/avidtune')
-                .then(res => res.json())
-                .then(data => {
-                    if (data.stargazers_count !== undefined) {
+            // --- 10. Reliable Cached Fetch Helper (Handles 403 Rate Limits & Timeouts) ---
+            async function fetchJsonResilient(url, cacheKey, ttlMs = 15 * 60 * 1000, isGitHubApi = true) {
+                let cachedEntry = null;
+                if (cacheKey) {
+                    try {
+                        const raw = localStorage.getItem(cacheKey);
+                        if (raw) {
+                            cachedEntry = JSON.parse(raw);
+                            if (cachedEntry && (Date.now() - cachedEntry.ts) < ttlMs) {
+                                return { data: cachedEntry.data, fromCache: true, stale: false };
+                            }
+                        }
+                    } catch (_) {}
+                }
+
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 8000);
+                try {
+                    const headers = isGitHubApi ? { 'Accept': 'application/vnd.github+json' } : {};
+                    const res = await fetch(url, { signal: controller.signal, headers });
+                    clearTimeout(timer);
+
+                    if (!res.ok) {
+                        const err = new Error(`HTTP ${res.status}`);
+                        err.status = res.status;
+                        throw err;
+                    }
+
+                    const data = await res.json();
+                    if (cacheKey) {
+                        try {
+                            localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data }));
+                        } catch (_) {}
+                    }
+                    return { data, fromCache: false, stale: false };
+                } catch (err) {
+                    clearTimeout(timer);
+                    // On 403 rate limit or network error, fall back to stale cache if available
+                    if (cachedEntry && cachedEntry.data) {
+                        return { data: cachedEntry.data, fromCache: true, stale: true, error: err };
+                    }
+                    throw err;
+                }
+            }
+
+            function setFallbackReleaseLinks() {
+                document.getElementById('dl-latest').href = RELEASES_LATEST_URL;
+                document.getElementById('split-dl-latest').href = RELEASES_LATEST_URL;
+                document.getElementById('dl-latest-label').textContent = 'View Latest on GitHub';
+                document.getElementById('split-latest-tag').textContent = 'Android 8.0+ • GitHub Releases';
+
+                document.getElementById('dl-beta').href = RELEASES_LATEST_URL;
+                document.getElementById('split-dl-beta').href = RELEASES_LATEST_URL;
+                document.getElementById('dl-btn-beta-section').href = RELEASES_LATEST_URL;
+                document.getElementById('dl-beta-label').textContent = 'Latest on GitHub';
+                document.getElementById('split-beta-tag').textContent = 'View builds on GitHub';
+            }
+
+            function resolveApk(rel) {
+                if (!rel || !Array.isArray(rel.assets) || rel.assets.length === 0) {
+                    return rel?.html_url || RELEASES_LATEST_URL;
+                }
+                const universal = rel.assets.find(a => a.name === 'app-universal-release.apk' || (a.name.includes('universal') && a.name.endsWith('.apk')));
+                if (universal) return universal.browser_download_url;
+                const anyApk = rel.assets.find(a => a.name.endsWith('.apk'));
+                return anyApk ? anyApk.browser_download_url : (rel.html_url || RELEASES_LATEST_URL);
+            }
+
+            // --- 11. GitHub Stats & Releases Fetch + Multi-Version Changelog Loader ---
+            fetchJsonResilient('https://api.github.com/repos/cgens67/avidtune', 'avidtune_repo_v1')
+                .then(({ data }) => {
+                    if (data && typeof data.stargazers_count === 'number') {
                         animateValue('github-stars-hero', data.stargazers_count, 2000, 'GitHub stars');
                     }
-                }).catch(() => {});
+                })
+                .catch(() => {});
 
-            fetch('https://api.github.com/repos/cgens67/avidtune/releases')
-                .then(res => res.json())
-                .then(releases => {
-                    if (Array.isArray(releases) && releases.length > 0) {
-                        let totalDownloads = 0;
-                        releases.forEach(rel => {
-                            if (rel.assets) rel.assets.forEach(a => totalDownloads += a.download_count);
-                        });
-                        animateValue('total-downloads-hero', totalDownloads, 2400, 'total downloads');
-
-                        const latestStable = releases.find(r => !r.prerelease) || releases[0];
-                        const betaRelease = releases.find(r => r.prerelease || r.tag_name.toLowerCase().startsWith('b') || r.tag_name.toLowerCase().includes('beta')) || releases[0];
-
-                        function resolveApk(rel) {
-                            if (!rel || !rel.assets || rel.assets.length === 0) {
-                                return rel?.html_url || 'https://github.com/cgens67/avidtune/releases';
-                            }
-                            const universal = rel.assets.find(a => a.name === 'app-universal-release.apk' || (a.name.includes('universal') && a.name.endsWith('.apk')));
-                            if (universal) return universal.browser_download_url;
-                            const anyApk = rel.assets.find(a => a.name.endsWith('.apk'));
-                            return anyApk ? anyApk.browser_download_url : rel.html_url;
-                        }
-
-                        const latestUrl = resolveApk(latestStable);
-                        const betaUrl = resolveApk(betaRelease);
-
-                        document.getElementById('dl-latest').href = latestUrl;
-                        document.getElementById('dl-latest-label').textContent = latestStable.tag_name || 'Stable Build';
-                        document.getElementById('split-dl-latest').href = latestUrl;
-                        document.getElementById('split-latest-tag').textContent = latestStable.tag_name ? `${latestStable.tag_name} • Android 8.0+` : 'Android 8.0+ APK';
-
-                        document.getElementById('dl-beta').href = betaUrl;
-                        document.getElementById('dl-beta-label').textContent = betaRelease.tag_name || 'Beta Pre-release';
-                        document.getElementById('dl-btn-beta-section').href = betaUrl;
-                        document.getElementById('split-dl-beta').href = betaUrl;
-                        document.getElementById('split-beta-tag').textContent = betaRelease.tag_name || 'Experimental build';
+            const releasesPromise = fetchJsonResilient('https://api.github.com/repos/cgens67/avidtune/releases?per_page=30', 'avidtune_releases_v1')
+                .then(({ data: releases }) => {
+                    if (!Array.isArray(releases) || releases.length === 0) {
+                        setFallbackReleaseLinks();
+                        return [];
                     }
-                }).catch(() => {
-                    const fallbackLatest = 'https://github.com/cgens67/avidtune/releases/latest';
-                    const fallbackAll = 'https://github.com/cgens67/avidtune/releases';
-                    document.getElementById('dl-latest').href = fallbackLatest;
-                    document.getElementById('dl-beta').href = fallbackAll;
-                    document.getElementById('dl-btn-beta-section').href = fallbackAll;
+
+                    let totalDownloads = 0;
+                    releases.forEach(rel => {
+                        if (Array.isArray(rel.assets)) {
+                            rel.assets.forEach(a => totalDownloads += (a.download_count || 0));
+                        }
+                    });
+                    animateValue('total-downloads-hero', totalDownloads, 2400, 'total downloads');
+
+                    const latestStable = releases.find(r => !r.prerelease) || releases[0];
+                    const betaRelease = releases.find(r => r.prerelease || (r.tag_name && (r.tag_name.toLowerCase().startsWith('b') || r.tag_name.toLowerCase().includes('beta') || r.tag_name.toLowerCase().includes('rc')))) || latestStable;
+
+                    const latestUrl = resolveApk(latestStable) || RELEASES_LATEST_URL;
+                    const betaUrl = resolveApk(betaRelease) || RELEASES_LATEST_URL;
+
+                    document.getElementById('dl-latest').href = latestUrl;
+                    document.getElementById('dl-latest-label').textContent = latestStable.tag_name || 'Stable Build';
+                    document.getElementById('split-dl-latest').href = latestUrl;
+                    document.getElementById('split-latest-tag').textContent = latestStable.tag_name ? `${latestStable.tag_name} • Android 8.0+` : 'Android 8.0+ APK';
+
+                    document.getElementById('dl-beta').href = betaUrl;
+                    document.getElementById('dl-beta-label').textContent = betaRelease.tag_name || 'Beta Pre-release';
+                    document.getElementById('dl-btn-beta-section').href = betaUrl;
+                    document.getElementById('split-dl-beta').href = betaUrl;
+                    document.getElementById('split-beta-tag').textContent = betaRelease.tag_name || 'Experimental build';
+
+                    return releases;
+                })
+                .catch(() => {
+                    // Explicit 403 / failure fallback: direct straight to latest GitHub release
+                    setFallbackReleaseLinks();
+                    return [];
                 });
 
-            // --- 11. Expressive Carousel + Authentic AOSP M3 LinearWavyProgressIndicator + Height Animation ---
+            // --- 12. Dynamic Changelog Engine (Fetches every version's changelog.json) ---
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function compareVersionsDesc(aStr, bStr) {
+                const parse = (s) => {
+                    const clean = String(s || '').replace(/^v/i, '');
+                    const [core, pre] = clean.split('-', 2);
+                    const nums = core.split('.').map(n => parseInt(n, 10) || 0);
+                    return { nums: [nums[0] || 0, nums[1] || 0, nums[2] || 0], pre: pre || '' };
+                };
+                const a = parse(aStr);
+                const b = parse(bStr);
+                for (let i = 0; i < 3; i++) {
+                    if (a.nums[i] !== b.nums[i]) return b.nums[i] - a.nums[i];
+                }
+                if (!a.pre && b.pre) return -1;
+                if (a.pre && !b.pre) return 1;
+                return b.pre.localeCompare(a.pre);
+            }
+
+            function parseReleaseMarkdownFallback(release) {
+                const body = (release.body || '').trim();
+                const lines = body.split(/\r?\n/);
+                const groups = [];
+                let currentGroup = { title: 'Release Notes', items: [] };
+                const introLines = [];
+
+                for (const rawLine of lines) {
+                    const line = rawLine.trim();
+                    if (!line) continue;
+                    const headingMatch = line.match(/^#{1,4}\s+(.+)$/);
+                    if (headingMatch) {
+                        if (currentGroup.items.length > 0) groups.push(currentGroup);
+                        currentGroup = { title: headingMatch[1].replace(/[*_`]/g, '').trim(), items: [] };
+                        continue;
+                    }
+                    const bulletMatch = line.match(/^[-*•]\s+(.+)$/);
+                    if (bulletMatch) {
+                        currentGroup.items.push(bulletMatch[1].replace(/\*\*(.*?)\*\*/g, '$1').replace(/`(.*?)`/g, '$1').trim());
+                    } else if (groups.length === 0 && currentGroup.items.length === 0) {
+                        introLines.push(line.replace(/\*\*(.*?)\*\*/g, '$1'));
+                    }
+                }
+                if (currentGroup.items.length > 0) groups.push(currentGroup);
+
+                return {
+                    version: (release.tag_name || release.name || '').replace(/^v/i, ''),
+                    description: introLines.join(' ') || `Release ${release.tag_name || ''} for Android.`,
+                    image: null,
+                    changelog: groups,
+                    htmlUrl: release.html_url || RELEASES_LATEST_URL,
+                    downloadUrl: resolveApk(release),
+                    prerelease: !!release.prerelease,
+                    publishedAt: release.published_at || null
+                };
+            }
+
+            function normalizeChangelogEntry(json, releaseMeta = null) {
+                const ver = String(json.version || releaseMeta?.tag_name || '').replace(/^v/i, '');
+                return {
+                    version: ver,
+                    description: json.description || '',
+                    image: json.image || null,
+                    changelog: Array.isArray(json.changelog) ? json.changelog : [],
+                    htmlUrl: releaseMeta?.html_url || (ver ? `https://github.com/cgens67/AvidTune/releases/tag/${releaseMeta?.tag_name || ver}` : RELEASES_LATEST_URL),
+                    downloadUrl: releaseMeta ? resolveApk(releaseMeta) : RELEASES_LATEST_URL,
+                    prerelease: releaseMeta ? !!releaseMeta.prerelease : /-(rc|beta|alpha)|^b/i.test(ver),
+                    publishedAt: releaseMeta?.published_at || null
+                };
+            }
+
+            async function loadAllChangelogs(releases) {
+                // Check fresh cached merged changelogs first (15 min TTL)
+                try {
+                    const cachedRaw = localStorage.getItem('avidtune_changelogs_merged_v1');
+                    if (cachedRaw) {
+                        const parsed = JSON.parse(cachedRaw);
+                        if (parsed && (Date.now() - parsed.ts) < 15 * 60 * 1000 && Array.isArray(parsed.entries) && parsed.entries.length > 0) {
+                            return parsed.entries;
+                        }
+                    }
+                } catch (_) {}
+
+                const entriesByVersion = new Map();
+                const releaseByCleanVer = new Map();
+                releases.forEach(r => {
+                    const clean = (r.tag_name || '').replace(/^v/i, '');
+                    if (clean) releaseByCleanVer.set(clean, r);
+                });
+
+                // 1. Discover any changelog*.json files in cgens67/avidtune-assets (1 cached API call, then raw CDN)
+                try {
+                    const { data: treeData } = await fetchJsonResilient(
+                        'https://api.github.com/repos/cgens67/avidtune-assets/git/trees/main?recursive=1',
+                        'avidtune_assets_tree_v1',
+                        20 * 60 * 1000
+                    );
+                    if (treeData && Array.isArray(treeData.tree)) {
+                        const jsonPaths = treeData.tree
+                            .filter(node => node.type === 'blob' && /(^|\/)(changelog|changelogs\/.*)\.json$/i.test(node.path))
+                            .map(node => node.path);
+
+                        await Promise.all(jsonPaths.map(async (path) => {
+                            try {
+                                const rawUrl = `https://raw.githubusercontent.com/cgens67/avidtune-assets/main/${path}`;
+                                const { data } = await fetchJsonResilient(rawUrl, null, 0, false);
+                                if (data && data.version) {
+                                    const clean = String(data.version).replace(/^v/i, '');
+                                    entriesByVersion.set(clean, normalizeChangelogEntry(data, releaseByCleanVer.get(clean)));
+                                } else if (Array.isArray(data)) {
+                                    data.forEach(item => {
+                                        if (item && item.version) {
+                                            const clean = String(item.version).replace(/^v/i, '');
+                                            entriesByVersion.set(clean, normalizeChangelogEntry(item, releaseByCleanVer.get(clean)));
+                                        }
+                                    });
+                                }
+                            } catch (_) {}
+                        }));
+                    }
+                } catch (_) {}
+
+                // 2. Fetch per-tag changelog.json from cgens67/AvidTune on raw.githubusercontent.com (no API rate limit!)
+                if (releases.length > 0) {
+                    const toFetch = releases.slice(0, 12);
+                    await Promise.all(toFetch.map(async (rel) => {
+                        const tag = rel.tag_name;
+                        const clean = (tag || '').replace(/^v/i, '');
+                        if (!tag || entriesByVersion.has(clean)) return;
+                        try {
+                            const rawTagUrl = `https://raw.githubusercontent.com/cgens67/AvidTune/${encodeURIComponent(tag)}/changelog.json`;
+                            const { data } = await fetchJsonResilient(rawTagUrl, null, 0, false);
+                            if (data && (data.version || data.changelog)) {
+                                entriesByVersion.set(clean, normalizeChangelogEntry(data, rel));
+                                return;
+                            }
+                        } catch (_) {}
+
+                        // Fallback to release body markdown if no changelog.json exists for that tag
+                        if (rel.body && rel.body.trim().length > 0) {
+                            entriesByVersion.set(clean, parseReleaseMarkdownFallback(rel));
+                        }
+                    }));
+                }
+
+                // 3. Direct raw CDN probe if GitHub API was completely 403-blocked and uncached
+                if (entriesByVersion.size === 0) {
+                    const directUrls = [
+                        'https://raw.githubusercontent.com/cgens67/AvidTune/main/changelog.json',
+                        'https://raw.githubusercontent.com/cgens67/avidtune-assets/main/changelog.json'
+                    ];
+                    for (const u of directUrls) {
+                        try {
+                            const { data } = await fetchJsonResilient(u, null, 0, false);
+                            if (data && data.version) {
+                                const clean = String(data.version).replace(/^v/i, '');
+                                entriesByVersion.set(clean, normalizeChangelogEntry(data, null));
+                            }
+                        } catch (_) {}
+                    }
+                }
+
+                const sorted = Array.from(entriesByVersion.values()).sort((a, b) => compareVersionsDesc(a.version, b.version));
+                if (sorted.length > 0) {
+                    try {
+                        localStorage.setItem('avidtune_changelogs_merged_v1', JSON.stringify({ ts: Date.now(), entries: sorted }));
+                    } catch (_) {}
+                }
+                return sorted;
+            }
+
+            function getGroupStyle(title) {
+                const t = title.toLowerCase();
+                if (t.includes('new') || t.includes('feature')) {
+                    return { icon: 'auto_awesome', badgeClass: 'bg-md-primary-container text-md-on-primary-container' };
+                }
+                if (t.includes('fix') || t.includes('bug')) {
+                    return { icon: 'bug_report', badgeClass: 'bg-md-tertiary-container text-md-on-tertiary-container' };
+                }
+                return { icon: 'trending_up', badgeClass: 'bg-md-secondary-container text-md-on-secondary-container' };
+            }
+
+            let changelogCardAnim = null;
+            function renderChangelogEntry(entry, animateHeight = true) {
+                const card = document.getElementById('changelog-card');
+                const body = document.getElementById('changelog-body');
+
+                const updateDOM = () => {
+                    const dateStr = entry.publishedAt
+                        ? new Date(entry.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+                        : '';
+
+                    const groupsHtml = (entry.changelog && entry.changelog.length > 0)
+                        ? `<div class="m3-segmented-list mt-6">
+                            ${entry.changelog.map((group, idx) => {
+                                const style = getGroupStyle(group.title || '');
+                                const items = Array.isArray(group.items) ? group.items : [];
+                                return `
+                                    <details class="m3-segmented-item changelog-group-item group" ${idx === 0 ? 'open' : ''}>
+                                        <summary class="flex justify-between items-center p-5 text-md-on-surface font-semibold text-base cursor-pointer select-none focus:outline-none hover:bg-md-surface-container-highest/60 transition-colors gap-3">
+                                            <div class="flex items-center gap-3 min-w-0">
+                                                <span class="w-9 h-9 rounded-[12px] ${style.badgeClass} flex items-center justify-center shrink-0">
+                                                    <span class="material-symbols-outlined text-[19px]">${style.icon}</span>
+                                                </span>
+                                                <span class="truncate font-bold">${escapeHtml(group.title || 'Updates')}</span>
+                                                <span class="px-2.5 py-0.5 rounded-full bg-md-surface-container-lowest text-md-on-surface-variant text-xs font-bold">${items.length}</span>
+                                            </div>
+                                            <span class="faq-chevron-pill w-9 h-9 bg-md-surface-container-highest text-md-on-surface-variant flex items-center justify-center shrink-0">
+                                                <span class="material-symbols-outlined text-[20px]">expand_more</span>
+                                            </span>
+                                        </summary>
+                                        <div class="faq-content">
+                                            <ul class="px-6 pb-5 pt-1 space-y-2.5 text-sm md:text-base text-md-on-surface-variant list-disc pl-10 leading-relaxed">
+                                                ${items.map(it => `<li>${escapeHtml(it)}</li>`).join('')}
+                                            </ul>
+                                        </div>
+                                    </details>
+                                `;
+                            }).join('')}
+                           </div>`
+                        : '';
+
+                    const imageHtml = entry.image
+                        ? `<div class="rounded-[24px] overflow-hidden border border-md-outline-variant/40 bg-md-surface-container-highest mb-6">
+                             <img src="${escapeHtml(entry.image)}" alt="AvidTune v${escapeHtml(entry.version)} release banner" class="w-full h-auto max-h-[360px] object-cover" loading="lazy" onerror="this.parentElement.style.display='none'" />
+                           </div>`
+                        : '';
+
+                    body.innerHTML = `
+                        ${imageHtml}
+                        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-3">
+                                    <span class="px-3.5 py-1 rounded-full bg-md-primary text-md-on-primary text-xs font-bold tracking-wide">
+                                        v${escapeHtml(entry.version)}
+                                    </span>
+                                    ${entry.prerelease
+                                        ? `<span class="px-3 py-1 rounded-full bg-md-tertiary-container text-md-on-tertiary-container text-xs font-bold">Pre-release</span>`
+                                        : `<span class="px-3 py-1 rounded-full bg-md-secondary-container text-md-on-secondary-container text-xs font-bold">Stable</span>`
+                                    }
+                                    ${dateStr ? `<span class="text-xs text-md-on-surface-variant font-medium">${escapeHtml(dateStr)}</span>` : ''}
+                                </div>
+                                <p class="text-md-on-surface-variant text-sm md:text-base leading-relaxed max-w-3xl">
+                                    ${escapeHtml(entry.description || 'Release notes for this version.')}
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <a href="${escapeHtml(entry.downloadUrl || RELEASES_LATEST_URL)}" target="_blank" rel="noopener noreferrer" class="m3-btn inline-flex items-center gap-2 bg-md-primary text-md-on-primary px-5 py-2.5 text-xs font-bold shadow-sm">
+                                    <span class="material-symbols-outlined text-[17px]">download</span>
+                                    <span>Get v${escapeHtml(entry.version)}</span>
+                                </a>
+                                <a href="${escapeHtml(entry.htmlUrl || RELEASES_LATEST_URL)}" target="_blank" rel="noopener noreferrer" class="m3-icon-btn w-10 h-10 bg-md-surface-container-highest text-md-on-surface flex items-center justify-center" title="View release on GitHub">
+                                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                                </a>
+                            </div>
+                        </div>
+                        ${groupsHtml}
+                    `;
+
+                    body.querySelectorAll('details.changelog-group-item').forEach(el => new SmoothAccordion(el));
+                };
+
+                if (!animateHeight) {
+                    updateDOM();
+                    return;
+                }
+
+                body.style.opacity = '0';
+                setTimeout(() => {
+                    if (changelogCardAnim) {
+                        changelogCardAnim.cancel();
+                        changelogCardAnim = null;
+                    }
+                    const startH = card.offsetHeight;
+                    card.style.height = `${startH}px`;
+                    card.style.overflow = 'hidden';
+
+                    updateDOM();
+
+                    card.style.height = 'auto';
+                    const endH = card.offsetHeight;
+                    card.style.height = `${startH}px`;
+
+                    if (Math.abs(endH - startH) > 2) {
+                        changelogCardAnim = card.animate({
+                            height: [`${startH}px`, `${endH}px`]
+                        }, {
+                            duration: 420,
+                            easing: 'cubic-bezier(0.38, 1.18, 0.24, 1)'
+                        });
+                        changelogCardAnim.onfinish = () => {
+                            card.style.height = '';
+                            card.style.overflow = '';
+                            changelogCardAnim = null;
+                        };
+                        changelogCardAnim.oncancel = () => {
+                            card.style.height = '';
+                            card.style.overflow = '';
+                        };
+                    } else {
+                        card.style.height = '';
+                        card.style.overflow = '';
+                    }
+                    body.style.opacity = '1';
+                }, 140);
+            }
+
+            releasesPromise.then(loadAllChangelogs).then(entries => {
+                const chipsContainer = document.getElementById('changelog-versions');
+                const body = document.getElementById('changelog-body');
+
+                if (!entries || entries.length === 0) {
+                    chipsContainer.innerHTML = '';
+                    body.innerHTML = `
+                        <div class="text-center py-8 flex flex-col items-center gap-4">
+                            <div class="w-14 h-14 rounded-[20px] bg-md-secondary-container text-md-on-secondary-container flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[28px]">new_releases</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-md-on-surface mb-1">View Full Changelog on GitHub</h3>
+                                <p class="text-sm text-md-on-surface-variant max-w-md">
+                                    GitHub API limits were temporarily reached. Open the Releases page directly to read all release notes and download APKs.
+                                </p>
+                            </div>
+                            <a href="${RELEASES_LATEST_URL}" target="_blank" rel="noopener noreferrer" class="m3-btn inline-flex items-center gap-2 bg-md-primary text-md-on-primary px-6 py-3 text-sm font-bold shadow-md">
+                                <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                                <span>Open Latest Release</span>
+                            </a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                chipsContainer.innerHTML = '';
+                entries.forEach((entry, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.role = 'tab';
+                    btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+                    btn.className = 'changelog-chip shrink-0 inline-flex items-center gap-2 px-4 py-2 bg-md-surface-container-high text-md-on-surface text-xs font-bold border border-md-outline-variant/50 cursor-pointer';
+                    btn.innerHTML = `
+                        <span>v${escapeHtml(entry.version)}</span>
+                        ${idx === 0 ? '<span class="px-2 py-0.5 rounded-full bg-md-primary-container text-md-on-primary-container text-[10px]">Latest</span>' : ''}
+                        ${entry.prerelease && idx !== 0 ? '<span class="px-2 py-0.5 rounded-full bg-md-tertiary-container text-md-on-tertiary-container text-[10px]">Beta</span>' : ''}
+                    `;
+                    btn.addEventListener('click', () => {
+                        chipsContainer.querySelectorAll('.changelog-chip').forEach(c => c.setAttribute('aria-selected', 'false'));
+                        btn.setAttribute('aria-selected', 'true');
+                        renderChangelogEntry(entry, true);
+                    });
+                    chipsContainer.appendChild(btn);
+                });
+
+                renderChangelogEntry(entries[0], false);
+            });
+
+            // --- 13. Expressive Carousel + Authentic AOSP M3 LinearWavyProgressIndicator + Height Animation ---
             const slides = [
                 {
                     title: "Synced Lyrics",
@@ -2040,7 +2555,7 @@
             updateSlide(false);
             requestAnimationFrame(progressLoop);
 
-            // --- 12. Dynamic Phone Mockups ---
+            // --- 14. Dynamic Phone Mockups ---
             const dynamicMockups = document.getElementById('dynamic-mockups');
             if (dynamicMockups) {
                 const mockupsData = [
